@@ -158,6 +158,7 @@ result = {
     "requestedCount": len(SYMBOLS),
     "matchedCount": len(matched),
     "missingSymbols": missing,
+    "ayarNAV": ayar_nav,
     "symbols": matched,
 }
 
