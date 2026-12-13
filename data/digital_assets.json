@@ -1,5 +1,124 @@
 {
   "source": "CoinGecko / CoinMarketCap / Yahoo Finance",
-  "updatedAt": null,
-  "assets": {}
+  "updatedAt": "2026-12-13T16:25:29+00:00",
+  "assets": {
+    "USDT": {
+      "symbol": "USDT",
+      "name": "تتر",
+      "kind": "crypto",
+      "price": 0.999536,
+      "currency": "USD",
+      "change24h": -0.02019828074928353,
+      "marketCap": 171808957126.72186,
+      "volume24h": 25021598226.503883,
+      "updatedAt": "2026-12-13T16:24:44+00:00",
+      "source": "CoinGecko",
+      "sourceUrl": "https://www.coingecko.com/"
+    },
+    "XAUT": {
+      "symbol": "XAUT",
+      "name": "تترگلد",
+      "kind": "crypto",
+      "price": 3707.69,
+      "currency": "USD",
+      "change24h": -0.03168105955191165,
+      "marketCap": 2999396962.6119337,
+      "volume24h": 59687583.150024034,
+      "updatedAt": "2026-12-13T16:24:50+00:00",
+      "source": "CoinGecko",
+      "sourceUrl": "https://www.coingecko.com/"
+    },
+    "PAXG": {
+      "symbol": "PAXG",
+      "name": "پکس گلد",
+      "kind": "crypto",
+      "price": 3705.76,
+      "currency": "USD",
+      "change24h": -0.08379121145672545,
+      "marketCap": 1620622119.4955556,
+      "volume24h": 26008652.544997264,
+      "updatedAt": "2026-12-13T16:24:50+00:00",
+      "source": "CoinGecko",
+      "sourceUrl": "https://www.coingecko.com/"
+    },
+    "BTC": {
+      "symbol": "BTC",
+      "name": "بیت‌کوین",
+      "kind": "crypto",
+      "price": 47757,
+      "currency": "USD",
+      "change24h": -0.8893159350156407,
+      "marketCap": 960984215648.4043,
+      "volume24h": 17471933909.449303,
+      "updatedAt": "2026-12-13T16:24:30+00:00",
+      "source": "CoinGecko",
+      "sourceUrl": "https://www.coingecko.com/"
+    },
+    "LINK": {
+      "symbol": "LINK",
+      "name": "چین‌لینک",
+      "kind": "crypto",
+      "price": 7.21,
+      "currency": "USD",
+      "change24h": -0.20169557971806187,
+      "marketCap": 5532670277.873203,
+      "volume24h": 107226200.33431138,
+      "updatedAt": "2026-12-13T16:24:50+00:00",
+      "source": "CoinGecko",
+      "sourceUrl": "https://www.coingecko.com/"
+    },
+    "SOL": {
+      "symbol": "SOL",
+      "name": "سولانا",
+      "kind": "crypto",
+      "price": 57.54,
+      "currency": "USD",
+      "change24h": -0.7770122063373877,
+      "marketCap": 34196345808.805965,
+      "volume24h": 1659115340.592546,
+      "updatedAt": "2026-12-13T16:24:30+00:00",
+      "source": "CoinGecko",
+      "sourceUrl": "https://www.coingecko.com/"
+    },
+    "ETH": {
+      "symbol": "ETH",
+      "name": "اتریوم",
+      "kind": "crypto",
+      "price": 1475.26,
+      "currency": "USD",
+      "change24h": 0.2623663241783617,
+      "marketCap": 180429229035.61176,
+      "volume24h": 6290182367.514129,
+      "updatedAt": "2026-12-13T16:24:44+00:00",
+      "source": "CoinGecko",
+      "sourceUrl": "https://www.coingecko.com/"
+    },
+    "ANT": {
+      "symbol": "ANT",
+      "name": "Anthropic",
+      "kind": "us-stock",
+      "price": 121.64,
+      "currency": "USD",
+      "change24h": null,
+      "marketCap": null,
+      "volume24h": null,
+      "updatedAt": "2026-12-11T21:00:01+00:00",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/ANT/"
+    },
+    "USOon": {
+      "symbol": "USOon",
+      "name": "صندوق نفت USO (توکنیزه‌شده)",
+      "kind": "tokenized-etf",
+      "price": null,
+      "currency": "USD",
+      "change24h": null,
+      "marketCap": null,
+      "volume24h": null,
+      "updatedAt": null,
+      "source": "CoinMarketCap public endpoint",
+      "sourceUrl": null,
+      "status": "داده در دسترس نیست"
+    }
+  }
 }
