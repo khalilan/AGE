@@ -150,6 +150,51 @@ try:
 except Exception as exc:
     print("AYAR NAV update warning:", exc)
 
+# Daily price history for the six-month range and performance strip.
+for symbol, item in matched.items():
+    ins_code = item.get("instrumentId")
+    if not ins_code:
+        continue
+    try:
+        hist_response = requests.get(
+            f"https://cdn.tsetmc.com/api/ClosingPrice/GetClosingPriceDailyList/{ins_code}/130",
+            headers={**headers, "Origin": "https://www.tsetmc.com", "Referer": "https://www.tsetmc.com/"},
+            timeout=30,
+        )
+        hist_response.raise_for_status()
+        history = hist_response.json().get("closingPriceDaily") or []
+        history = sorted(
+            [row for row in history if number(row.get("pClosing")) and number(row.get("dEven"))],
+            key=lambda row: int(row["dEven"])
+        )
+        if len(history) < 2:
+            print(f"History unavailable for {symbol}: insufficient daily records")
+            continue
+        closes = [number(row.get("pClosing")) for row in history]
+        recent = history[-126:]
+        lows = [number(row.get("priceMin")) for row in recent if number(row.get("priceMin"))]
+        highs = [number(row.get("priceMax")) for row in recent if number(row.get("priceMax"))]
+        low = min(lows) if lows else min(closes[-126:])
+        high = max(highs) if highs else max(closes[-126:])
+        current = number(item.get("marketPrice")) or closes[-1]
+        position = ((current - low) / (high - low) * 100) if high > low else 50
+        def period_return(session_count):
+            if len(closes) <= session_count:
+                return None
+            base = closes[-(session_count + 1)]
+            return ((closes[-1] / base) - 1) * 100 if base else None
+        item["performance"] = {
+            "rangeLow": low, "rangeHigh": high, "currentPrice": current,
+            "rangePositionPct": max(0, min(100, position)),
+            "weekPct": period_return(5), "monthPct": period_return(21),
+            "sixMonthsPct": period_return(126), "historyCount": len(history),
+            "asOf": str(history[-1].get("dEven")),
+            "source": "TSETMC ClosingPriceDailyList",
+            "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+    except Exception as exc:
+        print(f"Historical performance warning for {symbol}:", exc)
+
 missing = [symbol for symbol in SYMBOLS if symbol not in matched]
 result = {
     "source": "BrsApi / TSETMC AllSymbols",
