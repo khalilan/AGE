@@ -1,6 +1,11 @@
 name: Update AGE market data
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/market.json'
+      - 'data/digital_assets.json'
   workflow_dispatch:
   schedule:
     - cron: "0 5-10 * * 0-3,6"
