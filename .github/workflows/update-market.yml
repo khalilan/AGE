@@ -30,14 +30,18 @@ jobs:
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
         run: python scripts/update_market.py
+      - name: Fetch digital asset and foreign stock data
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: python scripts/update_digital_assets.py
       - name: Commit market data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json
+          git add data/market.json data/digital_assets.json
           if git diff --cached --quiet; then
             echo "No market data changes."
           else
-            git commit -m "chore: update AGE market data"
+            git commit -m "chore: update AGE market and digital asset data"
             git push
           fi
