@@ -19,7 +19,17 @@ assets = {
     "USOon": {"name": "صندوق نفت USO (توکنیزه‌شده)", "kind": "tokenized-etf", "provider": "CoinMarketCap public endpoint", "id": "39250"},
     "ANT": {"name": "Anthropic", "kind": "us-stock", "provider": "Yahoo Finance chart", "id": "ANT"},
 }
-result = {"source": "CoinGecko / CoinMarketCap / Yahoo Finance", "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "assets": {}}
+result = {"source": "CoinGecko / CoinMarketCap / Yahoo Finance", "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "assets": {}, "fx": {"usdToIrr": None, "source": "open.er-api.com", "updatedAt": None}}
+try:
+    fx_response = requests.get("https://open.er-api.com/v6/latest/USD", headers=HEADERS, timeout=25)
+    fx_response.raise_for_status()
+    fx_data = fx_response.json()
+    irr = (fx_data.get("rates") or {}).get("IRR")
+    if irr:
+        result["fx"] = {"usdToIrr": float(irr), "source": "ExchangeRate-API (open.er-api.com)",
+                        "updatedAt": fx_data.get("time_last_update_utc"), "nextUpdate": fx_data.get("time_next_update_utc")}
+except Exception as exc:
+    print("USD/IRR FX update warning:", exc)
 ids = ",".join(v["id"] for k,v in assets.items() if v["provider"] == "CoinGecko")
 try:
     headers = dict(HEADERS)
