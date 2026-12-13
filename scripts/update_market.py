@@ -35,26 +35,27 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
 }
-response = requests.get(
-    URL, params={"key": API_KEY, "type": 1}, headers=headers, timeout=40
-)
-response.raise_for_status()
-payload = response.json()
-
-if isinstance(payload, dict):
-    rows = payload.get("data") or payload.get("symbols") or payload.get("result") or []
-else:
-    rows = payload
-if not isinstance(rows, list):
-    raise RuntimeError("Unexpected API response: expected a list of symbols")
+# Type 1: listed shares, ETFs and rights; type 2: TSETMC commodity-exchange symbols.
+# Query both so commodity certificates in the portfolio are not silently omitted.
+market_rows = []
+for symbol_type in (1, 2):
+    response = requests.get(
+        URL, params={"key": API_KEY, "type": symbol_type},
+        headers=headers, timeout=40
+    )
+    response.raise_for_status()
+    payload = response.json()
+    rows = (payload.get("data") or payload.get("symbols") or payload.get("result") or []
+            if isinstance(payload, dict) else payload)
+    if not isinstance(rows, list):
+        raise RuntimeError(f"Unexpected API response for type={symbol_type}")
+    market_rows.extend((row, symbol_type) for row in rows if isinstance(row, dict))
 
 # BrsApi field guide: l18 is the trading ticker; l30 is the company name.
 wanted = {norm(symbol): symbol for symbol in SYMBOLS}
 matched = {}
 
-for row in rows:
-    if not isinstance(row, dict):
-        continue
+for row, symbol_type in market_rows:
     ticker = norm(row.get("l18"))
     if not ticker:
         ticker = norm(row.get("symbol") or row.get("ticker"))
@@ -64,6 +65,7 @@ for row in rows:
     symbol = wanted[ticker]
     matched[symbol] = {
         "symbol": symbol,
+        "marketType": symbol_type,
         "companyName": row.get("l30"),
         "isin": row.get("isin"),
         "instrumentId": row.get("id"),
@@ -122,7 +124,7 @@ if not matched:
 missing = [symbol for symbol in SYMBOLS if symbol not in matched]
 result = {
     "source": "BrsApi / TSETMC AllSymbols",
-    "type": 1,
+    "typesQueried": [1, 2],
     "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "requestedCount": len(SYMBOLS),
     "matchedCount": len(matched),
