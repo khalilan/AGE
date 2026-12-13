@@ -63,8 +63,9 @@ if arz_key:
                 value = item.get(key)
                 if isinstance(value, (int, float)):
                     low = key.lower()
-                    unit = "IRR" if ("irr" in low or item.get("currency") == "IRR") else (
-                        "IRT" if ("toman" in low or "irt" in low or item.get("currency") in ("IRT","TOMAN")) else None)
+                    raw_unit = str(item.get("unit") or item.get("currency") or item.get("quote_currency") or "").upper()
+                    unit = "IRR" if ("irr" in low or raw_unit in ("IRR", "RIAL", "ریال")) else (
+                        "IRT" if ("toman" in low or "irt" in low or raw_unit in ("IRT", "TOMAN", "TOMANS", "تومان")) else None)
                     return float(value), unit
                 if isinstance(value, dict):
                     for subkey in ("irr", "irt", "toman", "value", "amount"):
@@ -89,7 +90,7 @@ if arz_key:
             }
 
         usd = save_benchmark("united-states-dollar", "دلار آمریکا")
-        if usd:
+        if usd and usd["unit"] in ("IRR", "IRT"):
             usd_value = usd["price"] * (10 if usd["unit"] == "IRT" else 1)
             result["fx"] = {
                 "usdToIrr": usd_value, "source": "ArzDigital API",
@@ -97,6 +98,8 @@ if arz_key:
                 "creditsCharged": response.headers.get("X-Credits-Charged"),
                 "creditsRemaining": response.headers.get("X-Credits-Remaining"),
             }
+        elif usd:
+            print("ArzDigital USD unit is ambiguous; FX conversion is withheld rather than guessed.")
         benchmarks = {}
         for slug, key, label in (
             ("gold-gerami-18", "gold18k", "طلای ۱۸ عیار (هر گرم)"),
