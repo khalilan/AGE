@@ -8,6 +8,11 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/digital_assets.json"
 HEADERS = {"User-Agent": "AGE-Portfolio-Monitor/2.0 (+https://khalilan.github.io/AGE/)", "Accept": "application/json"}
+previous = {}
+if OUT.exists():
+    previous = json.loads(OUT.read_text(encoding="utf-8"))
+    if not isinstance(previous, dict):
+        raise SystemExit("Previous digital asset snapshot has an invalid structure; refusing to overwrite it.")
 assets = {
     "USDT": {"name": "تتر", "kind": "crypto", "provider": "CoinGecko", "id": "tether"},
     "XAUT": {"name": "تترگلد", "kind": "crypto", "provider": "CoinGecko", "id": "tether-gold"},
@@ -206,6 +211,32 @@ for symbol, meta in assets.items():
     result["assets"].setdefault(symbol, {"symbol":symbol,"name":meta["name"],"kind":meta["kind"],
         "price":None,"currency":"USD","change24h":None,"marketCap":None,"volume24h":None,
         "updatedAt":None,"source":meta["provider"],"sourceUrl":None,"status":"داده در دسترس نیست"})
+
+for symbol, current in result["assets"].items():
+    old = previous.get("assets", {}).get(symbol, {})
+    if current.get("price") is None and old.get("price") is not None:
+        result["assets"][symbol] = {
+            **old,
+            "stale": True,
+            "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود.",
+        }
+
+old_fx = previous.get("fx", {})
+if result["fx"].get("usdToIrr") is None and old_fx.get("usdToIrr") is not None:
+    result["fx"] = {
+        **old_fx,
+        "stale": True,
+        "status": "نرخ تازه دریافت نشد؛ آخرین نرخ معتبر نمایش داده می‌شود.",
+    }
+
+benchmarks = result.setdefault("localBenchmarks", {})
+for key, old in previous.get("localBenchmarks", {}).items():
+    if key not in benchmarks and old.get("price") is not None:
+        benchmarks[key] = {
+            **old,
+            "stale": True,
+            "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود.",
+        }
 
 if not any(v.get("price") is not None for v in result["assets"].values()):
     raise SystemExit("No digital asset prices were retrieved; previous file was preserved.")
