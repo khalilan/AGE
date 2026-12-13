@@ -3,7 +3,7 @@ name: Update AGE market data
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 5-10 * * *"
+    - cron: "0 5-10 * * 0-3,6"
 
 permissions:
   contents: write
