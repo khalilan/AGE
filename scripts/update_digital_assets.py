@@ -30,6 +30,94 @@ try:
                         "updatedAt": fx_data.get("time_last_update_utc"), "nextUpdate": fx_data.get("time_next_update_utc")}
 except Exception as exc:
     print("USD/IRR FX update warning:", exc)
+# ArzDigital: one batched request for USD and local gold benchmarks.
+# Configure ARZDIGITAL_API_KEY as a GitHub Actions repository secret.
+arz_key = os.getenv("ARZDIGITAL_API_KEY", "").strip()
+if arz_key:
+    try:
+        response = requests.get(
+            "https://api.arzdigital.com/v1/prices",
+            headers={"X-API-Key": arz_key, **HEADERS},
+            params={"slugs": "united-states-dollar,gold-gerami-18,emami-gold"},
+            timeout=20,
+        )
+        response.raise_for_status()
+        print("ArzDigital credits charged:", response.headers.get("X-Credits-Charged", "not supplied"))
+        print("ArzDigital credits remaining:", response.headers.get("X-Credits-Remaining", "not supplied"))
+        arz_payload = response.json()
+
+        def walk_records(node):
+            if isinstance(node, dict):
+                yield node
+                for value in node.values():
+                    yield from walk_records(value)
+            elif isinstance(node, list):
+                for value in node:
+                    yield from walk_records(value)
+
+        records = list(walk_records(arz_payload))
+        def record_for(slug):
+            for item in records:
+                text = " ".join(str(item.get(k, "")) for k in ("slug", "symbol", "id", "name", "title")).lower()
+                if slug in text:
+                    return item
+            return None
+
+        def price_value(item):
+            if not item:
+                return None, None
+            for key in ("price_irr", "priceIRR", "irr", "price_toman", "priceToman",
+                        "toman", "price", "value", "rate", "lastPrice"):
+                value = item.get(key)
+                if isinstance(value, (int, float)):
+                    unit = "IRR" if "irr" in key.lower() else "IRT" if "toman" in key.lower() else None
+                    return float(value), unit
+            return None, None
+
+        usd_row = record_for("united-states-dollar")
+        usd_price, usd_unit = price_value(usd_row)
+        if usd_price is not None:
+            if usd_unit == "IRT":
+                usd_price *= 10
+            result["fx"] = {
+                "usdToIrr": usd_price,
+                "source": "ArzDigital API",
+                "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "unitDetected": usd_unit or "API native price field; verify account documentation",
+                "creditsCharged": response.headers.get("X-Credits-Charged"),
+                "creditsRemaining": response.headers.get("X-Credits-Remaining"),
+            }
+
+        gold_rows = {}
+        for slug, key, label in (
+            ("gold-gerami-18", "gold18k", "طلای ۱۸ عیار (گرمی)"),
+            ("emami-gold", "goldEmami", "سکه امامی"),
+        ):
+            row = record_for(slug)
+            value, unit = price_value(row)
+            if value is not None:
+                gold_rows[key] = {
+                    "name": label, "price": value, "unit": unit or "API native unit",
+                    "slug": slug, "source": "ArzDigital API",
+                    "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                }
+        if gold_rows:
+            result["localBenchmarks"] = gold_rows
+        result["arzdigital"] = {
+            "status": "updated",
+            "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "creditsCharged": response.headers.get("X-Credits-Charged"),
+            "creditsRemaining": response.headers.get("X-Credits-Remaining"),
+            "requestedSlugs": ["united-states-dollar", "gold-gerami-18", "emami-gold"],
+        }
+    except Exception as exc:
+        print("ArzDigital batch update warning:", exc)
+        result["arzdigital"] = {"status": "error", "message": str(exc)}
+else:
+    print("ArzDigital skipped: ARZDIGITAL_API_KEY secret is not configured.")
+    result["arzdigital"] = {"status": "not_configured",
+        "message": "Add ARZDIGITAL_API_KEY to GitHub Actions repository secrets."}
+
 ids = ",".join(v["id"] for k,v in assets.items() if v["provider"] == "CoinGecko")
 try:
     headers = dict(HEADERS)
