@@ -38,6 +38,7 @@ jobs:
       - name: Fetch digital asset and foreign stock data
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          ARZDIGITAL_API_KEY: ${{ secrets.ARZDIGITAL_API_KEY }}
         run: python scripts/update_digital_assets.py
       - name: Commit market data
         run: |
