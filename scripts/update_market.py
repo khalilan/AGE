@@ -121,6 +121,35 @@ if not matched:
         "API returned zero matching AGE tickers using l18; market.json was not changed"
     )
 
+ayar_nav = None
+try:
+    ayar_id = (matched.get("عیار") or {}).get("instrumentId")
+    if ayar_id:
+        nav_response = requests.get(
+            f"https://cdn.tsetmc.com/api/Fund/GetETFByInsCode/{ayar_id}",
+            headers=headers, timeout=20
+        )
+        nav_response.raise_for_status()
+        nav_payload = nav_response.json()
+        nav_row = nav_payload.get("etf") or nav_payload.get("fund") or nav_payload
+        if isinstance(nav_row, list) and nav_row:
+            nav_row = nav_row[0]
+        if isinstance(nav_row, dict):
+            redemption = number(nav_row.get("pRedTran"))
+            subscription = number(nav_row.get("pSubTran"))
+            if redemption is not None or subscription is not None:
+                ayar_nav = {
+                    "navRedemption": redemption,
+                    "navSubscription": subscription,
+                    "date": nav_row.get("deven"),
+                    "time": nav_row.get("hEven"),
+                    "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "source": "TSETMC Fund API",
+                    "sourceUrl": "https://cdn.tsetmc.com/api/Fund/GetETFByInsCode/" + str(ayar_id),
+                }
+except Exception as exc:
+    print("AYAR NAV update warning:", exc)
+
 missing = [symbol for symbol in SYMBOLS if symbol not in matched]
 result = {
     "source": "BrsApi / TSETMC AllSymbols",
