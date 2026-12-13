@@ -43,6 +43,28 @@ try:
 except Exception as exc:
     print("CoinGecko update warning:", exc)
 
+# If CoinGecko is rate-limited or requires a key, use Binance public spot tickers.
+if not any(result["assets"].get(s, {}).get("price") is not None for s in ("USDT","XAUT","PAXG","BTC","LINK","SOL","ETH")):
+    pairs = {"USDT":"USDTUSDC","XAUT":"XAUTUSDT","PAXG":"PAXGUSDT","BTC":"BTCUSDT",
+             "LINK":"LINKUSDT","SOL":"SOLUSDT","ETH":"ETHUSDT"}
+    try:
+        r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
+            params={"symbols": json.dumps(list(pairs.values()), separators=(",",":"))},
+            headers=HEADERS, timeout=25)
+        r.raise_for_status()
+        rows = {x.get("symbol"):x for x in r.json()}
+        for symbol, pair in pairs.items():
+            q = rows.get(pair)
+            if q and q.get("lastPrice") is not None:
+                result["assets"][symbol] = {"symbol":symbol,"name":assets[symbol]["name"],
+                    "kind":"crypto","price":float(q["lastPrice"]),"currency":"USD",
+                    "change24h":float(q["priceChangePercent"]),"marketCap":None,
+                    "volume24h":float(q["quoteVolume"]) if q.get("quoteVolume") else None,
+                    "updatedAt":result["updatedAt"],"source":"Binance Spot API",
+                    "sourceUrl":"https://www.binance.com/en/markets/overview"}
+    except Exception as exc:
+        print("Binance fallback warning:", exc)
+
 # USOon: CoinMarketCap's public/keyless simple-price endpoint (asset ID 39250).
 try:
     r = requests.get("https://pro-api.coinmarketcap.com/public-api/v2/simple/price",
