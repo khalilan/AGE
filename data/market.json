@@ -4,13 +4,21 @@
     1,
     2
   ],
-  "updatedAt": "2026-12-13T17:04:32+00:00",
+  "updatedAt": "2026-12-13T17:48:01+00:00",
   "requestedCount": 35,
   "matchedCount": 34,
   "missingSymbols": [
     "فپردیس"
   ],
-  "ayarNAV": null,
+  "ayarNAV": {
+    "navRedemption": 674979.0,
+    "navSubscription": 678057.0,
+    "date": 20261213,
+    "time": 175803,
+    "updatedAt": "2026-12-13T17:48:01+00:00",
+    "source": "TSETMC Fund API",
+    "sourceUrl": "https://cdn.tsetmc.com/api/Fund/GetETFByInsCode/34144395039913458"
+  },
   "symbols": {
     "عیار": {
       "symbol": "عیار",
