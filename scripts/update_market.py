@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Fetch TSETMC symbols from BrsApi and publish only the AGE portfolio watchlist."""
-import json, os, sys, unicodedata
+"""Fetch BrsApi/TSETMC data and publish only AGE's portfolio watchlist."""
+import json
+import os
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
+
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +18,8 @@ URL = "https://Api.BrsApi.ir/Tsetmc/AllSymbols.php"
 
 def norm(value):
     value = unicodedata.normalize("NFKC", str(value or "")).strip()
-    return value.replace("ي", "ی").replace("ك", "ک").replace("\u200c", "").replace(" ", "").upper()
+    return (value.replace("ي", "ی").replace("ك", "ک")
+            .replace("\u200c", "").replace(" ", "").upper())
 
 def number(value):
     if value is None or value == "":
@@ -31,9 +35,12 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
 }
-response = requests.get(URL, params={"key": API_KEY, "type": 1}, headers=headers, timeout=40)
+response = requests.get(
+    URL, params={"key": API_KEY, "type": 1}, headers=headers, timeout=40
+)
 response.raise_for_status()
 payload = response.json()
+
 if isinstance(payload, dict):
     rows = payload.get("data") or payload.get("symbols") or payload.get("result") or []
 else:
@@ -41,39 +48,94 @@ else:
 if not isinstance(rows, list):
     raise RuntimeError("Unexpected API response: expected a list of symbols")
 
-wanted = {norm(s): s for s in SYMBOLS}
+# BrsApi field guide: l18 is the trading ticker; l30 is the company name.
+wanted = {norm(symbol): symbol for symbol in SYMBOLS}
 matched = {}
+
 for row in rows:
     if not isinstance(row, dict):
         continue
-    ticker = norm(row.get("l30") or row.get("symbol") or row.get("ticker"))
+    ticker = norm(row.get("l18"))
+    if not ticker:
+        ticker = norm(row.get("symbol") or row.get("ticker"))
     if ticker not in wanted:
         continue
+
     symbol = wanted[ticker]
     matched[symbol] = {
         "symbol": symbol,
+        "companyName": row.get("l30"),
+        "isin": row.get("isin"),
+        "instrumentId": row.get("id"),
+        "industry": row.get("cs"),
+        "industryId": row.get("cs_id"),
+        "time": row.get("time"),
         "marketPrice": number(row.get("pc")),
+        "priceChange": number(row.get("pcc")),
         "dailyPct": number(row.get("pcp")),
-        "tvol": number(row.get("tvol")),
+        "lastPrice": number(row.get("pl")),
+        "lastPriceChange": number(row.get("plc")),
+        "lastPricePct": number(row.get("plp")),
+        "firstPrice": number(row.get("pf")),
+        "yesterdayPrice": number(row.get("py")),
+        "lowPrice": number(row.get("pmin")),
+        "highPrice": number(row.get("pmax")),
+        "allowedLow": number(row.get("tmin")),
+        "allowedHigh": number(row.get("tmax")),
+        "volume": number(row.get("tvol")),
+        "tradeCount": number(row.get("tno")),
+        "tradeValue": number(row.get("tval")),
+        "marketValue": number(row.get("mv")),
+        "sharesCount": number(row.get("z")),
+        "baseVolume": number(row.get("bvol")),
+        "eps": number(row.get("eps")),
+        "pe": number(row.get("pe")),
+        "buyICount": number(row.get("Buy_CountI")),
+        "buyNCount": number(row.get("Buy_CountN")),
+        "sellICount": number(row.get("Sell_CountI")),
+        "sellNCount": number(row.get("Sell_CountN")),
         "buyIVolume": number(row.get("Buy_I_Volume")),
+        "buyNVolume": number(row.get("Buy_N_Volume")),
+        "sellIVolume": number(row.get("Sell_I_Volume")),
         "sellNVolume": number(row.get("Sell_N_Volume")),
+        "orderBook": {
+            "buy": [
+                {"count": number(row.get(f"zd{i}")),
+                 "volume": number(row.get(f"qd{i}")),
+                 "price": number(row.get(f"pd{i}"))}
+                for i in range(1, 6)
+            ],
+            "sell": [
+                {"count": number(row.get(f"zo{i}")),
+                 "volume": number(row.get(f"qo{i}")),
+                 "price": number(row.get(f"po{i}"))}
+                for i in range(1, 6)
+            ],
+        },
     }
 
 if not matched:
-    raise RuntimeError("API returned zero matching AGE symbols; existing market.json was not changed")
+    raise RuntimeError(
+        "API returned zero matching AGE tickers using l18; market.json was not changed"
+    )
 
-missing = [s for s in SYMBOLS if s not in matched]
+missing = [symbol for symbol in SYMBOLS if symbol not in matched]
 result = {
     "source": "BrsApi / TSETMC AllSymbols",
+    "type": 1,
     "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "requestedCount": len(SYMBOLS),
     "matchedCount": len(matched),
     "missingSymbols": missing,
     "symbols": matched,
 }
+
 out = ROOT / "data/market.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 tmp = out.with_suffix(".tmp")
 tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 tmp.replace(out)
-print(f"Updated {len(matched)}/{len(SYMBOLS)} symbols; missing: {', '.join(missing) if missing else 'none'}")
+print(
+    f"Updated {len(matched)}/{len(SYMBOLS)} symbols; "
+    f"missing: {', '.join(missing) if missing else 'none'}"
+)
