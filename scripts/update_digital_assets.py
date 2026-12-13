@@ -19,19 +19,9 @@ assets = {
     "USOon": {"name": "صندوق نفت USO (توکنیزه‌شده)", "kind": "tokenized-etf", "provider": "CoinMarketCap public endpoint", "id": "39250"},
     "ANT": {"name": "Anthropic", "kind": "us-stock", "provider": "Yahoo Finance chart", "id": "ANT"},
 }
-result = {"source": "CoinGecko / CoinMarketCap / Yahoo Finance", "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "assets": {}, "fx": {"usdToIrr": None, "source": "open.er-api.com", "updatedAt": None}}
-try:
-    fx_response = requests.get("https://open.er-api.com/v6/latest/USD", headers=HEADERS, timeout=25)
-    fx_response.raise_for_status()
-    fx_data = fx_response.json()
-    irr = (fx_data.get("rates") or {}).get("IRR")
-    if irr:
-        result["fx"] = {"usdToIrr": float(irr), "source": "ExchangeRate-API (open.er-api.com)",
-                        "updatedAt": fx_data.get("time_last_update_utc"), "nextUpdate": fx_data.get("time_next_update_utc")}
-except Exception as exc:
-    print("USD/IRR FX update warning:", exc)
-# ArzDigital: one batched request for USD and local gold benchmarks.
-# Configure ARZDIGITAL_API_KEY as a GitHub Actions repository secret.
+result = {"source": "CoinGecko / CoinMarketCap / Yahoo Finance", "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "assets": {}, "fx": {"usdToIrr": None, "source": "ArzDigital API", "updatedAt": None}}
+# ArzDigital: one batched request for USD, 18K gold and Emami coin.
+# The API key is kept in GitHub Actions Secrets; never place it in client-side HTML.
 arz_key = os.getenv("ARZDIGITAL_API_KEY", "").strip()
 if arz_key:
     try:
@@ -42,69 +32,83 @@ if arz_key:
             timeout=20,
         )
         response.raise_for_status()
+        payload = response.json()
         print("ArzDigital credits charged:", response.headers.get("X-Credits-Charged", "not supplied"))
         print("ArzDigital credits remaining:", response.headers.get("X-Credits-Remaining", "not supplied"))
-        arz_payload = response.json()
 
-        def walk_records(node):
+        def walk_records(node, path=()):
             if isinstance(node, dict):
-                yield node
-                for value in node.values():
-                    yield from walk_records(value)
+                yield path, node
+                for key, value in node.items():
+                    yield from walk_records(value, path + (str(key).lower(),))
             elif isinstance(node, list):
-                for value in node:
-                    yield from walk_records(value)
+                for index, value in enumerate(node):
+                    yield from walk_records(value, path + (str(index),))
 
-        records = list(walk_records(arz_payload))
-        def record_for(slug):
-            for item in records:
-                text = " ".join(str(item.get(k, "")) for k in ("slug", "symbol", "id", "name", "title")).lower()
-                if slug in text:
+        records = list(walk_records(payload))
+        def find_record(slug):
+            for path, item in records:
+                keys = " ".join(path + tuple(str(item.get(k, "")).lower() for k in
+                    ("slug", "symbol", "id", "name", "title", "key")))
+                if slug.lower() in keys:
                     return item
             return None
 
-        def price_value(item):
-            if not item:
+        def find_numeric_price(item):
+            if not isinstance(item, dict):
                 return None, None
-            for key in ("price_irr", "priceIRR", "irr", "price_toman", "priceToman",
-                        "toman", "price", "value", "rate", "lastPrice"):
+            for key in ("price_irr", "priceIRR", "price_irt", "priceIRT",
+                        "price_toman", "priceToman", "price", "value", "rate",
+                        "last_price", "lastPrice", "current_price", "currentPrice"):
                 value = item.get(key)
                 if isinstance(value, (int, float)):
-                    unit = "IRR" if "irr" in key.lower() else "IRT" if "toman" in key.lower() else None
+                    low = key.lower()
+                    unit = "IRR" if ("irr" in low or item.get("currency") == "IRR") else (
+                        "IRT" if ("toman" in low or "irt" in low or item.get("currency") in ("IRT","TOMAN")) else None)
                     return float(value), unit
+                if isinstance(value, dict):
+                    for subkey in ("irr", "irt", "toman", "value", "amount"):
+                        subvalue = value.get(subkey)
+                        if isinstance(subvalue, (int, float)):
+                            unit = "IRR" if subkey == "irr" else "IRT" if subkey in ("irt","toman") else None
+                            return float(subvalue), unit
             return None, None
 
-        usd_row = record_for("united-states-dollar")
-        usd_price, usd_unit = price_value(usd_row)
-        if usd_price is not None:
-            if usd_unit == "IRT":
-                usd_price *= 10
+        def save_benchmark(slug, label):
+            item = find_record(slug)
+            value, unit = find_numeric_price(item)
+            if value is None:
+                print(f"ArzDigital: no numeric price parsed for {slug}; keys:",
+                      list(item.keys()) if isinstance(item, dict) else "record not found")
+                return None
+            updated = (item.get("updatedAt") or item.get("updated_at") or item.get("timestamp")
+                       or datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            return {
+                "name": label, "price": value, "unit": unit or item.get("unit") or item.get("currency") or "API native unit",
+                "slug": slug, "source": "ArzDigital API", "updatedAt": str(updated)
+            }
+
+        usd = save_benchmark("united-states-dollar", "دلار آمریکا")
+        if usd:
+            usd_value = usd["price"] * (10 if usd["unit"] == "IRT" else 1)
             result["fx"] = {
-                "usdToIrr": usd_price,
-                "source": "ArzDigital API",
-                "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "unitDetected": usd_unit or "API native price field; verify account documentation",
+                "usdToIrr": usd_value, "source": "ArzDigital API",
+                "updatedAt": usd["updatedAt"], "unitDetected": usd["unit"],
                 "creditsCharged": response.headers.get("X-Credits-Charged"),
                 "creditsRemaining": response.headers.get("X-Credits-Remaining"),
             }
-
-        gold_rows = {}
+        benchmarks = {}
         for slug, key, label in (
-            ("gold-gerami-18", "gold18k", "طلای ۱۸ عیار (گرمی)"),
+            ("gold-gerami-18", "gold18k", "طلای ۱۸ عیار (هر گرم)"),
             ("emami-gold", "goldEmami", "سکه امامی"),
         ):
-            row = record_for(slug)
-            value, unit = price_value(row)
-            if value is not None:
-                gold_rows[key] = {
-                    "name": label, "price": value, "unit": unit or "API native unit",
-                    "slug": slug, "source": "ArzDigital API",
-                    "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                }
-        if gold_rows:
-            result["localBenchmarks"] = gold_rows
+            item = save_benchmark(slug, label)
+            if item:
+                benchmarks[key] = item
+        if benchmarks:
+            result["localBenchmarks"] = benchmarks
         result["arzdigital"] = {
-            "status": "updated",
+            "status": "updated" if usd or benchmarks else "unparsed",
             "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "creditsCharged": response.headers.get("X-Credits-Charged"),
             "creditsRemaining": response.headers.get("X-Credits-Remaining"),
