@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fetch BrsApi/TSETMC data and publish only AGE's portfolio watchlist."""
+import difflib
 import json
 import os
 import unicodedata
@@ -196,6 +197,37 @@ for symbol, item in matched.items():
         print(f"Historical performance warning for {symbol}:", exc)
 
 missing = [symbol for symbol in SYMBOLS if symbol not in matched]
+
+# Diagnostic only: suggest possible API records for unmatched tickers.
+# These candidates are never auto-matched; a stable identifier must be verified first.
+unmatched_diagnostics = {}
+for missing_symbol in missing:
+    target = norm(missing_symbol)
+    candidates = []
+    for row, symbol_type in market_rows:
+        api_ticker = norm(row.get("l18") or row.get("symbol") or row.get("ticker"))
+        company_name = norm(row.get("l30"))
+        ticker_score = difflib.SequenceMatcher(None, target, api_ticker).ratio() if api_ticker else 0
+        name_score = difflib.SequenceMatcher(None, target, company_name).ratio() if company_name else 0
+        if target and company_name and target in company_name:
+            name_score = 1.0
+        score = max(ticker_score, name_score * 0.85)
+        if score >= 0.45:
+            candidates.append({
+                "ticker": row.get("l18") or row.get("symbol") or row.get("ticker"),
+                "companyName": row.get("l30"),
+                "isin": row.get("isin"),
+                "instrumentId": row.get("id"),
+                "marketType": symbol_type,
+                "tickerSimilarity": round(ticker_score, 3),
+                "nameSimilarity": round(name_score, 3),
+            })
+    candidates.sort(
+        key=lambda item: max(item["tickerSimilarity"], item["nameSimilarity"] * 0.85),
+        reverse=True
+    )
+    unmatched_diagnostics[missing_symbol] = candidates[:5]
+
 result = {
     "source": "BrsApi / TSETMC AllSymbols",
     "typesQueried": [1, 2],
@@ -203,6 +235,7 @@ result = {
     "requestedCount": len(SYMBOLS),
     "matchedCount": len(matched),
     "missingSymbols": missing,
+    "unmatchedDiagnostics": unmatched_diagnostics,
     "ayarNAV": ayar_nav,
     "symbols": matched,
 }
