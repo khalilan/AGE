@@ -4,7 +4,7 @@
     1,
     2
   ],
-  "updatedAt": "2026-12-14T15:29:24+00:00",
+  "updatedAt": "2026-12-14T16:46:01+00:00",
   "requestedCount": 35,
   "matchedCount": 33,
   "missingSymbols": [
@@ -16,7 +16,7 @@
     "navSubscription": 668324.0,
     "date": 20261214,
     "time": 175802,
-    "updatedAt": "2026-12-14T15:12:45+00:00",
+    "updatedAt": "2026-12-14T16:29:55+00:00",
     "source": "TSETMC Fund API",
     "sourceUrl": "https://cdn.tsetmc.com/api/Fund/GetETFByInsCode/34144395039913458"
   },
@@ -119,13 +119,13 @@
         "rangeHigh": 758991.0,
         "currentPrice": 665780.0,
         "rangePositionPct": 71.14308800629081,
-        "weekPct": -2.718913860883354,
-        "monthPct": 1.3145814701801317,
-        "sixMonthsPct": 35.742293239068815,
+        "weekPct": -5.279496478106783,
+        "monthPct": 0.6980103302503871,
+        "sixMonthsPct": 34.402176985004964,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:13:46+00:00"
+        "updatedAt": "2026-12-14T16:30:26+00:00"
       }
     },
     "شپنا": {
@@ -222,17 +222,17 @@
         ]
       },
       "performance": {
-        "rangeLow": 7480.0,
+        "rangeLow": 7700.0,
         "rangeHigh": 15710.0,
         "currentPrice": 15410.0,
-        "rangePositionPct": 96.35479951397326,
-        "weekPct": 4.158004158004158,
-        "monthPct": 17.974882260596537,
-        "sixMonthsPct": 106.74002751031635,
+        "rangePositionPct": 96.25468164794007,
+        "weekPct": 3.7012113055181706,
+        "monthPct": 17.45426829268293,
+        "sixMonthsPct": 106.01604278074865,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:14:48+00:00"
+        "updatedAt": "2026-12-14T16:30:27+00:00"
       }
     },
     "وبملت": {
@@ -330,16 +330,16 @@
       },
       "performance": {
         "rangeLow": 1073.0,
-        "rangeHigh": 1918.0,
+        "rangeHigh": 1972.0,
         "currentPrice": 1915.0,
-        "rangePositionPct": 99.64497041420118,
-        "weekPct": 12.88993525603297,
-        "monthPct": 29.41970310391362,
-        "sixMonthsPct": 59.03814262023217,
+        "rangePositionPct": 93.65962180200222,
+        "weekPct": 9.742120343839545,
+        "monthPct": 25.738673670387403,
+        "sixMonthsPct": 54.31103948428686,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:15:49+00:00"
+        "updatedAt": "2026-12-14T16:30:58+00:00"
       }
     },
     "فملی": {
@@ -440,13 +440,13 @@
         "rangeHigh": 34180.0,
         "currentPrice": 28420.0,
         "rangePositionPct": 70.59724349157733,
-        "weekPct": 0.589868147120054,
-        "monthPct": 4.694835680751175,
-        "sixMonthsPct": 49.04884318766067,
+        "weekPct": -3.3662019721183323,
+        "monthPct": 3.3830483812295364,
+        "sixMonthsPct": 41.88716924613081,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:16:50+00:00"
+        "updatedAt": "2026-12-14T16:31:29+00:00"
       }
     },
     "خساپا": {
@@ -544,16 +544,16 @@
       },
       "performance": {
         "rangeLow": 457.0,
-        "rangeHigh": 856.0,
+        "rangeHigh": 881.0,
         "currentPrice": 880.0,
-        "rangePositionPct": 100,
-        "weekPct": 5.5487053020961685,
-        "monthPct": 43.6241610738255,
-        "sixMonthsPct": 62.12121212121211,
+        "rangePositionPct": 99.76415094339622,
+        "weekPct": 8.64197530864197,
+        "monthPct": 44.97528830313016,
+        "sixMonthsPct": 66.03773584905662,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:16:51+00:00"
+        "updatedAt": "2026-12-14T16:32:00+00:00"
       }
     },
     "آب": {
@@ -651,16 +651,16 @@
       },
       "performance": {
         "rangeLow": 7652.0,
-        "rangeHigh": 11310.0,
+        "rangeHigh": 11640.0,
         "currentPrice": 11640.0,
         "rangePositionPct": 100,
-        "weekPct": 15.762538382804504,
-        "monthPct": 1031.0,
-        "sixMonthsPct": 1031.0,
+        "weekPct": 15.705765407554662,
+        "monthPct": 1064.0,
+        "sixMonthsPct": 1064.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:17:22+00:00"
+        "updatedAt": "2026-12-14T16:32:02+00:00"
       }
     },
     "تاصیکو": {
@@ -757,17 +757,17 @@
         ]
       },
       "performance": {
-        "rangeLow": 12890.0,
+        "rangeLow": 13340.0,
         "rangeHigh": 45950.0,
         "currentPrice": 38550.0,
-        "rangePositionPct": 77.61645493042953,
-        "weekPct": -1.343617815376963,
-        "monthPct": 6.4143853998926526,
-        "sixMonthsPct": 214.93248610007942,
+        "rangePositionPct": 77.30757436369213,
+        "weekPct": -6.794003868471954,
+        "monthPct": 3.240492769148373,
+        "sixMonthsPct": 197.45370370370372,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:17:24+00:00"
+        "updatedAt": "2026-12-14T16:33:03+00:00"
       }
     },
     "کاوان": {
@@ -865,16 +865,16 @@
       },
       "performance": {
         "rangeLow": 34000.0,
-        "rangeHigh": 52900.0,
+        "rangeHigh": 54480.0,
         "currentPrice": 54480.0,
         "rangePositionPct": 100,
-        "weekPct": 9.252375051631567,
-        "monthPct": 5190.0,
+        "weekPct": 9.244034489673147,
+        "monthPct": 5348.0,
         "sixMonthsPct": null,
-        "historyCount": 50,
-        "asOf": "20261213",
+        "historyCount": 51,
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:17:25+00:00"
+        "updatedAt": "2026-12-14T16:33:34+00:00"
       }
     },
     "فنقره": {
@@ -975,13 +975,13 @@
         "rangeHigh": 34490.0,
         "currentPrice": 31790.0,
         "rangePositionPct": 85.93017196456488,
-        "weekPct": 0.03062787136294265,
-        "monthPct": 11.811023622047244,
+        "weekPct": -5.33055390113163,
+        "monthPct": 7.326130992572577,
         "sixMonthsPct": null,
-        "historyCount": 93,
-        "asOf": "20261213",
+        "historyCount": 94,
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:17:56+00:00"
+        "updatedAt": "2026-12-14T16:33:36+00:00"
       }
     },
     "مایکت": {
@@ -1079,16 +1079,16 @@
       },
       "performance": {
         "rangeLow": 187940.0,
-        "rangeHigh": 363700.0,
+        "rangeHigh": 374600.0,
         "currentPrice": 374600.0,
         "rangePositionPct": 100,
-        "weekPct": 15.828025477707008,
-        "monthPct": 79.87141444114738,
-        "sixMonthsPct": 36270.0,
+        "weekPct": 15.831787260358698,
+        "monthPct": 79.92315081652256,
+        "sixMonthsPct": 37360.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:18:57+00:00"
+        "updatedAt": "2026-12-14T16:33:37+00:00"
       }
     },
     "سیمکات": {
@@ -1189,13 +1189,13 @@
         "rangeHigh": 81990.0,
         "currentPrice": 77280.0,
         "rangePositionPct": 87.56698255154028,
-        "weekPct": 2.977602108036881,
-        "monthPct": 25.598585891049332,
-        "sixMonthsPct": 7716.0,
+        "weekPct": -1.1385441985416356,
+        "monthPct": 22.939866369710458,
+        "sixMonthsPct": 7628.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:18:58+00:00"
+        "updatedAt": "2026-12-14T16:34:38+00:00"
       }
     },
     "شکیمیا": {
@@ -1296,13 +1296,13 @@
         "rangeHigh": 11670.0,
         "currentPrice": 11570.0,
         "rangePositionPct": 98.32467750041883,
-        "weekPct": 6.126295947219607,
-        "monthPct": 31.388564760793457,
+        "weekPct": 5.952380952380953,
+        "monthPct": 31.328036322360965,
         "sixMonthsPct": null,
-        "historyCount": 101,
-        "asOf": "20261213",
+        "historyCount": 102,
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:18:59+00:00"
+        "updatedAt": "2026-12-14T16:35:09+00:00"
       }
     },
     "لبن": {
@@ -1403,13 +1403,13 @@
         "rangeHigh": 16930.0,
         "currentPrice": 16160.0,
         "rangePositionPct": 89.62264150943396,
-        "weekPct": 0.36452004860267895,
-        "monthPct": 28.760717069368667,
+        "weekPct": -1.4634146341463428,
+        "monthPct": 22.610015174506827,
         "sixMonthsPct": null,
-        "historyCount": 118,
-        "asOf": "20261213",
+        "historyCount": 119,
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:20:00+00:00"
+        "updatedAt": "2026-12-14T16:36:10+00:00"
       }
     },
     "ختوسعه": {
@@ -1510,13 +1510,13 @@
         "rangeHigh": 6521.0,
         "currentPrice": 6250.0,
         "rangePositionPct": 74.45805843543826,
-        "weekPct": 507.0,
-        "monthPct": 507.0,
-        "sixMonthsPct": 507.0,
+        "weekPct": 525.0,
+        "monthPct": 525.0,
+        "sixMonthsPct": 525.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:20:01+00:00"
+        "updatedAt": "2026-12-14T16:36:41+00:00"
       }
     },
     "فکور": {
@@ -1614,16 +1614,16 @@
       },
       "performance": {
         "rangeLow": 5560.0,
-        "rangeHigh": 12760.0,
+        "rangeHigh": 12790.0,
         "currentPrice": 12360.0,
-        "rangePositionPct": 94.44444444444444,
-        "weekPct": 12.355555555555565,
-        "monthPct": 50.297265160523196,
-        "sixMonthsPct": 1164.0,
+        "rangePositionPct": 94.05255878284923,
+        "weekPct": 6.735751295336789,
+        "monthPct": 42.72517321016167,
+        "sixMonthsPct": 1136.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:20:02+00:00"
+        "updatedAt": "2026-12-14T16:37:42+00:00"
       }
     },
     "وسرمایه": {
@@ -1721,16 +1721,16 @@
       },
       "performance": {
         "rangeLow": 3530.0,
-        "rangeHigh": 6750.0,
+        "rangeHigh": 6780.0,
         "currentPrice": 6570.0,
-        "rangePositionPct": 94.40993788819875,
-        "weekPct": 8.538587848932666,
-        "monthPct": 26.38623326959848,
+        "rangePositionPct": 93.53846153846153,
+        "weekPct": 4.784688995215314,
+        "monthPct": 24.904942965779476,
         "sixMonthsPct": null,
-        "historyCount": 96,
-        "asOf": "20261213",
+        "historyCount": 97,
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:20:33+00:00"
+        "updatedAt": "2026-12-14T16:37:43+00:00"
       }
     },
     "داروند": {
@@ -1828,16 +1828,16 @@
       },
       "performance": {
         "rangeLow": 5083.0,
-        "rangeHigh": 14840.0,
+        "rangeHigh": 15280.0,
         "currentPrice": 15230.0,
-        "rangePositionPct": 100,
-        "weekPct": 6.303724928366772,
-        "monthPct": 38.821328344246965,
+        "rangePositionPct": 99.50965970383446,
+        "weekPct": 8.708065667380449,
+        "monthPct": 38.58052775250227,
         "sixMonthsPct": null,
-        "historyCount": 87,
-        "asOf": "20261213",
+        "historyCount": 88,
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:20:34+00:00"
+        "updatedAt": "2026-12-14T16:38:44+00:00"
       }
     },
     "ذرت": {
@@ -1938,13 +1938,13 @@
         "rangeHigh": 27780.0,
         "currentPrice": 10820.0,
         "rangePositionPct": 12.93634496919918,
-        "weekPct": 0.3603603603603567,
-        "monthPct": 29.98833138856476,
-        "sixMonthsPct": 1014.0,
+        "weekPct": -3.3065236818587973,
+        "monthPct": 23.234624145785876,
+        "sixMonthsPct": 982.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:21:35+00:00"
+        "updatedAt": "2026-12-14T16:39:46+00:00"
       }
     },
     "سیسکو": {
@@ -2041,17 +2041,17 @@
         ]
       },
       "performance": {
-        "rangeLow": 3018.0,
+        "rangeLow": 3040.0,
         "rangeHigh": 7700.0,
         "currentPrice": 7270.0,
-        "rangePositionPct": 90.81589064502349,
-        "weekPct": -2.73972602739726,
-        "monthPct": 14.147909967845651,
-        "sixMonthsPct": 142.23814397816446,
+        "rangePositionPct": 90.77253218884121,
+        "weekPct": 0.9722222222222188,
+        "monthPct": 14.308176100628934,
+        "sixMonthsPct": 140.88800530152417,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:22:36+00:00"
+        "updatedAt": "2026-12-14T16:40:47+00:00"
       }
     },
     "زشک": {
@@ -2152,13 +2152,13 @@
         "rangeHigh": 24420.0,
         "currentPrice": 23800.0,
         "rangePositionPct": 95.7140882068298,
-        "weekPct": -0.7280513918629605,
-        "monthPct": 27.995582551076748,
+        "weekPct": 3.5232709873858292,
+        "monthPct": 31.419105466593034,
         "sixMonthsPct": null,
-        "historyCount": 81,
-        "asOf": "20261213",
+        "historyCount": 82,
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:23:07+00:00"
+        "updatedAt": "2026-12-14T16:40:48+00:00"
       }
     },
     "جوانه کوچک": {
@@ -2265,7 +2265,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:24:08+00:00"
+        "updatedAt": "2026-12-14T16:41:50+00:00"
       }
     },
     "خگلپا": {
@@ -2363,16 +2363,16 @@
       },
       "performance": {
         "rangeLow": 3191.0,
-        "rangeHigh": 9360.0,
+        "rangeHigh": 9640.0,
         "currentPrice": 9240.0,
-        "rangePositionPct": 98.05479007942941,
-        "weekPct": 14.987714987714984,
-        "monthPct": 48.57142857142858,
-        "sixMonthsPct": 836.0,
+        "rangePositionPct": 93.79748798263296,
+        "weekPct": 10.262529832935563,
+        "monthPct": 42.59259259259258,
+        "sixMonthsPct": 824.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:24:10+00:00"
+        "updatedAt": "2026-12-14T16:41:51+00:00"
       }
     },
     "آلومینا": {
@@ -2479,7 +2479,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:25:11+00:00"
+        "updatedAt": "2026-12-14T16:41:52+00:00"
       }
     },
     "غویتا": {
@@ -2580,13 +2580,13 @@
         "rangeHigh": 8040.0,
         "currentPrice": 5140.0,
         "rangePositionPct": 33.48623853211009,
-        "weekPct": 7.758620689655182,
-        "monthPct": 19.047619047619047,
-        "sixMonthsPct": 31.752305665349144,
+        "weekPct": 8.438818565400851,
+        "monthPct": 18.981481481481488,
+        "sixMonthsPct": 31.525076765609008,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:25:12+00:00"
+        "updatedAt": "2026-12-14T16:42:23+00:00"
       }
     },
     "فجهان": {
@@ -2687,13 +2687,13 @@
         "rangeHigh": 5270.0,
         "currentPrice": 5050.0,
         "rangePositionPct": 94.1952506596306,
-        "weekPct": 9.052631578947379,
-        "monthPct": 36.6754617414248,
-        "sixMonthsPct": 198.90363531448355,
+        "weekPct": 3.2719836400818103,
+        "monthPct": 33.5978835978836,
+        "sixMonthsPct": 185.14963297571992,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:25:43+00:00"
+        "updatedAt": "2026-12-14T16:42:24+00:00"
       }
     },
     "داتام": {
@@ -2800,7 +2800,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:26:14+00:00"
+        "updatedAt": "2026-12-14T16:42:55+00:00"
       }
     },
     "زهلال": {
@@ -2898,16 +2898,16 @@
       },
       "performance": {
         "rangeLow": 35002.0,
-        "rangeHigh": 91620.0,
+        "rangeHigh": 94160.0,
         "currentPrice": 89920.0,
-        "rangePositionPct": 96.99742131477622,
-        "weekPct": 11.883490392852769,
-        "monthPct": 41.2328132241619,
-        "sixMonthsPct": 9042.0,
+        "rangePositionPct": 92.83275296663174,
+        "weekPct": 7.136899797450247,
+        "monthPct": 35.7487922705314,
+        "sixMonthsPct": 8892.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:27:15+00:00"
+        "updatedAt": "2026-12-14T16:42:56+00:00"
       }
     },
     "رانیز": {
@@ -3005,16 +3005,16 @@
       },
       "performance": {
         "rangeLow": 14780.0,
-        "rangeHigh": 19970.0,
+        "rangeHigh": 20270.0,
         "currentPrice": 20270.0,
         "rangePositionPct": 100,
-        "weekPct": 5.863367401828934,
-        "monthPct": 19.20048455481527,
-        "sixMonthsPct": 1868.0,
+        "weekPct": 7.191961924907453,
+        "monthPct": 19.587020648967556,
+        "sixMonthsPct": 1927.0,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:27:46+00:00"
+        "updatedAt": "2026-12-14T16:43:57+00:00"
       }
     },
     "تکاردان": {
@@ -3121,7 +3121,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:27:47+00:00"
+        "updatedAt": "2026-12-14T16:43:58+00:00"
       }
     },
     "سمگا": {
@@ -3219,16 +3219,16 @@
       },
       "performance": {
         "rangeLow": 2709.0,
-        "rangeHigh": 5920.0,
+        "rangeHigh": 6090.0,
         "currentPrice": 6090.0,
         "rangePositionPct": 100,
-        "weekPct": 12.977099236641232,
-        "monthPct": 53.367875647668384,
-        "sixMonthsPct": 111.88260558339297,
+        "weekPct": 13.197026022304836,
+        "monthPct": 55.754475703324815,
+        "sixMonthsPct": 117.03492516037062,
         "historyCount": 130,
-        "asOf": "20261213",
+        "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:28:18+00:00"
+        "updatedAt": "2026-12-14T16:44:29+00:00"
       }
     },
     "خودران": {
@@ -3335,7 +3335,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:28:19+00:00"
+        "updatedAt": "2026-12-14T16:44:30+00:00"
       }
     },
     "کماسه": {
@@ -3442,7 +3442,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:28:51+00:00"
+        "updatedAt": "2026-12-14T16:45:00+00:00"
       }
     },
     "فساپ": {
@@ -3549,7 +3549,7 @@
         "historyCount": 75,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T15:29:24+00:00"
+        "updatedAt": "2026-12-14T16:46:01+00:00"
       }
     }
   }
