@@ -38,9 +38,13 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 .site-nav .tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:10px 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);white-space:nowrap}
 .site-nav .tab.active{border-color:var(--green);background:transparent;color:var(--text)}
 .site-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.account-row{display:flex;justify-content:flex-start;margin-top:5px;padding-top:7px;border-top:1px solid var(--line);direction:ltr}
+.settings-page .formgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.settings-page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.settings-page-head h3{margin:0}
 .market-status{margin:20px 0 12px}
 @media(max-width:850px){.site-nav{gap:14px}}
-@media(max-width:560px){.site-header{margin:-14px -14px 14px;padding:10px 14px 2px}.header-main{align-items:flex-start;flex-direction:column;gap:8px}.site-header .head-actions{width:100%;align-items:center}.site-nav{margin-top:5px;gap:14px}.site-nav .tab{padding:9px 1px;font-size:12px}.site-nav svg{width:16px;height:16px}}
+@media(max-width:560px){.site-header{margin:-14px -14px 14px;padding:10px 14px 2px}.header-main{align-items:flex-start;flex-direction:column;gap:8px}.site-header .head-actions{width:100%;align-items:center}.site-nav{margin-top:5px;gap:14px}.site-nav .tab{padding:9px 1px;font-size:12px}.site-nav svg{width:16px;height:16px}.settings-page .formgrid{grid-template-columns:1fr}}
 </style></head>
 <body><div class="wrap">
 <header class="site-header"><div class="header-main"><div class="brand"><div class="logo"><img src="./assets/age-logo.svg" alt="لوگوی AGE با حرف G طلایی" style="width:100%;height:100%;object-fit:contain"></div><div><h1>پایش بازارهای مالی</h1><p>حفظ تمرکز روی طلا · پوشش تورم · پایش منضبط و بدون فروش عجولانه · <span class="version">v2.0.3</span></p></div></div>
@@ -53,7 +57,7 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 <button class="tab" id="settingsTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.4-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.4-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(.96)"/></svg><span>تنظیمات</span></button>
 <button class="tab" data-tab="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span>هشدار و اعلان</span></button>
 <button class="tab" data-tab="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7m-7 4h7"/></svg><span>گزارش‌ها</span></button>
-</nav></header>
+</nav><div class="account-row" id="accountRow"></div></header>
 <div class="notice" id="basisNotice"><div>مبنای ارزش‌ها: فایل <b>Portfolio-export.xlsx</b>؛ ۳۵ نماد، واحد مبالغ فایل ریال. مجموع محاسبه‌شده از ردیف‌ها: <b>۸٬۸۰۰٬۴۶۹٬۵۹۹ ریال</b> (حدود ۸۸۰٫۰۵ میلیون تومان). داده بنیادی، NAV و رویدادهای جاری در فایل موجود نبوده و در این داشبورد به‌صورت «ثبت‌نشده» نمایش داده می‌شوند؛ برای دریافت قیمت زنده یا خبر، اتصال منبع داده لازم است.</div><button type="button" class="notice-close" id="dismissNotice" aria-label="حذف پیام">×</button></div>
 <section id="overview">
 <div class="kpis">
@@ -154,6 +158,7 @@ let rules=JSON.parse(localStorage.getItem("agePortfolioRules")||'{"daily":-3,"lo
 let ayar=JSON.parse(localStorage.getItem("agePortfolioAyar")||"{}");
 let editing=null;
 const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d}), money=n=>fmt(n/10,0), pct=n=>fmt(n,2)+"%";
+const ageSettingsSource=$("settingsDialog"),ageSettingsPage=document.createElement("section");ageSettingsPage.id="settingsPage";ageSettingsPage.className="hidden settings-page";ageSettingsPage.innerHTML=ageSettingsSource.innerHTML;ageSettingsPage.querySelector(".modalhead .close")?.remove();const settingsHeading=ageSettingsPage.querySelector(".modalhead");settingsHeading.classList.remove("modalhead");settingsHeading.classList.add("settings-page-head","card");ageSettingsSource.replaceWith(ageSettingsPage);$("marketStatus").before(ageSettingsPage);
 const total=()=>data.reduce((s,x)=>s+Number(x.value||0),0), weight=x=>Number(x.value||0)/total()*100;
 function persist(){localStorage.setItem("agePortfolioData",JSON.stringify(data))}
 function renderOverview(){
@@ -175,7 +180,7 @@ function renderReports(){$("reportList").innerHTML=reports.length?reports.slice(
 function render(){renderOverview();renderTable();renderAyar();renderAlerts();renderReports()}
 window.editRow=s=>{editing=data.find(x=>x.symbol===s);$("editTitle").textContent="ویرایش "+s;$("fundamental").value=editing.fundamental;$("technical").value=editing.technical;$("manualAlert").value=editing.alert;$("eventNote").value=editing.event;$("analysisNote").value=editing.analysis;$("profitTrend").value=editing.profitTrend||"ثبت‌نشده";$("debtTrend").value=editing.debtTrend||"ثبت‌نشده";$("salesTrend").value=editing.salesTrend||"ثبت‌نشده";$("editDialog").showModal()};
 window.deleteReport=i=>{reports.splice(i,1);localStorage.setItem("agePortfolioReports",JSON.stringify(reports));renderReports()};
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","holdings","digital","ayar","alerts","reports"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="overview")setTimeout(()=>renderOverview(),30);if(b.dataset.tab==="digital"){loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});}});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","holdings","digital","ayar","alerts","reports","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="overview")setTimeout(()=>renderOverview(),30);if(b.dataset.tab==="digital"){loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});}});
 $("search").oninput=renderTable;$("filter").onchange=renderTable;
 $("closeEdit").onclick=$("cancelEdit").onclick=()=> $("editDialog").close();
 $("saveEdit").onclick=()=>{Object.assign(editing,{fundamental:$("fundamental").value,technical:$("technical").value,alert:$("manualAlert").value,event:$("eventNote").value,analysis:$("analysisNote").value,profitTrend:$("profitTrend").value,debtTrend:$("debtTrend").value,salesTrend:$("salesTrend").value});persist();$("editDialog").close();render()};
@@ -216,8 +221,7 @@ window.deleteTrade=id=>{if(!confirm("این رکورد از سوابق حذف ش
 function renderSettingsAssets(){renderSettingsStocks();const d=window.ageDigitalData?.assets||{};const rows=$("settingsAssetRows");if(!rows)return;rows.innerHTML=activeDigitalAssets.map(s=>{const x=d[s]||{symbol:s,name:s,kind:"دارایی"},q=Number(digitalHoldings[s]||0);return `<tr><td><div class="asset-coinhead">${iconMarkup(s)}<div><b class="sym">${s}</b><div class="muted">${x.name}</div></div></div></td><td>${DIGITAL_META[s]?.kind||"دارایی"}</td><td class="mono">${english(x.price,6)}</td><td><input type="number" min="0" step="any" data-holding="${s}" value="${q}"></td><td class="mono">${x.price==null?"—":english(x.price*q,2)}</td><td><button class="btn" onclick="removeDigitalAsset('${s}')">حذف از فهرست</button></td></tr>`}).join("");}
 function renderSettingsStocks(){const body=$("settingsStockRows");if(!body)return;const market=window.ageMarketSnapshot?.symbols||{};body.innerHTML=data.map(x=>{const m=market[x.symbol]||{};return `<tr><td class="sym">${x.symbol}</td><td>${x.company}</td><td class="mono">${english(m.marketPrice,0)}</td><td><input type="number" min="0" step="any" data-stock-holding="${x.symbol}" value="${stockHoldings[x.symbol]??""}" placeholder="ثبت نشده"></td></tr>`}).join("");}
 window.removeDigitalAsset=s=>{if(!confirm("دارایی "+s+" از فهرست پایش شما حذف شود؟"))return;activeDigitalAssets=activeDigitalAssets.filter(x=>x!==s);localStorage.setItem("ageDigitalAssets",JSON.stringify(activeDigitalAssets));delete digitalHoldings[s];saveDigitalHoldings();renderSettingsAssets();loadDigitalAssets();};
-function openSettings(){$("settingsDialog").showModal();$("displayCurrency").value=displayCurrency;$("usdIrrOverride").value=usdIrrOverride||"";renderSettingsAssets();renderSettingsStocks();}
-$("closeSettings").onclick=()=>$("settingsDialog").close();
+function openSettings(){document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.id==="settingsTab"));["overview","holdings","digital","ayar","alerts","reports","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!=="settingsPage"));$("displayCurrency").value=displayCurrency;$("usdIrrOverride").value=usdIrrOverride||"";renderSettingsAssets();renderSettingsStocks();}
 $("exportJson").onclick=()=>{let blob=new Blob([JSON.stringify({data,reports,rules,ayar},null,2)],{type:"application/json"});download(blob,"age-portfolio-backup.json")};
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let o=JSON.parse(await f.text());if(o.data?.length===35){data=o.data;reports=o.reports||[];rules=o.rules||rules;ayar=o.ayar||{};persist();localStorage.setItem("agePortfolioReports",JSON.stringify(reports));localStorage.setItem("agePortfolioRules",JSON.stringify(rules));localStorage.setItem("agePortfolioAyar",JSON.stringify(ayar));render();alert("اطلاعات بازیابی شد.");}else alert("ساختار فایل پشتیبان معتبر نیست.");}catch{alert("خواندن فایل ناموفق بود.");}e.target.value="";};

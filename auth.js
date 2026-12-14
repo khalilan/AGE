@@ -15,13 +15,13 @@
     .age-auth-card input{width:100%;padding:11px;border:1px solid #29443a;border-radius:9px;background:#0C1B17;color:#E6F0EB;font:16px OpenMono,monospace}
     .age-auth-card button,.age-auth-bar button{border:0;border-radius:9px;background:#4CC39F;color:#0C1B17;padding:10px 14px;font:600 13px Vazirmatn,sans-serif;cursor:pointer}
     .age-auth-card button:disabled{opacity:.6;cursor:wait}.age-auth-error{color:#ffaaa4!important}.age-auth-note{font-size:11px!important}
-    .age-auth-bar{position:relative;display:flex;align-items:center;gap:9px;padding:0;border:0;background:transparent;color:var(--text,#E6F0EB);font:12px Vazirmatn,sans-serif;direction:ltr}
+    .age-auth-bar{position:relative;display:grid;grid-template-columns:36px minmax(0,max-content);grid-template-areas:"toggle email" "menu menu";align-items:center;gap:7px 9px;padding:0;border:0;background:transparent;color:var(--text,#E6F0EB);font:12px Vazirmatn,sans-serif;direction:ltr}
     .age-auth-bar--floating{position:fixed;z-index:1000;inset-block-start:12px;inset-inline-start:12px;padding:7px 10px;border:1px solid var(--line,#29443a);border-radius:12px;background:var(--panel,#12231e);box-shadow:0 8px 20px #0002}
-    .age-account-toggle{display:grid;place-items:center;width:36px;height:36px;padding:0!important;border:1px solid var(--line,#29443a)!important;border-radius:50%!important;background:var(--panel2,#172b25)!important;color:var(--muted,#9db3a8)!important}
+    .age-account-toggle{grid-area:toggle;display:grid;place-items:center;width:36px;height:36px;padding:0!important;border:1px solid var(--line,#29443a)!important;border-radius:50%!important;background:var(--panel2,#172b25)!important;color:var(--muted,#9db3a8)!important}
     .age-account-toggle:hover{color:var(--red,#f07c78)!important}
     .age-account-toggle svg,.age-account-menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .age-account-email{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
-    .age-account-menu{position:absolute;left:0;top:calc(100% + 9px);z-index:1100;min-width:190px;padding:6px;border:1px solid var(--line,#29443a);border-radius:12px;background:var(--panel,#12231e);box-shadow:0 12px 28px #0003;direction:rtl}
+    .age-account-email{grid-area:email;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+    .age-account-menu{grid-area:menu;width:min(250px,calc(100vw - 32px));padding:6px;border:1px solid var(--line,#29443a);border-radius:12px;background:var(--panel,#12231e);box-shadow:0 12px 28px #0003;direction:rtl}
     .age-account-menu[hidden]{display:none}
     .age-account-menu button{display:flex;width:100%;align-items:center;gap:9px;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:var(--text,#E6F0EB);font:500 13px Vazirmatn,sans-serif;text-align:right}
     .age-account-menu button:hover{background:var(--panel2,#172b25)}
@@ -157,6 +157,7 @@
     menuToggle.addEventListener("click", () => {
       menu.hidden = !menu.hidden;
       menuToggle.setAttribute("aria-expanded", String(!menu.hidden));
+      bar.classList.toggle("age-account-open", !menu.hidden);
     });
     const mfaButton = bar.querySelector('[data-account-action="totp"]');
     if (mfaEnabled) {
@@ -166,6 +167,7 @@
     mfaButton.addEventListener("click", () => {
       menu.hidden = true;
       menuToggle.setAttribute("aria-expanded", "false");
+      bar.classList.remove("age-account-open");
       enrollTotp();
     });
     bar.querySelector('[data-account-action="logout"]').addEventListener("click", async () => {
@@ -176,17 +178,21 @@
       if (!bar.contains(event.target)) {
         menu.hidden = true;
         menuToggle.setAttribute("aria-expanded", "false");
+        bar.classList.remove("age-account-open");
       }
     });
     bar.addEventListener("keydown", event => {
       if (event.key === "Escape") {
         menu.hidden = true;
         menuToggle.setAttribute("aria-expanded", "false");
+        bar.classList.remove("age-account-open");
         menuToggle.focus();
       }
     });
+    const accountRow = document.getElementById("accountRow");
     const actions = document.querySelector(".head-actions");
-    if (actions) actions.append(bar);
+    if (accountRow) accountRow.append(bar);
+    else if (actions) actions.append(bar);
     else {
       bar.classList.add("age-auth-bar--floating");
       document.body.append(bar);
