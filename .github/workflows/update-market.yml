@@ -6,6 +6,7 @@ on:
     paths-ignore:
       - 'data/market.json'
       - 'data/digital_assets.json'
+      - 'data/codal.json'
   workflow_dispatch:
   schedule:
     - cron: "0 5-10 * * 0-3,6"
@@ -35,6 +36,10 @@ jobs:
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
         run: python scripts/update_market.py
+      - name: Fetch Codal announcements for portfolio symbols
+        env:
+          BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
+        run: python scripts/update_codal.py
       - name: Fetch digital asset and foreign stock data
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
@@ -44,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json data/digital_assets.json
+          git add data/market.json data/digital_assets.json data/codal.json
           if git diff --cached --quiet; then
             echo "No market data changes."
           else
