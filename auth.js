@@ -15,11 +15,20 @@
     .age-auth-card input{width:100%;padding:11px;border:1px solid #29443a;border-radius:9px;background:#0C1B17;color:#E6F0EB;font:16px OpenMono,monospace}
     .age-auth-card button,.age-auth-bar button{border:0;border-radius:9px;background:#4CC39F;color:#0C1B17;padding:10px 14px;font:600 13px Vazirmatn,sans-serif;cursor:pointer}
     .age-auth-card button:disabled{opacity:.6;cursor:wait}.age-auth-error{color:#ffaaa4!important}.age-auth-note{font-size:11px!important}
-    .age-auth-bar{position:fixed;z-index:1000;inset-block-start:10px;inset-inline-end:12px;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #29443a;border-radius:12px;background:#12231e;color:#E6F0EB;font:12px Vazirmatn,sans-serif}
-    .age-auth-bar button{padding:7px 10px}.age-auth-bar button.secondary{background:transparent;border:1px solid #4CC39F;color:#4CC39F}
+    .age-auth-bar{position:relative;display:flex;align-items:center;gap:9px;padding:0;border:0;background:transparent;color:var(--text,#E6F0EB);font:12px Vazirmatn,sans-serif;direction:ltr}
+    .age-auth-bar--floating{position:fixed;z-index:1000;inset-block-start:12px;inset-inline-start:12px;padding:7px 10px;border:1px solid var(--line,#29443a);border-radius:12px;background:var(--panel,#12231e);box-shadow:0 8px 20px #0002}
+    .age-account-toggle{display:grid;place-items:center;width:36px;height:36px;padding:0!important;border:1px solid var(--line,#29443a)!important;border-radius:50%!important;background:var(--panel2,#172b25)!important;color:var(--muted,#9db3a8)!important}
+    .age-account-toggle:hover{color:var(--red,#f07c78)!important}
+    .age-account-toggle svg,.age-account-menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .age-account-email{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+    .age-account-menu{position:absolute;left:0;top:calc(100% + 9px);z-index:1100;min-width:190px;padding:6px;border:1px solid var(--line,#29443a);border-radius:12px;background:var(--panel,#12231e);box-shadow:0 12px 28px #0003;direction:rtl}
+    .age-account-menu[hidden]{display:none}
+    .age-account-menu button{display:flex;width:100%;align-items:center;gap:9px;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:var(--text,#E6F0EB);font:500 13px Vazirmatn,sans-serif;text-align:right}
+    .age-account-menu button:hover{background:var(--panel2,#172b25)}
+    .age-account-menu button:disabled{opacity:.7;cursor:default}
     .age-auth-qr{display:block;width:190px;height:190px;max-width:100%;margin:12px auto;background:#fff;padding:8px;border-radius:8px}
     .age-auth-secret{direction:ltr;text-align:center;overflow-wrap:anywhere;font-family:OpenMono,monospace}
-    @media(max-width:560px){.age-auth-bar{inset-inline:8px;inset-block-start:8px;justify-content:center}.age-auth-bar>span{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+    @media(max-width:560px){.age-auth-bar{gap:7px}.age-account-email{max-width:min(44vw,180px)}.age-auth-bar--floating{inset-inline-start:8px;inset-block-start:8px}}
   `;
   document.head.append(style);
 
@@ -133,20 +142,55 @@
     document.body.classList.add("age-authenticated");
     const bar = document.createElement("aside");
     bar.className = "age-auth-bar";
-    bar.innerHTML = `<span></span><button class="secondary" type="button">فعال‌سازی TOTP</button><button type="button">خروج</button>`;
-    bar.querySelector("span").textContent = session.user.email;
-    const mfaButton = bar.querySelectorAll("button")[0];
+    bar.innerHTML = `
+      <button class="age-account-toggle" type="button" aria-label="باز کردن منوی حساب" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg>
+      </button>
+      <span class="age-account-email"></span>
+      <div class="age-account-menu" role="menu" hidden>
+        <button type="button" data-account-action="totp" role="menuitem"><span>فعال‌سازی TOTP</span></button>
+        <button type="button" data-account-action="logout" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg><span>خروج</span></button>
+      </div>`;
+    bar.querySelector(".age-account-email").textContent = session.user.email;
+    const menuToggle = bar.querySelector(".age-account-toggle");
+    const menu = bar.querySelector(".age-account-menu");
+    menuToggle.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      menuToggle.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+    const mfaButton = bar.querySelector('[data-account-action="totp"]');
     if (mfaEnabled) {
-      mfaButton.textContent = "Google Authenticator فعال";
+      mfaButton.querySelector("span").textContent = "Google Authenticator فعال";
       mfaButton.disabled = true;
-    } else {
-      mfaButton.addEventListener("click", enrollTotp);
     }
-    bar.querySelectorAll("button")[1].addEventListener("click", async () => {
+    mfaButton.addEventListener("click", () => {
+      menu.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+      enrollTotp();
+    });
+    bar.querySelector('[data-account-action="logout"]').addEventListener("click", async () => {
       await client.auth.signOut();
       location.reload();
     });
-    document.body.append(bar);
+    document.addEventListener("click", event => {
+      if (!bar.contains(event.target)) {
+        menu.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        menu.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.focus();
+      }
+    });
+    const actions = document.querySelector(".head-actions");
+    if (actions) actions.append(bar);
+    else {
+      bar.classList.add("age-auth-bar--floating");
+      document.body.append(bar);
+    }
     window.dispatchEvent(new CustomEvent("age:authenticated", { detail: { user: session.user } }));
     return true;
   }

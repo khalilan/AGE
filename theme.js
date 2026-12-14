@@ -6,8 +6,7 @@
     :root[data-theme="light"] body{background:var(--bg);color:var(--text)}
     :root[data-theme="light"] .btn.primary{background:#0F6B53;color:#fff;border-color:#0F6B53}
     :root[data-theme="dark"] .btn.primary{background:#4CC39F;color:#0C1B17;border-color:#4CC39F}
-    :root[data-theme="light"] .age-auth-bar{background:#fff;color:#10251F;border-color:#d7e1dc}
-    :root[data-theme="light"] .age-auth-bar button.secondary{color:#0F6B53;border-color:#0F6B53}
+    :root[data-theme="light"] .age-auth-bar--floating{background:#fff;color:#10251F;border-color:#d7e1dc}
     :root[data-theme="light"] .card,:root[data-theme="light"] .asset-card{background:var(--panel);color:var(--text)}
     :root[data-theme="light"] .market-status,:root[data-theme="light"] .report,:root[data-theme="light"] dialog{background:var(--panel);color:var(--text)}
     :root[data-theme="light"] .tab.active{background:#dcebe4;color:#0F6B53;border-color:#a9cbb9}

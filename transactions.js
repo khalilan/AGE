@@ -133,7 +133,7 @@
     hint.textContent = "قیمت لحظه‌ای و نرخ تتر پیشنهاد می‌شود؛ پیش از ثبت می‌توانید آن‌ها را ویرایش کنید.";
     formSection.querySelector(".settings-actions").prepend(hint);
 
-    document.querySelectorAll("#openTradeDashboard,#openTradeDigital").forEach(button =>
+    document.querySelectorAll("#openTradeDigital").forEach(button =>
       button.addEventListener("click", () => window.openAgeTransaction()));
     formSection.querySelectorAll("#tradeQty,#tradePrice,#tradeFx,#ageTradeFee,#ageTradeAmountUnit").forEach(input => {
       input.addEventListener("input", updateTotals);
@@ -468,28 +468,24 @@
       });
     }
     const benchmarkCards = benchmarks.querySelectorAll(".metric");
-    const benchmarkIcons = ["$", "Au", "◉"];
+    const benchmarkIcons = [
+      '<span class="age-benchmark-dollar">$</span>',
+      '<svg viewBox="0 0 32 32"><path d="M5 11h22l-3 15H8L5 11Z"/><path d="M5 11l4-6h14l4 6M10 15v7m6-7v7m6-7v7"/></svg>',
+      '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="8"/><path d="M19 11.5c-.7-.7-1.6-1-2.8-1-1.6 0-2.7.8-2.7 2s1 1.8 2.8 2.3 2.8 1.1 2.8 2.6-1.2 2.5-3 2.5c-1.2 0-2.3-.4-3.1-1.3M16 9v14"/></svg>',
+    ];
     benchmarkCards.forEach((card, index) => {
       if (card.querySelector(".age-benchmark-icon")) return;
       const icon = document.createElement("span");
-      icon.className = "age-benchmark-icon";
-      icon.textContent = benchmarkIcons[index] || "•";
+      icon.className = "age-benchmark-icon" + (index === 0 ? " age-benchmark-icon--currency" : "");
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = benchmarkIcons[index] || "•";
       card.prepend(icon);
     });
     renderCustomAssets();
   }
 
   function addLaunchers() {
-    const overview = document.getElementById("overview");
     const digital = document.getElementById("digital");
-    if (overview && !document.getElementById("openTradeDashboard")) {
-      const card = document.createElement("button");
-      card.id = "openTradeDashboard";
-      card.className = "card age-trade-launcher";
-      card.type = "button";
-      card.innerHTML = '<span class="age-launch-icon">＋</span><span><b>ثبت معامله رمزارز و سهام جهانی</b><small>برای افزودن خرید یا فروش کلیک کنید</small></span><span aria-hidden="true">←</span>';
-      overview.append(card);
-    }
     if (digital && !document.getElementById("openTradeDigital")) {
       const card = document.createElement("button");
       card.id = "openTradeDigital";
@@ -516,7 +512,15 @@
     .age-trade-launcher:hover{border-color:var(--gold)}
     .age-trade-launcher small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
     .age-launch-icon,.age-benchmark-icon{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#0F6B53;color:#fff;font:700 17px OpenMono,monospace}
-    .age-benchmark-icon{margin-inline-end:9px;background:var(--gold);color:#10251F;font-size:13px}
+    .age-benchmark-icon{display:inline-grid;place-items:center;flex:0 0 48px;width:48px;height:48px;margin-inline-end:12px;border-radius:50%;background:var(--gold);color:#10251F;font-size:22px}
+    .age-benchmark-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .age-benchmark-icon--currency{flex-basis:64px;width:64px;height:64px;font-size:32px}
+    .age-benchmark-dollar{font:700 33px OpenMono,monospace}
+    .age-benchmarks .asset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .age-benchmarks .metric{display:flex;align-items:center;min-height:94px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .age-benchmarks .metric label{display:block;color:var(--muted);font-size:12px}
+    .age-benchmarks .metric b{display:block;margin-top:5px;font:600 16px OpenMono,monospace;color:var(--text)}
+    @media(max-width:520px){.age-benchmarks .asset-grid{grid-template-columns:1fr}}
     #globalMarketOverview{margin-top:14px}
     #globalMarketOverview .asset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     #globalMarketOverview .asset-card{cursor:default}
@@ -529,6 +533,7 @@
   const benchmarks = document.getElementById("localBenchmarks");
   const overview = document.getElementById("overview");
   if (benchmarks && overview && !overview.contains(benchmarks)) {
+    benchmarks.classList.add("age-benchmarks");
     let marketOverview = document.getElementById("globalMarketOverview");
     if (!marketOverview) {
       marketOverview = document.createElement("section");
@@ -536,7 +541,7 @@
       marketOverview.className = "card";
       marketOverview.style.marginTop = "14px";
     }
-    overview.append(benchmarks, marketOverview);
+    overview.prepend(benchmarks, marketOverview);
   }
   const originalLoad = window.loadDigitalAssets;
   if (typeof originalLoad === "function") {

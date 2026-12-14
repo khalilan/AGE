@@ -30,13 +30,31 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 /* AGE 2.2.0 */
 .clickable{cursor:pointer}.clickable:focus{outline:2px solid var(--gold);outline-offset:-2px}.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.asset-card{border:1px solid var(--line);background:linear-gradient(145deg,#172c25,#102019);border-radius:13px;padding:15px;cursor:pointer}.asset-card:hover{border-color:var(--gold);transform:translateY(-1px)}.asset-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.asset-price{font:600 19px OpenMono,monospace;margin:12px 0 5px}.asset-meta{font-size:11px;color:var(--muted)}.section-note{color:var(--muted);font-size:11px;line-height:1.9;margin:10px 0}.version{font:12px OpenMono,monospace;color:var(--gold)}
 @media(max-width:850px){.asset-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.asset-grid{grid-template-columns:1fr}}
+</style><style>
+.site-header{position:sticky;top:0;z-index:90;display:block;margin:-24px -24px 18px;padding:13px 24px 4px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 26px #0002;backdrop-filter:blur(14px)}
+.header-main{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.site-nav{display:flex;gap:18px;flex-wrap:nowrap;align-items:center;margin:8px 0 0;overflow-x:auto;scrollbar-width:none}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav .tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:10px 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);white-space:nowrap}
+.site-nav .tab.active{border-color:var(--green);background:transparent;color:var(--text)}
+.site-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.market-status{margin:20px 0 12px}
+@media(max-width:850px){.site-nav{gap:14px}}
+@media(max-width:560px){.site-header{margin:-14px -14px 14px;padding:10px 14px 2px}.header-main{align-items:flex-start;flex-direction:column;gap:8px}.site-header .head-actions{width:100%;align-items:center}.site-nav{margin-top:5px;gap:14px}.site-nav .tab{padding:9px 1px;font-size:12px}.site-nav svg{width:16px;height:16px}}
 </style></head>
 <body><div class="wrap">
-<header><div class="brand"><div class="logo"><img src="./assets/age-logo.svg" alt="لوگوی AGE با حرف G طلایی" style="width:100%;height:100%;object-fit:contain"></div><div><h1>پایش بازارهای مالی</h1><p>حفظ تمرکز روی طلا · پوشش تورم · پایش منضبط و بدون فروش عجولانه · <span class="version">v2.0.3</span></p></div></div>
-<div class="head-actions"><button class="btn primary" id="addReport">ثبت گزارش دوره‌ای</button><input id="importFile" type="file" accept=".json" hidden></div></header>
+<header class="site-header"><div class="header-main"><div class="brand"><div class="logo"><img src="./assets/age-logo.svg" alt="لوگوی AGE با حرف G طلایی" style="width:100%;height:100%;object-fit:contain"></div><div><h1>پایش بازارهای مالی</h1><p>حفظ تمرکز روی طلا · پوشش تورم · پایش منضبط و بدون فروش عجولانه · <span class="version">v2.0.3</span></p></div></div>
+<div class="head-actions"><button class="btn primary" id="addReport">ثبت گزارش دوره‌ای</button><input id="importFile" type="file" accept=".json" hidden></div></div>
+<nav class="site-nav" aria-label="منوی اصلی">
+<button class="tab active" data-tab="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>داشبورد</span></button>
+<button class="tab" data-tab="holdings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 16v-5m5 5V7m5 9v-8"/></svg><span>بورس ایران</span></button>
+<button class="tab" data-tab="digital"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><path d="M13 8h4a4 4 0 0 1 0 8h-4M8 9v6m-2-4h4"/></svg><span>رمزارزها و سهام جهانی</span></button>
+<button class="tab" data-tab="ayar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="M8 14l2.5-3 2 2 3.5-4"/></svg><span>پایش ویژه عیار</span></button>
+<button class="tab" id="settingsTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.4-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.4-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(.96)"/></svg><span>تنظیمات</span></button>
+<button class="tab" data-tab="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span>هشدار و اعلان</span></button>
+<button class="tab" data-tab="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7m-7 4h7"/></svg><span>گزارش‌ها</span></button>
+</nav></header>
 <div class="notice" id="basisNotice"><div>مبنای ارزش‌ها: فایل <b>Portfolio-export.xlsx</b>؛ ۳۵ نماد، واحد مبالغ فایل ریال. مجموع محاسبه‌شده از ردیف‌ها: <b>۸٬۸۰۰٬۴۶۹٬۵۹۹ ریال</b> (حدود ۸۸۰٫۰۵ میلیون تومان). داده بنیادی، NAV و رویدادهای جاری در فایل موجود نبوده و در این داشبورد به‌صورت «ثبت‌نشده» نمایش داده می‌شوند؛ برای دریافت قیمت زنده یا خبر، اتصال منبع داده لازم است.</div><button type="button" class="notice-close" id="dismissNotice" aria-label="حذف پیام">×</button></div>
-<div class="market-status" id="marketStatus"><span>وضعیت داده بازار: <b>در انتظار دریافت اولین داده</b></span><span>منبع: BrsApi / TSETMC</span></div>
-<nav><button class="tab active" data-tab="overview">داشبورد</button><button class="tab" data-tab="holdings">بورس ایران</button><button class="tab" data-tab="digital">رمزارزها و سهام جهانی</button><button class="tab" data-tab="ayar">پایش ویژه عیار</button><button class="tab" id="settingsTab">تنظیمات</button><button class="tab" data-tab="alerts">هشدار و اعلان</button><button class="tab" data-tab="reports">گزارش‌ها</button></nav>
 <section id="overview">
 <div class="kpis">
 <div class="card"><div class="klabel">ارزش کل سبد</div><div class="kvalue" id="totalVal">—</div><div class="ksub">معادل تومان · بر اساس فایل پرتفوی</div></div>
@@ -95,6 +113,7 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 </div><div style="margin-top:13px"><button class="btn primary" id="saveRules">ذخیره قواعد</button></div></div>
 </section>
 <section id="reports" class="hidden"><div class="card"><h3 class="section-title">گزارش‌های پایش <small>هفتگی، ماهانه و فصلی</small></h3><div class="toolbar"><select class="field" id="reportType"><option>هفتگی</option><option>ماهانه</option><option>فصلی</option></select><input class="field" id="reportDate" placeholder="تاریخ گزارش، مثلاً ۱۴۰۵/۰۹/۲۲"><input class="field" id="reportNote" placeholder="خلاصه تصمیم / رویداد مهم"></div><button class="btn primary" id="saveReport">ثبت snapshot سبد</button><div class="reportlist" id="reportList" style="margin-top:14px"></div></div></section>
+<div class="market-status" id="marketStatus"><span>وضعیت داده بازار: <b>در انتظار دریافت اولین داده</b></span><span>منبع: BrsApi / TSETMC</span></div>
 <div class="foot">© 2026 Hamidreza Dalvand · AGE Portfolio Monitor · نسخه 2.0.3 · داده‌های شخصی در مرورگر ذخیره می‌شوند · اطلاعات بازار صرفاً جهت پایش است.</div>
 </div>
 <dialog id="editDialog"><div class="modalhead"><h3 id="editTitle">ویرایش نماد</h3><button class="close" id="closeEdit">×</button></div><div class="formgrid">
