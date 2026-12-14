@@ -1,0 +1,289 @@
+{
+  "source": "BrsApi TSETMC Nav API",
+  "sourceUrl": "https://Api.BrsApi.ir/Tsetmc/Nav.php",
+  "updatedAt": "2026-12-14T22:48:22+00:00",
+  "requestedCount": 35,
+  "checkedCount": 3,
+  "failedSymbols": [
+    "خساپا",
+    "وبملت",
+    "سمگا",
+    "شپنا",
+    "فملی",
+    "کماسه",
+    "تاصیکو",
+    "غویتا",
+    "آلومینا",
+    "فجهان",
+    "سیسکو",
+    "تکاردان",
+    "داتام",
+    "زهلال",
+    "وسرمایه",
+    "سیمکات",
+    "فپردیس",
+    "مایکت",
+    "ختوسعه",
+    "رانیز",
+    "آب",
+    "ذرت",
+    "فکور",
+    "خگلپا",
+    "شتبریز",
+    "لبن",
+    "شکیمیا",
+    "فنقره",
+    "داروند",
+    "زشک",
+    "فساپ",
+    "کاوان"
+  ],
+  "symbols": {
+    "خساپا": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%B3%D8%A7%D9%BE%D8%A7"
+    },
+    "وبملت": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%88%D8%A8%D9%85%D9%84%D8%AA"
+    },
+    "سمگا": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%D9%85%DA%AF%D8%A7"
+    },
+    "شپنا": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D9%BE%D9%86%D8%A7"
+    },
+    "فملی": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%85%D9%84%DB%8C"
+    },
+    "کماسه": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D9%85%D8%A7%D8%B3%D9%87"
+    },
+    "تاصیکو": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AA%D8%A7%D8%B5%DB%8C%DA%A9%D9%88"
+    },
+    "غویتا": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%BA%D9%88%DB%8C%D8%AA%D8%A7"
+    },
+    "عیار": {
+      "status": "updated",
+      "date": "1405-09-23",
+      "time": "17:58:02",
+      "navIssue": 668324.0,
+      "navRedemption": 665289.0,
+      "source": "BrsApi TSETMC Nav API",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [
+        {
+          "date": "1405-09-23",
+          "time": "17:58:02",
+          "navIssue": 668324.0,
+          "navRedemption": 665289.0,
+          "source": "BrsApi TSETMC Nav API"
+        }
+      ]
+    },
+    "آلومینا": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%D8%A7"
+    },
+    "فجهان": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%AC%D9%87%D8%A7%D9%86"
+    },
+    "سیسکو": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%DB%8C%D8%B3%DA%A9%D9%88"
+    },
+    "تکاردان": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AA%DA%A9%D8%A7%D8%B1%D8%AF%D8%A7%D9%86"
+    },
+    "داتام": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%AA%D8%A7%D9%85"
+    },
+    "زهلال": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D9%87%D9%84%D8%A7%D9%84"
+    },
+    "خودران": {
+      "status": "updated",
+      "date": "1405-09-23",
+      "time": "15:58:03",
+      "navIssue": 23263.0,
+      "navRedemption": 23030.0,
+      "source": "BrsApi TSETMC Nav API",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [
+        {
+          "date": "1405-09-23",
+          "time": "15:58:03",
+          "navIssue": 23263.0,
+          "navRedemption": 23030.0,
+          "source": "BrsApi TSETMC Nav API"
+        }
+      ]
+    },
+    "وسرمایه": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%88%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87"
+    },
+    "جوانه کوچک": {
+      "status": "updated",
+      "date": "1405-09-23",
+      "time": "18:04:08",
+      "navIssue": 50723.0,
+      "navRedemption": 50277.0,
+      "source": "BrsApi TSETMC Nav API",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [
+        {
+          "date": "1405-09-23",
+          "time": "18:04:08",
+          "navIssue": 50723.0,
+          "navRedemption": 50277.0,
+          "source": "BrsApi TSETMC Nav API"
+        }
+      ]
+    },
+    "سیمکات": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%DB%8C%D9%85%DA%A9%D8%A7%D8%AA"
+    },
+    "فپردیس": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%BE%D8%B1%D8%AF%DB%8C%D8%B3"
+    },
+    "مایکت": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%85%D8%A7%DB%8C%DA%A9%D8%AA"
+    },
+    "ختوسعه": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%AA%D9%88%D8%B3%D8%B9%D9%87"
+    },
+    "رانیز": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B1%D8%A7%D9%86%DB%8C%D8%B2"
+    },
+    "آب": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D8%A8"
+    },
+    "ذرت": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B0%D8%B1%D8%AA"
+    },
+    "فکور": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%DA%A9%D9%88%D8%B1"
+    },
+    "خگلپا": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%DA%AF%D9%84%D9%BE%D8%A7"
+    },
+    "شتبریز": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2"
+    },
+    "لبن": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%84%D8%A8%D9%86"
+    },
+    "شکیمیا": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%DA%A9%DB%8C%D9%85%DB%8C%D8%A7"
+    },
+    "فنقره": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%86%D9%82%D8%B1%D9%87"
+    },
+    "داروند": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%B1%D9%88%D9%86%D8%AF"
+    },
+    "زشک": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D8%B4%DA%A9"
+    },
+    "فساپ": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%B3%D8%A7%D9%BE"
+    },
+    "کاوان": {
+      "status": "error",
+      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "history": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D8%A7%D9%88%D8%A7%D9%86"
+    }
+  }
+}

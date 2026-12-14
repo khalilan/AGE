@@ -1,0 +1,1808 @@
+{
+  "source": "BrsApi TSETMC Shareholder API",
+  "sourceUrl": "https://Api.BrsApi.ir/Tsetmc/Shareholder.php",
+  "updatedAt": "2026-12-14T22:47:53+00:00",
+  "requestedCount": 35,
+  "successfulCount": 21,
+  "failedSymbols": [
+    "ختوسعه",
+    "رانیز",
+    "آب",
+    "ذرت",
+    "فکور",
+    "خگلپا",
+    "شتبریز",
+    "لبن",
+    "شکیمیا",
+    "فنقره",
+    "داروند",
+    "زشک",
+    "فساپ",
+    "کاوان"
+  ],
+  "symbols": {
+    "خساپا": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 8,
+      "items": [
+        {
+          "name": "شرکت سرمایه گذاری گروه صنعتی رنا-سهامی عام -",
+          "volume": 276062910151.0,
+          "percent": 17.028,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "سازمان گسترش ونوسازی صنایع ایران",
+          "volume": 272675560680.0,
+          "percent": 16.819,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه صندوق حمایت وبازنشستگی کارک .فولاد",
+          "volume": 235643498396.0,
+          "percent": 14.535,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت پیشگامان بازرگانی ستاره تابان -سهامی خاص -",
+          "volume": 157803283660.0,
+          "percent": 9.734,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه سرمایه گذاری سایپا-سهامی عام -",
+          "volume": 145211841804.0,
+          "percent": 8.957,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت کرمان موتور-سهامی خاص -",
+          "volume": 101929563180.0,
+          "percent": 6.287,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت تجارت الکترونیک خودروتابان -سهامی خاص -",
+          "volume": 48310968035.0,
+          "percent": 2.98,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری وتوسعه صنعتی نیوان ابتکارس .ع",
+          "volume": 20064877799.0,
+          "percent": 1.237,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "وبملت": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 15,
+      "items": [
+        {
+          "name": "دولت جمهوری اسلامی ایران",
+          "volume": 377574699845.0,
+          "percent": 11.164,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی ملت",
+          "volume": 330744836369.0,
+          "percent": 9.779,
+          "change": 60000000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "PRXسبد-شرک76894--موس33322-",
+          "volume": 327045890185.0,
+          "percent": 9.67,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری واسطه گری مالی یکم",
+          "volume": 174528799800.0,
+          "percent": 5.16,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت پتروشیمی فن آوران -سهامی عام -",
+          "volume": 148711752522.0,
+          "percent": 4.397,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه مالی صباتامین -سهامی عام -",
+          "volume": 67227461099.0,
+          "percent": 1.987,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .ا.تهران -سهامی عام --م ک م ف ع -",
+          "volume": 58287175910.0,
+          "percent": 1.723,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت .س .سهام عدالت .ا.خراسان رضوی -س ع --م ک م ف ع -",
+          "volume": 56228180242.0,
+          "percent": 1.662,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه حامی بهداشت وسلامت آتیه",
+          "volume": 46159169500.0,
+          "percent": 1.364,
+          "change": 7233614907,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .ا.فارس -سهامی عام --م ک م ف ع -",
+          "volume": 42371709486.0,
+          "percent": 1.252,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه توسعه مالی مهرآیندگان -سهامی عام -",
+          "volume": 42096329128.0,
+          "percent": 1.244,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .اخوزستان .سهامی عام -م ک م ف ع -",
+          "volume": 41262978294.0,
+          "percent": 1.22,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت شیرین عسل -سهامی خاص -",
+          "volume": 40194322731.0,
+          "percent": 1.188,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه مرکزی جمهوری اسلامی ایران",
+          "volume": 37652552327.0,
+          "percent": 1.113,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .ا.اصفهان .سهامی عام -م ک م ف ع -",
+          "volume": 37148908780.0,
+          "percent": 1.098,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "سمگا": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 7,
+      "items": [
+        {
+          "name": "شرکت فرازعمران آریانا-سهامی خاص -",
+          "volume": 6813417000.0,
+          "percent": 27.253,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "IFMصندوق .س .ا.بازارگردانی گروه گردشگری ایران",
+          "volume": 3280212044.0,
+          "percent": 13.12,
+          "change": -10000000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری آرادکاوه -سهامی خاص -",
+          "volume": 2837113346.0,
+          "percent": 11.348,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری الوند-سهامی عام -",
+          "volume": 569550271.0,
+          "percent": 2.278,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت توسعه انرژی شمال وجنوب -سهامی خاص -",
+          "volume": 374999996.0,
+          "percent": 1.499,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری بانک گردشگری",
+          "volume": 368368381.0,
+          "percent": 1.473,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت تاجران هدف آویژه -سهامی خاص -",
+          "volume": 260900000.0,
+          "percent": 1.043,
+          "change": 300000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "شپنا": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 15,
+      "items": [
+        {
+          "name": "شرکت آوای پردیس سلامت -سهامی خاص -",
+          "volume": 94142464432.0,
+          "percent": 15.009,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت توسعه سرمایه رفاه -سهامی خاص -",
+          "volume": 71785652175.0,
+          "percent": 11.444,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه پتروشیمی تابان فردا-سهامی عام -",
+          "volume": 29116453448.0,
+          "percent": 4.642,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "PRXسبد-شرک76894--موس33322-",
+          "volume": 28110237459.0,
+          "percent": 4.481,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت صادرفر-سهامی خاص -",
+          "volume": 28106015543.0,
+          "percent": 4.48,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت .س .صندوق بازنشستگی کشوری -سهامی عام -",
+          "volume": 27931705188.0,
+          "percent": 4.453,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "بانک صادرات ایران",
+          "volume": 27666372054.0,
+          "percent": 4.41,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری توسعه معین ملت -سهامی خاص -",
+          "volume": 25652374466.0,
+          "percent": 4.089,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت نفت سپاهان -سهامی عام -",
+          "volume": 22098065759.0,
+          "percent": 3.523,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه صندوق بازنشستگی  ،وظیفه  ،ازکارافتادگی وپ",
+          "volume": 14699015255.0,
+          "percent": 2.343,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری پالایشی یکم",
+          "volume": 13142072608.0,
+          "percent": 2.095,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت واسط مالی خردادپنجم -بامسئولیت محدود-",
+          "volume": 7948222696.0,
+          "percent": 1.267,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه مرکزی جمهوری اسلامی ایران",
+          "volume": 7545662388.0,
+          "percent": 1.203,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .ا.تهران -سهامی عام --م ک م ف ع -",
+          "volume": 7221009143.0,
+          "percent": 1.151,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت .س .سهام عدالت .ا.خراسان رضوی -س ع --م ک م ف ع -",
+          "volume": 6963638250.0,
+          "percent": 1.11,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "فملی": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 19,
+      "items": [
+        {
+          "name": "سازمان توسعه ونوسازی معادن وصنایع معدنی ایران",
+          "volume": 166328803050.0,
+          "percent": 11.55,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه صندوق بازنشستگی شرکت ملی صنایع مس ایران",
+          "volume": 113794011513.0,
+          "percent": 7.902,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه صندوق بازنشستگی  ،وظیفه  ،ازکارافتادگی وپ",
+          "volume": 113411153929.0,
+          "percent": 7.875,
+          "change": 16000000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری صدرتامین -سهامی عام -",
+          "volume": 73293322431.0,
+          "percent": 5.089,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری توسعه معادن وفلزات -سهامی عام",
+          "volume": 71411530307.0,
+          "percent": 4.959,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت س .گروه مالی کیمیامس ایرانیان -س .خ -",
+          "volume": 43206550099.0,
+          "percent": 3.0,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .ا.تهران -سهامی عام --م ک م ف ع -",
+          "volume": 30550342319.0,
+          "percent": 2.121,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت .س .سهام عدالت .ا.خراسان رضوی -س ع --م ک م ف ع -",
+          "volume": 29471150287.0,
+          "percent": 2.046,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .ا.فارس -سهامی عام --م ک م ف ع -",
+          "volume": 22208490672.0,
+          "percent": 1.542,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری آتیه اندیشان مس -سهامی عام -",
+          "volume": 21911236298.0,
+          "percent": 1.521,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه صندوق بیمه اجتماعی روستائیان وعشایر",
+          "volume": 21785482319.0,
+          "percent": 1.512,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .اخوزستان .سهامی عام -م ک م ف ع -",
+          "volume": 21627366032.0,
+          "percent": 1.501,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری فرهنگیان -سهامی خاص -",
+          "volume": 20686409872.0,
+          "percent": 1.436,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری صبامیهن -سهامی خاص -",
+          "volume": 19836040356.0,
+          "percent": 1.377,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری .ا.اصفهان .سهامی عام -م ک م ف ع -",
+          "volume": 19471038765.0,
+          "percent": 1.352,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت س .استان آذربایجان شرقی .سهامی عام -م ک م ف ع -",
+          "volume": 17216825986.0,
+          "percent": 1.195,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت س .عدالت استان مازندران .سهامی عام -م ک م ف ع -",
+          "volume": 15877532220.0,
+          "percent": 1.102,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت .س .سهام عدالت .ا.کرمان .سهامی عام -م ک م ف ع -",
+          "volume": 14856119064.0,
+          "percent": 1.031,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری آتیه صبا-سهامی خاص -",
+          "volume": 14806351435.0,
+          "percent": 1.028,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "کماسه": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 16,
+      "items": [
+        {
+          "name": "شرکت تجارت الکترونیک هوشمندرهام -س .خ -",
+          "volume": 462352590.0,
+          "percent": 7.705,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق .س .ا.ب .الگوریتمی امیدفارابی",
+          "volume": 365522479.0,
+          "percent": 6.092,
+          "change": -4000000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری فرهنگیان -سهامی خاص -",
+          "volume": 205725470.0,
+          "percent": 3.428,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری سایه گسترسرمایه -سهامی خاص -",
+          "volume": 149999996.0,
+          "percent": 2.499,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 134700000.0,
+          "percent": 2.245,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت فناوری اطلاعات افتخارآفرین -ب .م .م -",
+          "volume": 127050642.0,
+          "percent": 2.117,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه تعاون تعاونی -سهامی عام -",
+          "volume": 120000000.0,
+          "percent": 2.0,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه البرز-سهامی عام -",
+          "volume": 119870629.0,
+          "percent": 1.997,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت پیشروان صنعت ققنوس طلایی -بامسئولیت محدود",
+          "volume": 115597606.0,
+          "percent": 1.926,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری تدبیرفرهنگیان -سهامی خاص -",
+          "volume": 114396139.0,
+          "percent": 1.906,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 101500000.0,
+          "percent": 1.691,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 77412647.0,
+          "percent": 1.29,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 74807538.0,
+          "percent": 1.246,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 67725322.0,
+          "percent": 1.128,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 62812552.0,
+          "percent": 1.046,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه دی -سهامی عام -",
+          "volume": 60500000.0,
+          "percent": 1.008,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "تاصیکو": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 7,
+      "items": [
+        {
+          "name": "شرکت سرمایه گذاری تامین اجتماعی -سهامی عام -",
+          "volume": 30767115753.0,
+          "percent": 32.216,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه مالی صباتامین -سهامی عام -",
+          "volume": 24462260040.0,
+          "percent": 25.614,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری نفت وگازوپتروشیمی تامین -س .ع",
+          "volume": 16474243241.0,
+          "percent": 17.25,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه صندوق بیمه اجتماعی روستائیان وعشایر",
+          "volume": 4988230545.0,
+          "percent": 5.223,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری سهامی اهرمی موج فیروز",
+          "volume": 1586769504.0,
+          "percent": 1.661,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق .س .ا.ب .صباگسترنفت وگازتامین",
+          "volume": 1551194743.0,
+          "percent": 1.624,
+          "change": 5705741,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت واسط مالی اردیبهشت دوم -بامسئولیت محدود-",
+          "volume": 1451092102.0,
+          "percent": 1.519,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "غویتا": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 4,
+      "items": [
+        {
+          "name": "شرکت صنایع غذایی شهدین گام -سهامی خاص -",
+          "volume": 8524130178.0,
+          "percent": 60.886,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی کارون",
+          "volume": 284051028.0,
+          "percent": 2.028,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری سامان ایرانیان -سهامی خاص -",
+          "volume": 147357774.0,
+          "percent": 1.052,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری مشترک ارزش پردازآریا",
+          "volume": 146935732.0,
+          "percent": 1.049,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "عیار": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 4,
+      "items": [
+        {
+          "name": "ETFکدرزروصندوقهای سرمایه گذاری قابل معامله",
+          "volume": 506761818.0,
+          "percent": 8.596,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه ما-سهامی عام -",
+          "volume": 125836451.0,
+          "percent": 2.134,
+          "change": -104660,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی مفید",
+          "volume": 66352683.0,
+          "percent": 1.125,
+          "change": -75000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت نویدآینده سازان امین -بامسئولیت محدود-",
+          "volume": 59693643.0,
+          "percent": 1.012,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "آلومینا": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 5,
+      "items": [
+        {
+          "name": "شرکت بازرگانی ستاره فلات ایرانیان -سهامی خاص -",
+          "volume": 809878588.0,
+          "percent": 40.498,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "بانک رفاه کارگران -سهامی عام -",
+          "volume": 371734848.0,
+          "percent": 18.588,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "سازمان تامین اجتماعی",
+          "volume": 339528037.0,
+          "percent": 16.978,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه صنعتی نفت وگازپتروستاره فلات -س .خ -",
+          "volume": 250001000.0,
+          "percent": 12.501,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "سازمان توسعه ونوسازی معادن وصنایع معدنی ایران",
+          "volume": 99989452.0,
+          "percent": 5.0,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "فجهان": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 5,
+      "items": [
+        {
+          "name": "شرکت واسط مالی خرداددوم -بامسئولیت محدود-",
+          "volume": 71828008392.0,
+          "percent": 42.251,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه صندوق بازنشستگی شرکت ملی صنایع مس ایران",
+          "volume": 55748289936.0,
+          "percent": 32.793,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت توسعه وتجارت گل گهر-سهامی خاص -",
+          "volume": 9048621703.0,
+          "percent": 5.322,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت س .گروه مالی کیمیامس ایرانیان -س .خ -",
+          "volume": 8501756840.0,
+          "percent": 5.001,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.ب .امیدایرانیان",
+          "volume": 8236339448.0,
+          "percent": 4.844,
+          "change": 18465629,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "سیسکو": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 3,
+      "items": [
+        {
+          "name": "شرکت مادرتخصصی توسعه م وص .م .خاورمیانه -سهامی ع",
+          "volume": 102754023852.0,
+          "percent": 82.203,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق .س .ا.ب .اندیشه زرین پاسارگاد",
+          "volume": 3895898685.0,
+          "percent": 3.116,
+          "change": -4100000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه پاسارگاد-سهامی عام -",
+          "volume": 3853735080.0,
+          "percent": 3.082,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "تکاردان": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 7,
+      "items": [
+        {
+          "name": "بانک تجارت",
+          "volume": 15668326553.0,
+          "percent": 31.336,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "بانک سامان -سهامی عام -",
+          "volume": 15454870904.0,
+          "percent": 30.909,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری ایرانیان -سهامی خاص -",
+          "volume": 7510607844.0,
+          "percent": 15.021,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت توسعه سرمایه گذاری سامان -سهامی خاص -",
+          "volume": 3627780646.0,
+          "percent": 7.255,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق س .اختصاصی بازارگردانی پاداش .پ .پ",
+          "volume": 1514392879.0,
+          "percent": 3.028,
+          "change": -1765829,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری مالی اقتصادی سامان -س .خ -",
+          "volume": 1037400000.0,
+          "percent": 2.074,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت هلدینگ سرآمد-سهامی خاص -",
+          "volume": 956785936.0,
+          "percent": 1.913,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "داتام": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 3,
+      "items": [
+        {
+          "name": "شرکت توسعه تجارت داتام -سهامی خاص -",
+          "volume": 8336456554.0,
+          "percent": 69.47,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.ب .افتخارحافظ",
+          "volume": 2034506424.0,
+          "percent": 16.954,
+          "change": -5000000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت تامین آتیه سرزمین ایرانیان -سهامی خاص -",
+          "volume": 440412277.0,
+          "percent": 3.67,
+          "change": -16508591,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "زهلال": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 3,
+      "items": [
+        {
+          "name": "شرکت سرمایه گذاری هلال احمرایران -سهامی خاص -",
+          "volume": 352361100.0,
+          "percent": 70.472,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.ب .آتیه باران",
+          "volume": 46361622.0,
+          "percent": 9.272,
+          "change": 570700,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری بهمن -سهامی عام -",
+          "volume": 7477893.0,
+          "percent": 1.495,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "خودران": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 6,
+      "items": [
+        {
+          "name": "ETFکدرزروصندوقهای سرمایه گذاری قابل معامله",
+          "volume": 1277467453.0,
+          "percent": 63.873,
+          "change": -15200000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی مفید",
+          "volume": 89292703.0,
+          "percent": 4.464,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری ثابت حامی یکم مفید",
+          "volume": 52283822.0,
+          "percent": 2.614,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه بهمن -سهامی عام -",
+          "volume": 50000000.0,
+          "percent": 2.5,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بازرگانی تدارکات کارآمدپویاابریشم -س .خ -",
+          "volume": 50000000.0,
+          "percent": 2.5,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری ثابت حامی دوم مفید",
+          "volume": 34700000.0,
+          "percent": 1.735,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "وسرمایه": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 12,
+      "items": [
+        {
+          "name": "صندوق بیمه عمروحوادث نیروهای مسلح",
+          "volume": 7606122617.0,
+          "percent": 21.731,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت نگاه روشن اقتصاد-سهامی خاص -",
+          "volume": 5811650656.0,
+          "percent": 16.604,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "سازمان تعاونی مصرف کادرنیروهای مسلح اتکا",
+          "volume": 3370795851.0,
+          "percent": 9.63,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه کوثر-سهامی عام -",
+          "volume": 3114008899.0,
+          "percent": 8.897,
+          "change": 19520494,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی بهمن گست",
+          "volume": 2193202592.0,
+          "percent": 6.266,
+          "change": 25101679,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری تجاری شستان -س .خ -",
+          "volume": 1978863915.0,
+          "percent": 5.653,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بزرگ سیمرغ -سهامی خاص -",
+          "volume": 1881049995.0,
+          "percent": 5.374,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت خدمات فناوری صنام الکترونیک -سهامی خاص -",
+          "volume": 1879401834.0,
+          "percent": 5.369,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق بازنشستگی نیروهای مسلح",
+          "volume": 612966060.0,
+          "percent": 1.751,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "موسسه توانمندسازی بازنشستگان نیروهای مسلح",
+          "volume": 553640622.0,
+          "percent": 1.581,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری الماس حکمت ایرانیان -س .خ -",
+          "volume": 408000000.0,
+          "percent": 1.165,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت گروه مالی مهرگان تامین پارس -سهامی خاص -",
+          "volume": 401466310.0,
+          "percent": 1.147,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "جوانه کوچک": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 13,
+      "items": [
+        {
+          "name": "ETFکدرزروصندوقهای سرمایه گذاری قابل معامله",
+          "volume": 333209000.0,
+          "percent": 27.767,
+          "change": -15000000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "PRXسبد-شرک69360--شرک45157-",
+          "volume": 46000000.0,
+          "percent": 3.833,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت آینده سازان رفاه پردیس -سهامی خاص -",
+          "volume": 22289757.0,
+          "percent": 1.857,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری بازنشستگی .ت .اندیشه تامین",
+          "volume": 22000000.0,
+          "percent": 1.833,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "سبد شخص حقیقی",
+          "volume": 21500000.0,
+          "percent": 1.791,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری جامی -سهامی عام -",
+          "volume": 16794095.0,
+          "percent": 1.399,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری صنعت بیمه -سهامی عام -",
+          "volume": 16700000.0,
+          "percent": 1.391,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق .س .دراوراق بهاداربادرآمدثابت ثمرگندم",
+          "volume": 16000000.0,
+          "percent": 1.333,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "صندوق سرمایه گذاری یکم کارگزاری بانک کشاورزی",
+          "volume": 15000000.0,
+          "percent": 1.25,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه زندگی کاریزما-سهامی عام -",
+          "volume": 13590560.0,
+          "percent": 1.132,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.ب .کشتزارگندم",
+          "volume": 13012609.0,
+          "percent": 1.084,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت سرمایه گذاری کشتیرانی جمهوری اسلامی ایران",
+          "volume": 12710559.0,
+          "percent": 1.059,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت بیمه زندگی خاورمیانه -سهامی عام -",
+          "volume": 12000000.0,
+          "percent": 1.0,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "سیمکات": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 1,
+      "items": [
+        {
+          "name": "شرکت سرمایه گذاری توسعه صنعت کوثرصبا.سهامی عام",
+          "volume": 608335709.0,
+          "percent": 74.999,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "فپردیس": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 3,
+      "items": [
+        {
+          "name": "شخص حقیقی",
+          "volume": 749891523.0,
+          "percent": 37.494,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 749891498.0,
+          "percent": 37.494,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق س .ا.ب الگوریتم سرآمدبازار",
+          "volume": 281686124.0,
+          "percent": 14.084,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "مایکت": {
+      "status": "updated",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 11,
+      "items": [
+        {
+          "name": "شرکت مهندسی فن آفرین حصین قشم -سهامی خاص -",
+          "volume": 239152449.0,
+          "percent": 47.83,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "BFMصندوق سرمایه گذاری .ا.ب .کوشاالگوریتم",
+          "volume": 81013026.0,
+          "percent": 16.202,
+          "change": -1000000,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 16221531.0,
+          "percent": 3.244,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 16221514.0,
+          "percent": 3.244,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 12726653.0,
+          "percent": 2.545,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 11882644.0,
+          "percent": 2.376,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 10979188.0,
+          "percent": 2.195,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 10443145.0,
+          "percent": 2.088,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شرکت همراه کسب وکارهای هوشمند-سهامی خاص -",
+          "volume": 6989791.0,
+          "percent": 1.397,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 6500000.0,
+          "percent": 1.3,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 6457076.0,
+          "percent": 1.291,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
+        }
+      ],
+      "removedShareholders": []
+    },
+    "ختوسعه": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%AA%D9%88%D8%B3%D8%B9%D9%87"
+    },
+    "رانیز": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B1%D8%A7%D9%86%DB%8C%D8%B2"
+    },
+    "آب": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D8%A8"
+    },
+    "ذرت": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B0%D8%B1%D8%AA"
+    },
+    "فکور": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%DA%A9%D9%88%D8%B1"
+    },
+    "خگلپا": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%DA%AF%D9%84%D9%BE%D8%A7"
+    },
+    "شتبریز": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2"
+    },
+    "لبن": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%84%D8%A8%D9%86"
+    },
+    "شکیمیا": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%DA%A9%DB%8C%D9%85%DB%8C%D8%A7"
+    },
+    "فنقره": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%86%D9%82%D8%B1%D9%87"
+    },
+    "داروند": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%B1%D9%88%D9%86%D8%AF"
+    },
+    "زشک": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D8%B4%DA%A9"
+    },
+    "فساپ": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%B3%D8%A7%D9%BE"
+    },
+    "کاوان": {
+      "status": "error",
+      "snapshotAt": "2026-12-14T22:47:53+00:00",
+      "count": 0,
+      "items": [],
+      "removedShareholders": [],
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Shareholder.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D8%A7%D9%88%D8%A7%D9%86"
+    }
+  }
+}
