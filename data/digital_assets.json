@@ -1,17 +1,17 @@
 {
   "source": "CoinGecko / CoinMarketCap / Yahoo Finance",
-  "updatedAt": "2026-12-13T20:02:14+00:00",
+  "updatedAt": "2026-12-14T15:29:24+00:00",
   "assets": {
     "USDT": {
       "symbol": "USDT",
       "name": "تتر",
       "kind": "crypto",
-      "price": 0.999545,
+      "price": 0.9996,
       "currency": "USD",
-      "change24h": -0.013914226410105611,
-      "marketCap": 171815635127.60785,
-      "volume24h": 25370164898.4415,
-      "updatedAt": "2026-12-13T20:02:04+00:00",
+      "change24h": 0.005525765843862992,
+      "marketCap": 171823363160.03958,
+      "volume24h": 31375892530.468586,
+      "updatedAt": "2026-12-14T15:29:35+00:00",
       "source": "CoinGecko",
       "sourceUrl": "https://www.coingecko.com/"
     },
@@ -19,12 +19,12 @@
       "symbol": "XAUT",
       "name": "تترگلد",
       "kind": "crypto",
-      "price": 3708.64,
+      "price": 3658.82,
       "currency": "USD",
-      "change24h": -0.016524748436874216,
-      "marketCap": 3000187428.755993,
-      "volume24h": 54733741.338210456,
-      "updatedAt": "2026-12-13T20:02:04+00:00",
+      "change24h": -1.3225978894996417,
+      "marketCap": 2959067618.643505,
+      "volume24h": 116439196.44546318,
+      "updatedAt": "2026-12-14T15:29:35+00:00",
       "source": "CoinGecko",
       "sourceUrl": "https://www.coingecko.com/"
     },
@@ -32,12 +32,12 @@
       "symbol": "PAXG",
       "name": "پکس گلد",
       "kind": "crypto",
-      "price": 3706.39,
+      "price": 3654.88,
       "currency": "USD",
-      "change24h": -0.052218513834031574,
-      "marketCap": 1620912986.0664506,
-      "volume24h": 29809102.904921357,
-      "updatedAt": "2026-12-13T20:02:04+00:00",
+      "change24h": -1.3732463661812915,
+      "marketCap": 1598169474.9597538,
+      "volume24h": 100889837.11782944,
+      "updatedAt": "2026-12-14T15:29:35+00:00",
       "source": "CoinGecko",
       "sourceUrl": "https://www.coingecko.com/"
     },
@@ -45,12 +45,12 @@
       "symbol": "BTC",
       "name": "بیت‌کوین",
       "kind": "crypto",
-      "price": 47925,
+      "price": 47029,
       "currency": "USD",
-      "change24h": 0.334273183463374,
-      "marketCap": 965065127152.8611,
-      "volume24h": 17483786544.108723,
-      "updatedAt": "2026-12-13T20:02:04+00:00",
+      "change24h": -1.6925023052182913,
+      "marketCap": 946436656491.2756,
+      "volume24h": 20258884678.590683,
+      "updatedAt": "2026-12-14T15:29:22+00:00",
       "source": "CoinGecko",
       "sourceUrl": "https://www.coingecko.com/"
     },
@@ -58,12 +58,12 @@
       "symbol": "LINK",
       "name": "چین‌لینک",
       "kind": "crypto",
-      "price": 7.24,
+      "price": 7.23,
       "currency": "USD",
-      "change24h": 0.7593485286662326,
-      "marketCap": 5554611308.393463,
-      "volume24h": 95860187.98080519,
-      "updatedAt": "2026-12-13T20:02:04+00:00",
+      "change24h": 0.21814166530262757,
+      "marketCap": 5546169941.696321,
+      "volume24h": 121507903.83864358,
+      "updatedAt": "2026-12-14T15:29:22+00:00",
       "source": "CoinGecko",
       "sourceUrl": "https://www.coingecko.com/"
     },
@@ -71,12 +71,12 @@
       "symbol": "SOL",
       "name": "سولانا",
       "kind": "crypto",
-      "price": 57.84,
+      "price": 57.69,
       "currency": "USD",
-      "change24h": 0.4197920185380146,
-      "marketCap": 34380522370.853714,
-      "volume24h": 1640145290.0984967,
-      "updatedAt": "2026-12-13T20:01:55+00:00",
+      "change24h": 0.37660336301607894,
+      "marketCap": 34283786527.27531,
+      "volume24h": 1840056988.1572354,
+      "updatedAt": "2026-12-14T15:29:22+00:00",
       "source": "CoinGecko",
       "sourceUrl": "https://www.coingecko.com/"
     },
@@ -84,12 +84,12 @@
       "symbol": "ETH",
       "name": "اتریوم",
       "kind": "crypto",
-      "price": 1475.82,
+      "price": 1464.79,
       "currency": "USD",
-      "change24h": 0.8297452329335027,
-      "marketCap": 180605651478.6766,
-      "volume24h": 6685892174.992309,
-      "updatedAt": "2026-12-13T20:02:04+00:00",
+      "change24h": -1.0596395819885422,
+      "marketCap": 179117577774.0369,
+      "volume24h": 7594168489.099147,
+      "updatedAt": "2026-12-14T15:29:22+00:00",
       "source": "CoinGecko",
       "sourceUrl": "https://www.coingecko.com/"
     },
@@ -97,12 +97,12 @@
       "symbol": "ANT",
       "name": "Anthropic",
       "kind": "us-stock",
-      "price": 121.64,
+      "price": 127.29,
       "currency": "USD",
       "change24h": null,
       "marketCap": null,
       "volume24h": null,
-      "updatedAt": "2026-12-11T21:00:01+00:00",
+      "updatedAt": "2026-12-14T15:29:44+00:00",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/ANT/"
     },
@@ -127,7 +127,13 @@
     "updatedAt": "2026-12-13T17:31:06.000Z",
     "unitDetected": "IRT",
     "creditsCharged": "1",
-    "creditsRemaining": "299"
+    "creditsRemaining": "299",
+    "stale": true,
+    "status": "نرخ تازه دریافت نشد؛ آخرین نرخ معتبر نمایش داده می‌شود."
+  },
+  "arzdigital": {
+    "status": "error",
+    "message": "HTTPSConnectionPool(host='api.arzdigital.com', port=443): Read timed out. (read timeout=20)"
   },
   "localBenchmarks": {
     "gold18k": {
@@ -136,7 +142,9 @@
       "unit": "IRT",
       "slug": "gold-gerami-18",
       "source": "ArzDigital API",
-      "updatedAt": "2026-12-13T20:01:06.000Z"
+      "updatedAt": "2026-12-13T20:01:06.000Z",
+      "stale": true,
+      "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود."
     },
     "goldEmami": {
       "name": "سکه امامی",
@@ -144,18 +152,9 @@
       "unit": "IRT",
       "slug": "emami-gold",
       "source": "ArzDigital API",
-      "updatedAt": "2026-12-13T19:50:14.000Z"
+      "updatedAt": "2026-12-13T19:50:14.000Z",
+      "stale": true,
+      "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود."
     }
-  },
-  "arzdigital": {
-    "status": "updated",
-    "updatedAt": "2026-12-13T20:02:15+00:00",
-    "creditsCharged": "1",
-    "creditsRemaining": "299",
-    "requestedSlugs": [
-      "united-states-dollar",
-      "gold-gerami-18",
-      "emami-gold"
-    ]
   }
 }
