@@ -1,0 +1,39 @@
+name: Test ROSHA daily data for 35 AGE instruments
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout AGE
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependency
+        run: python -m pip install --upgrade requests
+
+      - name: Validate daily history for 35 instruments
+        env:
+          ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
+        run: python scripts/test_rosha_daily_35.py
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosha-daily-35-validation
+          path: artifacts/rosha_daily_35_test_summary.json
+          if-no-files-found: warn
+          retention-days: 14
