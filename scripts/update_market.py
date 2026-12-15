@@ -57,6 +57,7 @@ for symbol_type in (1, 2):
 wanted = {norm(symbol): symbol for symbol in SYMBOLS}
 VERIFIED_ISINS = {
     "شتبریز": "IRO1TBRZ0001",
+    "فپردیس": "IRO3PRDT0001",
 }
 wanted_by_isin = {
     norm(isin): symbol for symbol, isin in VERIFIED_ISINS.items()
