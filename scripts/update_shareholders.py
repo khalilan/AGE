@@ -57,6 +57,7 @@ old_symbols = previous.get("symbols", {}) if isinstance(previous.get("symbols"),
 now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 results = {}
 failed = []
+failed_status_codes = []
 
 for symbol in SYMBOLS:
     try:
@@ -111,6 +112,8 @@ for symbol in SYMBOLS:
         print(f"Shareholders {symbol}: {len(items)} record(s), {len(removed)} removed")
     except Exception as exc:
         failed.append(symbol)
+        status_code = getattr(getattr(exc, "response", None), "status_code", None)
+        failed_status_codes.append(status_code)
         old = old_symbols.get(symbol)
         if isinstance(old, dict):
             results[symbol] = {
@@ -128,6 +131,9 @@ for symbol in SYMBOLS:
 
 successful = len(SYMBOLS) - len(failed)
 if successful == 0:
+    if failed_status_codes and all(code == 402 for code in failed_status_codes):
+        print("Shareholder API returned HTTP 402 for every symbol (subscription/payment required). Previous shareholders.json was preserved; continuing workflow without fresh shareholder data.")
+        raise SystemExit(0)
     raise SystemExit("Shareholder API failed for every symbol; previous file preserved")
 
 result = {
