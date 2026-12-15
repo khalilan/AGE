@@ -71,7 +71,7 @@ def discover_quote_operation(spec):
             continue
         params = []
         for raw in path_item.get("parameters", []) + operation.get("parameters", []):
-            params.append(resolve_ref(raw, spec.get("components", {})))
+            params.append(resolve_ref(raw, spec))
         path_names = re.findall(r"{([^}]+)}", path)
         identifiers = []
         for name in path_names:
