@@ -4,12 +4,13 @@
     1,
     2
   ],
-  "updatedAt": "2026-12-14T22:47:27+00:00",
+  "updatedAt": "2026-12-15T10:25:10+00:00",
   "requestedCount": 35,
-  "matchedCount": 33,
+  "matchedCount": 32,
   "missingSymbols": [
     "فپردیس",
-    "شتبریز"
+    "شتبریز",
+    "فساپ"
   ],
   "unmatchedDiagnostics": {
     "فپردیس": [
@@ -41,15 +42,6 @@
         "nameSimilarity": 0.667
       },
       {
-        "ticker": "پردیس3",
-        "companyName": "سرمایه گذاری پردیس",
-        "isin": "IRO1AYEG0003",
-        "instrumentId": 47915296881164515,
-        "marketType": 1,
-        "tickerSimilarity": 0.833,
-        "nameSimilarity": 0.455
-      },
-      {
         "ticker": "پردی",
         "companyName": "پر باری دی",
         "isin": "IRE9P0MA3001",
@@ -57,6 +49,15 @@
         "marketType": 1,
         "tickerSimilarity": 0.8,
         "nameSimilarity": 0.571
+      },
+      {
+        "ticker": "فارس",
+        "companyName": "صنایع پتروشیمی خلیج فارس",
+        "isin": "IRO1PKLJ0001",
+        "instrumentId": 25244329144808274,
+        "marketType": 1,
+        "tickerSimilarity": 0.6,
+        "nameSimilarity": 0.222
       }
     ],
     "شتبریز": [
@@ -105,150 +106,68 @@
         "tickerSimilarity": 0.6,
         "nameSimilarity": 0.214
       }
+    ],
+    "فساپ": [
+      {
+        "ticker": "فسا",
+        "companyName": "پتروشیمی فسا",
+        "isin": "IRO7PFSP0001",
+        "instrumentId": 318005355896147,
+        "marketType": 1,
+        "tickerSimilarity": 0.857,
+        "nameSimilarity": 0.4
+      },
+      {
+        "ticker": "فسپا",
+        "companyName": "گروه‌صنعتی‌سپاهان",
+        "isin": "IRO1SEPA0001",
+        "instrumentId": 8977441217024425,
+        "marketType": 1,
+        "tickerSimilarity": 0.75,
+        "nameSimilarity": 0.211
+      },
+      {
+        "ticker": "خساپا",
+        "companyName": "سایپا",
+        "isin": "IRO1SIPA0001",
+        "instrumentId": 44891482026867833,
+        "marketType": 1,
+        "tickerSimilarity": 0.667,
+        "nameSimilarity": 0.667
+      },
+      {
+        "ticker": "وساپا",
+        "companyName": "سرمایه‌گذاری‌ سایپا",
+        "isin": "IRO1SSAP0001",
+        "instrumentId": 37614886280396031,
+        "marketType": 1,
+        "tickerSimilarity": 0.667,
+        "nameSimilarity": 0.3
+      },
+      {
+        "ticker": "فتوسا",
+        "companyName": "تولید و توسعه سرب روی ایرانیان",
+        "isin": "IRO3ILZZ0001",
+        "instrumentId": 55373808401388162,
+        "marketType": 1,
+        "tickerSimilarity": 0.667,
+        "nameSimilarity": 0.138
+      }
     ]
   },
   "ayarNAV": {
-    "navRedemption": 665289.0,
-    "navSubscription": 668324.0,
-    "date": 20261214,
-    "time": 175802,
-    "updatedAt": "2026-12-14T22:30:01+00:00",
+    "navRedemption": 670167.0,
+    "navSubscription": 673224.0,
+    "date": 20261215,
+    "time": 133409,
+    "updatedAt": "2026-12-15T10:06:26+00:00",
     "source": "TSETMC Fund API",
     "sourceUrl": "https://cdn.tsetmc.com/api/Fund/GetETFByInsCode/34144395039913458"
   },
   "symbols": {
-    "عیار": {
-      "symbol": "عیار",
-      "marketType": 1,
-      "companyName": "صندوق طلای عیار مفید",
-      "isin": "IRTKMOFD0001",
-      "instrumentId": 34144395039913458,
-      "industry": "صندوق سرمایه‌گذاری قابل معامله",
-      "industryId": 68,
-      "dateUpdate": null,
-      "date": null,
-      "time": "18:00:00",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 665780.0,
-      "priceChange": -16211.0,
-      "dailyPct": -2.38,
-      "lastPrice": 665490.0,
-      "lastPriceChange": -16501.0,
-      "lastPricePct": -2.42,
-      "firstPrice": 662900.0,
-      "yesterdayPrice": 681991.0,
-      "lowPrice": 662345.0,
-      "highPrice": 668994.0,
-      "allowedLow": 613792.0,
-      "allowedHigh": 750190.0,
-      "volume": 73661382.0,
-      "tradeCount": 101412.0,
-      "tradeValue": 49042243636546.0,
-      "marketValue": 3924773100000000.0,
-      "sharesCount": 5895000000.0,
-      "baseVolume": 1.0,
-      "eps": null,
-      "pe": null,
-      "buyICount": 39578.0,
-      "buyNCount": 117.0,
-      "sellICount": 13717.0,
-      "sellNCount": 65.0,
-      "buyIVolume": 64920524.0,
-      "buyNVolume": 8740858.0,
-      "sellIVolume": 57048879.0,
-      "sellNVolume": 16612503.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 3.0,
-            "volume": 1210.0,
-            "price": 665470.0
-          },
-          {
-            "count": 1.0,
-            "volume": 227.0,
-            "price": 665461.0
-          },
-          {
-            "count": 14.0,
-            "volume": 8839.0,
-            "price": 665460.0
-          },
-          {
-            "count": 2.0,
-            "volume": 1402.0,
-            "price": 665459.0
-          },
-          {
-            "count": 35.0,
-            "volume": 91022.0,
-            "price": 665458.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 1.0,
-            "volume": 307.0,
-            "price": 665490.0
-          },
-          {
-            "count": 2.0,
-            "volume": 37136.0,
-            "price": 665491.0
-          },
-          {
-            "count": 30.0,
-            "volume": 212345.0,
-            "price": 665500.0
-          },
-          {
-            "count": 4.0,
-            "volume": 1840.0,
-            "price": 665508.0
-          },
-          {
-            "count": 4.0,
-            "volume": 6820.0,
-            "price": 665543.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 435980.0,
-        "rangeHigh": 758991.0,
-        "currentPrice": 665780.0,
-        "rangePositionPct": 71.14308800629081,
-        "weekPct": -5.279496478106783,
-        "monthPct": 0.6980103302503871,
-        "sixMonthsPct": 34.402176985004964,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:30:02+00:00"
-      }
-    },
     "شپنا": {
       "symbol": "شپنا",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "پالایش نفت اصفهان",
       "isin": "IRO1PNES0001",
@@ -257,136 +176,6 @@
       "industryId": 23,
       "dateUpdate": null,
       "date": null,
-      "time": "17:08:05",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 15410.0,
-      "priceChange": 380.0,
-      "dailyPct": 2.53,
-      "lastPrice": 15470.0,
-      "lastPriceChange": 440.0,
-      "lastPricePct": 2.93,
-      "firstPrice": 15300.0,
-      "yesterdayPrice": 15030.0,
-      "lowPrice": 14670.0,
-      "highPrice": 15480.0,
-      "allowedLow": 14580.0,
-      "allowedHigh": 15480.0,
-      "volume": 2366972437.0,
-      "tradeCount": 73148.0,
-      "tradeValue": 36486056121220.0,
-      "marketValue": 9665679222330000.0,
-      "sharesCount": 627234213000.0,
-      "baseVolume": 1.0,
-      "eps": 3853.0,
-      "pe": 4.0,
-      "buyICount": 11488.0,
-      "buyNCount": 103.0,
-      "sellICount": 7402.0,
-      "sellNCount": 62.0,
-      "buyIVolume": 1690655727.0,
-      "buyNVolume": 676316710.0,
-      "sellIVolume": 698386320.0,
-      "sellNVolume": 1668586117.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 7.0,
-            "volume": 164331.0,
-            "price": 15460.0
-          },
-          {
-            "count": 13.0,
-            "volume": 554658.0,
-            "price": 15450.0
-          },
-          {
-            "count": 3.0,
-            "volume": 102619.0,
-            "price": 15440.0
-          },
-          {
-            "count": 10.0,
-            "volume": 68190.0,
-            "price": 15430.0
-          },
-          {
-            "count": 6.0,
-            "volume": 125359.0,
-            "price": 15420.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 100.0,
-            "volume": 4692784.0,
-            "price": 15480.0
-          },
-          {
-            "count": 1.0,
-            "volume": 20000.0,
-            "price": 15500.0
-          },
-          {
-            "count": 1.0,
-            "volume": 1500.0,
-            "price": 15530.0
-          },
-          {
-            "count": 8.0,
-            "volume": 539666.0,
-            "price": 15600.0
-          },
-          {
-            "count": 2.0,
-            "volume": 2983.0,
-            "price": 15630.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 7700.0,
-        "rangeHigh": 15710.0,
-        "currentPrice": 15410.0,
-        "rangePositionPct": 96.25468164794007,
-        "weekPct": 3.7012113055181706,
-        "monthPct": 17.45426829268293,
-        "sixMonthsPct": 106.01604278074865,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:31:03+00:00"
-      }
-    },
-    "وبملت": {
-      "symbol": "وبملت",
-      "marketType": 1,
-      "companyName": "بانک ملت",
-      "isin": "IRO1BMLT0001",
-      "instrumentId": 778253364357513,
-      "industry": "بانک‌ها و موسسات اعتباری",
-      "industryId": 57,
-      "dateUpdate": null,
-      "date": null,
       "time": "12:30:00",
       "state": null,
       "companyNameEn": null,
@@ -409,106 +198,107 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 1915.0,
-      "priceChange": -3.0,
-      "dailyPct": -0.16,
-      "lastPrice": 1919.0,
-      "lastPriceChange": 1.0,
-      "lastPricePct": 0.05,
-      "firstPrice": 1972.0,
-      "yesterdayPrice": 1918.0,
-      "lowPrice": 1862.0,
-      "highPrice": 1972.0,
-      "allowedLow": 1861.0,
-      "allowedHigh": 1975.0,
-      "volume": 14765322455.0,
-      "tradeCount": 59973.0,
-      "tradeValue": 28268421150300.0,
-      "marketValue": 6476530000000000.0,
-      "sharesCount": 3382000000000.0,
+      "marketPrice": 15870.0,
+      "priceChange": 460.0,
+      "dailyPct": 2.99,
+      "lastPrice": 15870.0,
+      "lastPriceChange": 460.0,
+      "lastPricePct": 2.99,
+      "firstPrice": 15870.0,
+      "yesterdayPrice": 15410.0,
+      "lowPrice": 15700.0,
+      "highPrice": 15870.0,
+      "allowedLow": 14950.0,
+      "allowedHigh": 15870.0,
+      "volume": 1996035231.0,
+      "tradeCount": 55848.0,
+      "tradeValue": 31675614161170.0,
+      "marketValue": 9954206960310000.0,
+      "sharesCount": 627234213000.0,
       "baseVolume": 1.0,
-      "eps": 522.0,
-      "pe": 3.7,
-      "buyICount": 11837.0,
-      "buyNCount": 65.0,
-      "sellICount": 8609.0,
-      "sellNCount": 77.0,
-      "buyIVolume": 5916652648.0,
-      "buyNVolume": 8848669807.0,
-      "sellIVolume": 12390716907.0,
-      "sellNVolume": 2374605548.0,
+      "eps": 3853.0,
+      "pe": 4.1,
+      "buyICount": 9832.0,
+      "buyNCount": 108.0,
+      "sellICount": 4404.0,
+      "sellNCount": 51.0,
+      "buyIVolume": 1392944458.0,
+      "buyNVolume": 603090773.0,
+      "sellIVolume": 567904203.0,
+      "sellNVolume": 1428131028.0,
       "orderBook": {
         "buy": [
           {
-            "count": 1.0,
-            "volume": 10000.0,
-            "price": 1919.0
+            "count": 21.0,
+            "volume": 250447.0,
+            "price": 15860.0
           },
           {
-            "count": 101.0,
-            "volume": 94499219.0,
-            "price": 1918.0
+            "count": 18.0,
+            "volume": 268489.0,
+            "price": 15850.0
           },
           {
-            "count": 1.0,
-            "volume": 4000.0,
-            "price": 1915.0
+            "count": 26.0,
+            "volume": 370089.0,
+            "price": 15840.0
           },
           {
-            "count": 2.0,
-            "volume": 50000.0,
-            "price": 1914.0
+            "count": 37.0,
+            "volume": 129668.0,
+            "price": 15830.0
           },
           {
-            "count": 1.0,
-            "volume": 10000.0,
-            "price": 1911.0
+            "count": 19.0,
+            "volume": 760938.0,
+            "price": 15820.0
           }
         ],
         "sell": [
           {
-            "count": 23.0,
-            "volume": 8436331.0,
-            "price": 1919.0
+            "count": 283.0,
+            "volume": 26357958.0,
+            "price": 15870.0
           },
           {
-            "count": 68.0,
-            "volume": 35541243.0,
-            "price": 1920.0
+            "count": 1.0,
+            "volume": 38000.0,
+            "price": 15950.0
           },
           {
-            "count": 22.0,
-            "volume": 20053319.0,
-            "price": 1921.0
+            "count": 1.0,
+            "volume": 1445.0,
+            "price": 16000.0
           },
           {
-            "count": 11.0,
-            "volume": 897439.0,
-            "price": 1922.0
+            "count": 2.0,
+            "volume": 101000.0,
+            "price": 16060.0
           },
           {
-            "count": 12.0,
-            "volume": 3629880.0,
-            "price": 1923.0
+            "count": 2.0,
+            "volume": 101000.0,
+            "price": 16080.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 1073.0,
-        "rangeHigh": 1972.0,
-        "currentPrice": 1915.0,
-        "rangePositionPct": 93.65962180200222,
-        "weekPct": 9.742120343839545,
-        "monthPct": 25.738673670387403,
-        "sixMonthsPct": 54.31103948428686,
+        "rangeLow": 7700.0,
+        "rangeHigh": 15710.0,
+        "currentPrice": 15870.0,
+        "rangePositionPct": 100,
+        "weekPct": 3.7012113055181706,
+        "monthPct": 17.45426829268293,
+        "sixMonthsPct": 106.01604278074865,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:31:04+00:00"
+        "updatedAt": "2026-12-15T10:07:27+00:00"
       }
     },
     "فملی": {
       "symbol": "فملی",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "ملی‌ صنایع‌ مس‌ ایران",
       "isin": "IRO1MSMI0001",
@@ -517,6 +307,137 @@
       "industryId": 27,
       "dateUpdate": null,
       "date": null,
+      "time": "12:29:59",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 28030.0,
+      "priceChange": -390.0,
+      "dailyPct": -1.37,
+      "lastPrice": 28190.0,
+      "lastPriceChange": -230.0,
+      "lastPricePct": -0.81,
+      "firstPrice": 27800.0,
+      "yesterdayPrice": 28420.0,
+      "lowPrice": 27570.0,
+      "highPrice": 28590.0,
+      "allowedLow": 27570.0,
+      "allowedHigh": 29270.0,
+      "volume": 459489274.0,
+      "tradeCount": 42342.0,
+      "tradeValue": 12880803472860.0,
+      "marketValue": 4.03632e+16,
+      "sharesCount": 1440000000000.0,
+      "baseVolume": 1.0,
+      "eps": 2083.0,
+      "pe": 13.5,
+      "buyICount": 15837.0,
+      "buyNCount": 68.0,
+      "sellICount": 8870.0,
+      "sellNCount": 51.0,
+      "buyIVolume": 323777528.0,
+      "buyNVolume": 135711746.0,
+      "sellIVolume": 314563080.0,
+      "sellNVolume": 144926194.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 1.0,
+            "volume": 2737.0,
+            "price": 28180.0
+          },
+          {
+            "count": 3.0,
+            "volume": 7946.0,
+            "price": 28170.0
+          },
+          {
+            "count": 7.0,
+            "volume": 21879.0,
+            "price": 28160.0
+          },
+          {
+            "count": 14.0,
+            "volume": 337833.0,
+            "price": 28150.0
+          },
+          {
+            "count": 21.0,
+            "volume": 60378.0,
+            "price": 28140.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 3.0,
+            "volume": 3088.0,
+            "price": 28190.0
+          },
+          {
+            "count": 22.0,
+            "volume": 451957.0,
+            "price": 28200.0
+          },
+          {
+            "count": 6.0,
+            "volume": 113669.0,
+            "price": 28210.0
+          },
+          {
+            "count": 30.0,
+            "volume": 2248582.0,
+            "price": 28220.0
+          },
+          {
+            "count": 10.0,
+            "volume": 296603.0,
+            "price": 28230.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 14590.0,
+        "rangeHigh": 34180.0,
+        "currentPrice": 28030.0,
+        "rangePositionPct": 68.60643185298622,
+        "weekPct": -3.3662019721183323,
+        "monthPct": 3.3830483812295364,
+        "sixMonthsPct": 41.88716924613081,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:07:58+00:00"
+      }
+    },
+    "فکور": {
+      "symbol": "فکور",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "مهندسی فکورصنعت تهران",
+      "isin": "IRO3FSTZ0001",
+      "instrumentId": 40467386864240950,
+      "industry": "خدمات فنی و مهندسی",
+      "industryId": 74,
+      "dateUpdate": null,
+      "date": null,
       "time": "12:30:00",
       "state": null,
       "companyNameEn": null,
@@ -539,106 +460,369 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 28420.0,
-      "priceChange": -570.0,
-      "dailyPct": -1.97,
-      "lastPrice": 28130.0,
-      "lastPriceChange": -860.0,
-      "lastPricePct": -2.97,
-      "firstPrice": 29200.0,
-      "yesterdayPrice": 28990.0,
-      "lowPrice": 28130.0,
-      "highPrice": 29200.0,
-      "allowedLow": 28130.0,
-      "allowedHigh": 29850.0,
-      "volume": 468338292.0,
-      "tradeCount": 46566.0,
-      "tradeValue": 13309635929190.0,
-      "marketValue": 4.09248e+16,
-      "sharesCount": 1440000000000.0,
+      "marketPrice": 12080.0,
+      "priceChange": -280.0,
+      "dailyPct": -2.27,
+      "lastPrice": 12500.0,
+      "lastPriceChange": 140.0,
+      "lastPricePct": 1.13,
+      "firstPrice": 11990.0,
+      "yesterdayPrice": 12360.0,
+      "lowPrice": 11990.0,
+      "highPrice": 12530.0,
+      "allowedLow": 11990.0,
+      "allowedHigh": 12730.0,
+      "volume": 463632355.0,
+      "tradeCount": 32696.0,
+      "tradeValue": 5602401610660.0,
+      "marketValue": 845600000000000.0,
+      "sharesCount": 70000000000.0,
       "baseVolume": 1.0,
-      "eps": 2083.0,
-      "pe": 13.6,
-      "buyICount": 17311.0,
-      "buyNCount": 70.0,
-      "sellICount": 8725.0,
-      "sellNCount": 39.0,
-      "buyIVolume": 306123721.0,
-      "buyNVolume": 162214571.0,
-      "sellIVolume": 370276320.0,
-      "sellNVolume": 98061972.0,
+      "eps": 1413.0,
+      "pe": 8.5,
+      "buyICount": 5561.0,
+      "buyNCount": 30.0,
+      "sellICount": 16250.0,
+      "sellNCount": 33.0,
+      "buyIVolume": 326198723.0,
+      "buyNVolume": 137433632.0,
+      "sellIVolume": 365962115.0,
+      "sellNVolume": 97670240.0,
       "orderBook": {
         "buy": [
           {
             "count": 1.0,
-            "volume": 354.0,
-            "price": 28130.0
+            "volume": 210702.0,
+            "price": 12360.0
           },
           {
-            "count": 2.0,
-            "volume": 17381.0,
-            "price": 28100.0
-          },
-          {
-            "count": 2.0,
-            "volume": 3103.0,
-            "price": 28000.0
-          },
-          {
-            "count": 2.0,
-            "volume": 15143.0,
-            "price": 27990.0
+            "count": 4.0,
+            "volume": 46308.0,
+            "price": 12320.0
           },
           {
             "count": 1.0,
-            "volume": 535.0,
-            "price": 27950.0
+            "volume": 2000.0,
+            "price": 12310.0
+          },
+          {
+            "count": 1.0,
+            "volume": 10000.0,
+            "price": 12300.0
+          },
+          {
+            "count": 1.0,
+            "volume": 2000.0,
+            "price": 12290.0
           }
         ],
         "sell": [
           {
-            "count": 154.0,
-            "volume": 6523488.0,
-            "price": 28130.0
+            "count": 9.0,
+            "volume": 260985.0,
+            "price": 12510.0
           },
           {
-            "count": 12.0,
-            "volume": 86482.0,
-            "price": 28140.0
+            "count": 14.0,
+            "volume": 262541.0,
+            "price": 12520.0
           },
           {
-            "count": 16.0,
-            "volume": 202835.0,
-            "price": 28150.0
+            "count": 15.0,
+            "volume": 322487.0,
+            "price": 12530.0
           },
           {
-            "count": 5.0,
-            "volume": 106403.0,
-            "price": 28160.0
+            "count": 8.0,
+            "volume": 47120.0,
+            "price": 12540.0
           },
           {
-            "count": 6.0,
-            "volume": 60274.0,
-            "price": 28170.0
+            "count": 19.0,
+            "volume": 918818.0,
+            "price": 12550.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 14590.0,
-        "rangeHigh": 34180.0,
-        "currentPrice": 28420.0,
-        "rangePositionPct": 70.59724349157733,
-        "weekPct": -3.3662019721183323,
-        "monthPct": 3.3830483812295364,
-        "sixMonthsPct": 41.88716924613081,
+        "rangeLow": 5560.0,
+        "rangeHigh": 12790.0,
+        "currentPrice": 12080.0,
+        "rangePositionPct": 90.17980636237898,
+        "weekPct": 6.735751295336789,
+        "monthPct": 42.72517321016167,
+        "sixMonthsPct": 1136.0,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:32:04+00:00"
+        "updatedAt": "2026-12-15T10:08:00+00:00"
+      }
+    },
+    "وبملت": {
+      "symbol": "وبملت",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "بانک ملت",
+      "isin": "IRO1BMLT0001",
+      "instrumentId": 778253364357513,
+      "industry": "بانک‌ها و موسسات اعتباری",
+      "industryId": 57,
+      "dateUpdate": null,
+      "date": null,
+      "time": "12:29:59",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 1941.0,
+      "priceChange": 26.0,
+      "dailyPct": 1.36,
+      "lastPrice": 1939.0,
+      "lastPriceChange": 24.0,
+      "lastPricePct": 1.25,
+      "firstPrice": 1968.0,
+      "yesterdayPrice": 1915.0,
+      "lowPrice": 1908.0,
+      "highPrice": 1969.0,
+      "allowedLow": 1858.0,
+      "allowedHigh": 1972.0,
+      "volume": 6525994173.0,
+      "tradeCount": 29665.0,
+      "tradeValue": 12666580770667.0,
+      "marketValue": 6564462000000000.0,
+      "sharesCount": 3382000000000.0,
+      "baseVolume": 1.0,
+      "eps": 522.0,
+      "pe": 3.7,
+      "buyICount": 7134.0,
+      "buyNCount": 32.0,
+      "sellICount": 5240.0,
+      "sellNCount": 55.0,
+      "buyIVolume": 3534137015.0,
+      "buyNVolume": 2991857158.0,
+      "sellIVolume": 5056483716.0,
+      "sellNVolume": 1469510457.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 2.0,
+            "volume": 59107.0,
+            "price": 1933.0
+          },
+          {
+            "count": 1.0,
+            "volume": 100000.0,
+            "price": 1931.0
+          },
+          {
+            "count": 2.0,
+            "volume": 111734.0,
+            "price": 1930.0
+          },
+          {
+            "count": 5.0,
+            "volume": 634279.0,
+            "price": 1929.0
+          },
+          {
+            "count": 1.0,
+            "volume": 1000000.0,
+            "price": 1928.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 1.0,
+            "volume": 5000.0,
+            "price": 1936.0
+          },
+          {
+            "count": 5.0,
+            "volume": 4734700.0,
+            "price": 1939.0
+          },
+          {
+            "count": 3.0,
+            "volume": 2097483.0,
+            "price": 1940.0
+          },
+          {
+            "count": 5.0,
+            "volume": 3024000.0,
+            "price": 1941.0
+          },
+          {
+            "count": 5.0,
+            "volume": 3340690.0,
+            "price": 1942.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 1073.0,
+        "rangeHigh": 1972.0,
+        "currentPrice": 1941.0,
+        "rangePositionPct": 96.55172413793103,
+        "weekPct": 9.742120343839545,
+        "monthPct": 25.738673670387403,
+        "sixMonthsPct": 54.31103948428686,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:09:01+00:00"
+      }
+    },
+    "عیار": {
+      "symbol": "عیار",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "صندوق طلای عیار مفید",
+      "isin": "IRTKMOFD0001",
+      "instrumentId": 34144395039913458,
+      "industry": "صندوق سرمایه‌گذاری قابل معامله",
+      "industryId": 68,
+      "dateUpdate": null,
+      "date": null,
+      "time": "13:36:05",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 671262.0,
+      "priceChange": 5482.0,
+      "dailyPct": 0.82,
+      "lastPrice": 672490.0,
+      "lastPriceChange": 6710.0,
+      "lastPricePct": 1.01,
+      "firstPrice": 670000.0,
+      "yesterdayPrice": 665780.0,
+      "lowPrice": 669101.0,
+      "highPrice": 672500.0,
+      "allowedLow": 599202.0,
+      "allowedHigh": 732358.0,
+      "volume": 24638839.0,
+      "tradeCount": 25895.0,
+      "tradeValue": 16539124911310.0,
+      "marketValue": 3957089490000000.0,
+      "sharesCount": 5895000000.0,
+      "baseVolume": 1.0,
+      "eps": null,
+      "pe": null,
+      "buyICount": 9908.0,
+      "buyNCount": 27.0,
+      "sellICount": 6327.0,
+      "sellNCount": 58.0,
+      "buyIVolume": 23058783.0,
+      "buyNVolume": 608588.0,
+      "sellIVolume": 20311858.0,
+      "sellNVolume": 3355513.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 8.0,
+            "volume": 42340.0,
+            "price": 672490.0
+          },
+          {
+            "count": 3.0,
+            "volume": 397.0,
+            "price": 672489.0
+          },
+          {
+            "count": 12.0,
+            "volume": 3719.0,
+            "price": 672488.0
+          },
+          {
+            "count": 4.0,
+            "volume": 1217.0,
+            "price": 672486.0
+          },
+          {
+            "count": 4.0,
+            "volume": 3646.0,
+            "price": 672485.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 5.0,
+            "volume": 366.0,
+            "price": 672491.0
+          },
+          {
+            "count": 1.0,
+            "volume": 8.0,
+            "price": 672493.0
+          },
+          {
+            "count": 6.0,
+            "volume": 1428.0,
+            "price": 672494.0
+          },
+          {
+            "count": 12.0,
+            "volume": 7012.0,
+            "price": 672495.0
+          },
+          {
+            "count": 5.0,
+            "volume": 1342.0,
+            "price": 672497.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 435980.0,
+        "rangeHigh": 758991.0,
+        "currentPrice": 671262.0,
+        "rangePositionPct": 72.84024383070545,
+        "weekPct": -5.279496478106783,
+        "monthPct": 0.6980103302503871,
+        "sixMonthsPct": 34.402176985004964,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:10:02+00:00"
       }
     },
     "خساپا": {
       "symbol": "خساپا",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "سایپا",
       "isin": "IRO1SIPA0001",
@@ -647,7 +831,7 @@
       "industryId": 34,
       "dateUpdate": null,
       "date": null,
-      "time": "17:09:23",
+      "time": "12:29:59",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -669,236 +853,107 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 880.0,
-      "priceChange": 24.0,
-      "dailyPct": 2.8,
-      "lastPrice": 877.0,
-      "lastPriceChange": 21.0,
-      "lastPricePct": 2.45,
-      "firstPrice": 881.0,
-      "yesterdayPrice": 856.0,
-      "lowPrice": 865.0,
-      "highPrice": 881.0,
-      "allowedLow": 831.0,
-      "allowedHigh": 881.0,
-      "volume": 15568164465.0,
-      "tradeCount": 28130.0,
-      "tradeValue": 13696099754121.0,
-      "marketValue": 1426607446880000.0,
+      "marketPrice": 885.0,
+      "priceChange": 5.0,
+      "dailyPct": 0.57,
+      "lastPrice": 892.0,
+      "lastPriceChange": 12.0,
+      "lastPricePct": 1.36,
+      "firstPrice": 890.0,
+      "yesterdayPrice": 880.0,
+      "lowPrice": 867.0,
+      "highPrice": 900.0,
+      "allowedLow": 854.0,
+      "allowedHigh": 906.0,
+      "volume": 8577747305.0,
+      "tradeCount": 25063.0,
+      "tradeValue": 7592348638285.0,
+      "marketValue": 1434713171010000.0,
       "sharesCount": 1621144826000.0,
       "baseVolume": 1.0,
       "eps": -328.0,
       "pe": -2.7,
-      "buyICount": 7226.0,
+      "buyICount": 7588.0,
       "buyNCount": 20.0,
-      "sellICount": 4080.0,
+      "sellICount": 3586.0,
       "sellNCount": 22.0,
-      "buyIVolume": 13827761817.0,
-      "buyNVolume": 1740402648.0,
-      "sellIVolume": 9341680158.0,
-      "sellNVolume": 6226484307.0,
+      "buyIVolume": 7386338535.0,
+      "buyNVolume": 1191408770.0,
+      "sellIVolume": 7316360978.0,
+      "sellNVolume": 1261386327.0,
       "orderBook": {
         "buy": [
           {
-            "count": 3.0,
-            "volume": 117171.0,
-            "price": 876.0
+            "count": 1.0,
+            "volume": 10000.0,
+            "price": 894.0
           },
           {
-            "count": 7.0,
-            "volume": 195500.0,
-            "price": 875.0
+            "count": 1.0,
+            "volume": 439342.0,
+            "price": 892.0
           },
           {
-            "count": 8.0,
-            "volume": 600075.0,
-            "price": 874.0
+            "count": 1.0,
+            "volume": 200000.0,
+            "price": 891.0
           },
           {
-            "count": 6.0,
-            "volume": 9520000.0,
-            "price": 873.0
+            "count": 1.0,
+            "volume": 10000.0,
+            "price": 890.0
           },
           {
-            "count": 9.0,
-            "volume": 2254642.0,
-            "price": 872.0
+            "count": 1.0,
+            "volume": 10000.0,
+            "price": 889.0
           }
         ],
         "sell": [
           {
-            "count": 8.0,
-            "volume": 2742176.0,
-            "price": 878.0
+            "count": 9.0,
+            "volume": 8400053.0,
+            "price": 895.0
+          },
+          {
+            "count": 10.0,
+            "volume": 10308724.0,
+            "price": 896.0
           },
           {
             "count": 5.0,
-            "volume": 1416369.0,
-            "price": 879.0
+            "volume": 1734305.0,
+            "price": 897.0
           },
           {
-            "count": 68.0,
-            "volume": 107300350.0,
-            "price": 880.0
+            "count": 15.0,
+            "volume": 6995613.0,
+            "price": 898.0
           },
           {
-            "count": 586.0,
-            "volume": 1484483479.0,
-            "price": 881.0
-          },
-          {
-            "count": 1.0,
-            "volume": 644117.0,
-            "price": 990.0
+            "count": 8.0,
+            "volume": 4612223.0,
+            "price": 899.0
           }
         ]
       },
       "performance": {
         "rangeLow": 457.0,
         "rangeHigh": 881.0,
-        "currentPrice": 880.0,
-        "rangePositionPct": 99.76415094339622,
+        "currentPrice": 885.0,
+        "rangePositionPct": 100,
         "weekPct": 8.64197530864197,
         "monthPct": 44.97528830313016,
         "sixMonthsPct": 66.03773584905662,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:33:05+00:00"
-      }
-    },
-    "آب": {
-      "symbol": "آب",
-      "marketType": 1,
-      "companyName": "مهندسی توسعه آب آسیا",
-      "isin": "IRO3AWRZ0001",
-      "instrumentId": 52795010156899113,
-      "industry": "جمع‌آوری، تصفیه و توزیع آب",
-      "industryId": 41,
-      "dateUpdate": null,
-      "date": null,
-      "time": "13:50:35",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 11640.0,
-      "priceChange": 330.0,
-      "dailyPct": 2.92,
-      "lastPrice": 11640.0,
-      "lastPriceChange": 330.0,
-      "lastPricePct": 2.92,
-      "firstPrice": 11640.0,
-      "yesterdayPrice": 11310.0,
-      "lowPrice": 11640.0,
-      "highPrice": 11640.0,
-      "allowedLow": 10980.0,
-      "allowedHigh": 11640.0,
-      "volume": 74222751.0,
-      "tradeCount": 23976.0,
-      "tradeValue": 863952821640.0,
-      "marketValue": 873000000000000.0,
-      "sharesCount": 75000000000.0,
-      "baseVolume": 1.0,
-      "eps": 606.0,
-      "pe": 19.2,
-      "buyICount": 1535.0,
-      "buyNCount": 13.0,
-      "sellICount": 21054.0,
-      "sellNCount": 9.0,
-      "buyIVolume": 73530808.0,
-      "buyNVolume": 691943.0,
-      "sellIVolume": 19418678.0,
-      "sellNVolume": 54804073.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 7629.0,
-            "volume": 165666827.0,
-            "price": 11640.0
-          },
-          {
-            "count": 18.0,
-            "volume": 274132.0,
-            "price": 11630.0
-          },
-          {
-            "count": 3.0,
-            "volume": 16715.0,
-            "price": 11620.0
-          },
-          {
-            "count": 8.0,
-            "volume": 60651.0,
-            "price": 11610.0
-          },
-          {
-            "count": 17.0,
-            "volume": 72045.0,
-            "price": 11600.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 7652.0,
-        "rangeHigh": 11640.0,
-        "currentPrice": 11640.0,
-        "rangePositionPct": 100,
-        "weekPct": 15.705765407554662,
-        "monthPct": 1064.0,
-        "sixMonthsPct": 1064.0,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:33:36+00:00"
+        "updatedAt": "2026-12-15T10:10:33+00:00"
       }
     },
     "تاصیکو": {
       "symbol": "تاصیکو",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "سرمایه گذاری صدرتامین",
       "isin": "IRO1SADR0001",
@@ -907,7 +962,7 @@
       "industryId": 13,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:56",
+      "time": "12:29:59",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -929,106 +984,107 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 38550.0,
-      "priceChange": -1100.0,
-      "dailyPct": -2.77,
-      "lastPrice": 38470.0,
-      "lastPriceChange": -1180.0,
-      "lastPricePct": -2.98,
-      "firstPrice": 39450.0,
-      "yesterdayPrice": 39650.0,
-      "lowPrice": 38470.0,
-      "highPrice": 39450.0,
-      "allowedLow": 38470.0,
-      "allowedHigh": 40830.0,
-      "volume": 118224025.0,
-      "tradeCount": 21771.0,
-      "tradeValue": 4557085062490.0,
-      "marketValue": 3681525000000000.0,
+      "marketPrice": 38390.0,
+      "priceChange": -160.0,
+      "dailyPct": -0.42,
+      "lastPrice": 39160.0,
+      "lastPriceChange": 610.0,
+      "lastPricePct": 1.58,
+      "firstPrice": 37680.0,
+      "yesterdayPrice": 38550.0,
+      "lowPrice": 37410.0,
+      "highPrice": 39490.0,
+      "allowedLow": 37400.0,
+      "allowedHigh": 39700.0,
+      "volume": 136508924.0,
+      "tradeCount": 24986.0,
+      "tradeValue": 5240079678240.0,
+      "marketValue": 3666245000000000.0,
       "sharesCount": 95500000000.0,
       "baseVolume": 1.0,
       "eps": 560.0,
-      "pe": 68.8,
-      "buyICount": 8625.0,
-      "buyNCount": 30.0,
-      "sellICount": 2938.0,
-      "sellNCount": 23.0,
-      "buyIVolume": 93778303.0,
-      "buyNVolume": 24445722.0,
-      "sellIVolume": 89831687.0,
-      "sellNVolume": 28392338.0,
+      "pe": 68.6,
+      "buyICount": 7517.0,
+      "buyNCount": 38.0,
+      "sellICount": 4410.0,
+      "sellNCount": 24.0,
+      "buyIVolume": 114797415.0,
+      "buyNVolume": 21711509.0,
+      "sellIVolume": 103551310.0,
+      "sellNVolume": 32957614.0,
       "orderBook": {
         "buy": [
           {
-            "count": 1.0,
-            "volume": 222.0,
-            "price": 38380.0
+            "count": 2.0,
+            "volume": 1300.0,
+            "price": 39140.0
+          },
+          {
+            "count": 2.0,
+            "volume": 3500.0,
+            "price": 39130.0
+          },
+          {
+            "count": 3.0,
+            "volume": 7475.0,
+            "price": 39120.0
+          },
+          {
+            "count": 2.0,
+            "volume": 1300.0,
+            "price": 39090.0
           },
           {
             "count": 1.0,
-            "volume": 132.0,
-            "price": 38370.0
-          },
-          {
-            "count": 7.0,
-            "volume": 11727.0,
-            "price": 38170.0
-          },
-          {
-            "count": 1.0,
-            "volume": 535.0,
-            "price": 37500.0
-          },
-          {
-            "count": 1.0,
-            "volume": 300.0,
-            "price": 37400.0
+            "volume": 456.0,
+            "price": 39050.0
           }
         ],
         "sell": [
           {
-            "count": 1516.0,
-            "volume": 35585203.0,
-            "price": 38470.0
+            "count": 4.0,
+            "volume": 8300.0,
+            "price": 39160.0
           },
           {
             "count": 2.0,
-            "volume": 885.0,
-            "price": 38480.0
+            "volume": 988.0,
+            "price": 39170.0
           },
           {
             "count": 3.0,
-            "volume": 2603.0,
-            "price": 38490.0
-          },
-          {
-            "count": 1.0,
-            "volume": 475.0,
-            "price": 38500.0
+            "volume": 12930.0,
+            "price": 39190.0
           },
           {
             "count": 2.0,
-            "volume": 24167.0,
-            "price": 38520.0
+            "volume": 21000.0,
+            "price": 39200.0
+          },
+          {
+            "count": 5.0,
+            "volume": 45097.0,
+            "price": 39210.0
           }
         ]
       },
       "performance": {
         "rangeLow": 13340.0,
         "rangeHigh": 45950.0,
-        "currentPrice": 38550.0,
-        "rangePositionPct": 77.30757436369213,
+        "currentPrice": 38390.0,
+        "rangePositionPct": 76.81692732290708,
         "weekPct": -6.794003868471954,
         "monthPct": 3.240492769148373,
         "sixMonthsPct": 197.45370370370372,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:34:07+00:00"
+        "updatedAt": "2026-12-15T10:11:04+00:00"
       }
     },
     "کاوان": {
       "symbol": "کاوان",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "مس کاوان نماد",
       "isin": "IRO1KVAN0001",
@@ -1037,7 +1093,7 @@
       "industryId": 27,
       "dateUpdate": null,
       "date": null,
-      "time": "12:30:00",
+      "time": "12:29:59",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -1059,67 +1115,67 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 54480.0,
-      "priceChange": 1580.0,
+      "marketPrice": 56110.0,
+      "priceChange": 1630.0,
       "dailyPct": 2.99,
-      "lastPrice": 54480.0,
-      "lastPriceChange": 1580.0,
+      "lastPrice": 56110.0,
+      "lastPriceChange": 1630.0,
       "lastPricePct": 2.99,
-      "firstPrice": 54480.0,
-      "yesterdayPrice": 52900.0,
-      "lowPrice": 54480.0,
-      "highPrice": 54480.0,
-      "allowedLow": 51320.0,
-      "allowedHigh": 54480.0,
-      "volume": 2264506.0,
-      "tradeCount": 18961.0,
-      "tradeValue": 123370286880.0,
-      "marketValue": 136200000000000.0,
+      "firstPrice": 56110.0,
+      "yesterdayPrice": 54480.0,
+      "lowPrice": 56110.0,
+      "highPrice": 56110.0,
+      "allowedLow": 52850.0,
+      "allowedHigh": 56110.0,
+      "volume": 2010733.0,
+      "tradeCount": 14815.0,
+      "tradeValue": 112822228630.0,
+      "marketValue": 140275000000000.0,
       "sharesCount": 2500000000.0,
       "baseVolume": 1.0,
       "eps": 5613.0,
-      "pe": 9.7,
-      "buyICount": 98.0,
+      "pe": 10.0,
+      "buyICount": 80.0,
       "buyNCount": 0.0,
-      "sellICount": 18852.0,
-      "sellNCount": 10.0,
-      "buyIVolume": 2264506.0,
+      "sellICount": 14717.0,
+      "sellNCount": 14.0,
+      "buyIVolume": 2010733.0,
       "buyNVolume": 0.0,
-      "sellIVolume": 1263978.0,
-      "sellNVolume": 1000528.0,
+      "sellIVolume": 1009883.0,
+      "sellNVolume": 1000850.0,
       "orderBook": {
         "buy": [
           {
-            "count": 7603.0,
-            "volume": 95328590.0,
-            "price": 54480.0
+            "count": 7427.0,
+            "volume": 99358892.0,
+            "price": 56110.0
           },
           {
-            "count": 14.0,
-            "volume": 55498.0,
-            "price": 54470.0
+            "count": 23.0,
+            "volume": 12229.0,
+            "price": 56100.0
+          },
+          {
+            "count": 9.0,
+            "volume": 19613.0,
+            "price": 56000.0
+          },
+          {
+            "count": 3.0,
+            "volume": 10368.0,
+            "price": 55990.0
           },
           {
             "count": 2.0,
-            "volume": 639.0,
-            "price": 54460.0
-          },
-          {
-            "count": 3.0,
-            "volume": 2048.0,
-            "price": 54450.0
-          },
-          {
-            "count": 3.0,
-            "volume": 10892.0,
-            "price": 54440.0
+            "volume": 485.0,
+            "price": 55800.0
           }
         ],
         "sell": [
           {
-            "count": 1.0,
-            "volume": 66.0,
-            "price": 54480.0
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
           },
           {
             "count": 0.0,
@@ -1146,7 +1202,7 @@
       "performance": {
         "rangeLow": 34000.0,
         "rangeHigh": 54480.0,
-        "currentPrice": 54480.0,
+        "currentPrice": 56110.0,
         "rangePositionPct": 100,
         "weekPct": 9.244034489673147,
         "monthPct": 5348.0,
@@ -1154,141 +1210,12 @@
         "historyCount": 51,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:34:07+00:00"
-      }
-    },
-    "فنقره": {
-      "symbol": "فنقره",
-      "marketType": 1,
-      "companyName": "ذوب گران رنگین فلز",
-      "isin": "IRO3NGRE0001",
-      "instrumentId": 35026822153186010,
-      "industry": "فلزات اساسی",
-      "industryId": 27,
-      "dateUpdate": null,
-      "date": null,
-      "time": "12:30:00",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 31790.0,
-      "priceChange": -870.0,
-      "dailyPct": -2.66,
-      "lastPrice": 31690.0,
-      "lastPriceChange": -970.0,
-      "lastPricePct": -2.97,
-      "firstPrice": 33300.0,
-      "yesterdayPrice": 32660.0,
-      "lowPrice": 31690.0,
-      "highPrice": 33300.0,
-      "allowedLow": 31690.0,
-      "allowedHigh": 33630.0,
-      "volume": 73799810.0,
-      "tradeCount": 18005.0,
-      "tradeValue": 2346432782230.0,
-      "marketValue": 158950000000000.0,
-      "sharesCount": 5000000000.0,
-      "baseVolume": 1.0,
-      "eps": 2603.0,
-      "pe": 12.2,
-      "buyICount": 6553.0,
-      "buyNCount": 21.0,
-      "sellICount": 4973.0,
-      "sellNCount": 9.0,
-      "buyIVolume": 64206542.0,
-      "buyNVolume": 9593268.0,
-      "sellIVolume": 73533418.0,
-      "sellNVolume": 266392.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 1.0,
-            "volume": 30000.0,
-            "price": 31650.0
-          },
-          {
-            "count": 9.0,
-            "volume": 21490.0,
-            "price": 31600.0
-          },
-          {
-            "count": 2.0,
-            "volume": 10170.0,
-            "price": 30890.0
-          },
-          {
-            "count": 1.0,
-            "volume": 200.0,
-            "price": 30000.0
-          },
-          {
-            "count": 1.0,
-            "volume": 1320.0,
-            "price": 29740.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 947.0,
-            "volume": 5335535.0,
-            "price": 31690.0
-          },
-          {
-            "count": 18.0,
-            "volume": 127654.0,
-            "price": 31700.0
-          },
-          {
-            "count": 3.0,
-            "volume": 56927.0,
-            "price": 31710.0
-          },
-          {
-            "count": 2.0,
-            "volume": 11980.0,
-            "price": 31720.0
-          },
-          {
-            "count": 6.0,
-            "volume": 11010.0,
-            "price": 31750.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 15300.0,
-        "rangeHigh": 34490.0,
-        "currentPrice": 31790.0,
-        "rangePositionPct": 85.93017196456488,
-        "weekPct": -5.33055390113163,
-        "monthPct": 7.326130992572577,
-        "sixMonthsPct": null,
-        "historyCount": 94,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:35:08+00:00"
+        "updatedAt": "2026-12-15T10:12:05+00:00"
       }
     },
     "مایکت": {
       "symbol": "مایکت",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "هوشمند گستر هوتن پارس",
       "isin": "IRO5MYKT0001",
@@ -1297,7 +1224,7 @@
       "industryId": 72,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:59",
+      "time": "12:29:56",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -1319,60 +1246,60 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 374600.0,
-      "priceChange": 10900.0,
-      "dailyPct": 3.0,
-      "lastPrice": 374600.0,
-      "lastPriceChange": 10900.0,
-      "lastPricePct": 3.0,
-      "firstPrice": 374600.0,
-      "yesterdayPrice": 363700.0,
-      "lowPrice": 374600.0,
-      "highPrice": 374600.0,
-      "allowedLow": 352800.0,
-      "allowedHigh": 374600.0,
-      "volume": 1372275.0,
-      "tradeCount": 11224.0,
-      "tradeValue": 514054215000.0,
-      "marketValue": 187300000000000.0,
+      "marketPrice": 385800.0,
+      "priceChange": 11200.0,
+      "dailyPct": 2.99,
+      "lastPrice": 385800.0,
+      "lastPriceChange": 11200.0,
+      "lastPricePct": 2.99,
+      "firstPrice": 385800.0,
+      "yesterdayPrice": 374600.0,
+      "lowPrice": 385800.0,
+      "highPrice": 385800.0,
+      "allowedLow": 363400.0,
+      "allowedHigh": 385800.0,
+      "volume": 1722328.0,
+      "tradeCount": 13632.0,
+      "tradeValue": 664474142400.0,
+      "marketValue": 192900000000000.0,
       "sharesCount": 500000000.0,
       "baseVolume": 1.0,
       "eps": 36831.0,
-      "pe": 10.2,
-      "buyICount": 552.0,
+      "pe": 10.5,
+      "buyICount": 714.0,
       "buyNCount": 3.0,
-      "sellICount": 10422.0,
-      "sellNCount": 7.0,
-      "buyIVolume": 1330275.0,
-      "buyNVolume": 42000.0,
-      "sellIVolume": 372169.0,
-      "sellNVolume": 1000106.0,
+      "sellICount": 12514.0,
+      "sellNCount": 14.0,
+      "buyIVolume": 1665328.0,
+      "buyNVolume": 57000.0,
+      "sellIVolume": 659221.0,
+      "sellNVolume": 1063107.0,
       "orderBook": {
         "buy": [
           {
-            "count": 2847.0,
-            "volume": 1735355.0,
-            "price": 374600.0
+            "count": 2640.0,
+            "volume": 1365084.0,
+            "price": 385800.0
           },
           {
-            "count": 4.0,
-            "volume": 233.0,
-            "price": 374500.0
+            "count": 6.0,
+            "volume": 540.0,
+            "price": 385700.0
           },
           {
-            "count": 4.0,
-            "volume": 185.0,
-            "price": 374400.0
+            "count": 2.0,
+            "volume": 100.0,
+            "price": 385600.0
           },
           {
-            "count": 3.0,
-            "volume": 400.0,
-            "price": 374300.0
+            "count": 1.0,
+            "volume": 250.0,
+            "price": 385500.0
           },
           {
-            "count": 11.0,
-            "volume": 588.0,
-            "price": 374200.0
+            "count": 8.0,
+            "volume": 329.0,
+            "price": 385100.0
           }
         ],
         "sell": [
@@ -1406,7 +1333,7 @@
       "performance": {
         "rangeLow": 187940.0,
         "rangeHigh": 374600.0,
-        "currentPrice": 374600.0,
+        "currentPrice": 385800.0,
         "rangePositionPct": 100,
         "weekPct": 15.831787260358698,
         "monthPct": 79.92315081652256,
@@ -1414,20 +1341,21 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:36:09+00:00"
+        "updatedAt": "2026-12-15T10:13:06+00:00"
       }
     },
-    "سیمکات": {
-      "symbol": "سیمکات",
+    "فنقره": {
+      "symbol": "فنقره",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "سیم و کابل تبریز",
-      "isin": "IRO3SIMC0001",
-      "instrumentId": 30199365830132996,
-      "industry": "ماشین‌آلات و دستگاه‌های برقی",
-      "industryId": 31,
+      "companyName": "ذوب گران رنگین فلز",
+      "isin": "IRO3NGRE0001",
+      "instrumentId": 35026822153186010,
+      "industry": "فلزات اساسی",
+      "industryId": 27,
       "dateUpdate": null,
       "date": null,
-      "time": "13:53:51",
+      "time": "12:29:54",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -1449,106 +1377,107 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 77280.0,
-      "priceChange": -880.0,
-      "dailyPct": -1.13,
-      "lastPrice": 76610.0,
-      "lastPriceChange": -1550.0,
-      "lastPricePct": -1.98,
-      "firstPrice": 79950.0,
-      "yesterdayPrice": 78160.0,
-      "lowPrice": 76370.0,
-      "highPrice": 79950.0,
-      "allowedLow": 75820.0,
-      "allowedHigh": 80500.0,
-      "volume": 9351801.0,
-      "tradeCount": 10695.0,
-      "tradeValue": 722707244390.0,
-      "marketValue": 62683398731520.0,
-      "sharesCount": 811120584.0,
+      "marketPrice": 32320.0,
+      "priceChange": 530.0,
+      "dailyPct": 1.67,
+      "lastPrice": 32740.0,
+      "lastPriceChange": 950.0,
+      "lastPricePct": 2.99,
+      "firstPrice": 31200.0,
+      "yesterdayPrice": 31790.0,
+      "lowPrice": 31200.0,
+      "highPrice": 32740.0,
+      "allowedLow": 30840.0,
+      "allowedHigh": 32740.0,
+      "volume": 57512741.0,
+      "tradeCount": 12021.0,
+      "tradeValue": 1858766425730.0,
+      "marketValue": 161600000000000.0,
+      "sharesCount": 5000000000.0,
       "baseVolume": 1.0,
-      "eps": 8285.0,
-      "pe": 9.3,
-      "buyICount": 2170.0,
-      "buyNCount": 4.0,
-      "sellICount": 6727.0,
-      "sellNCount": 7.0,
-      "buyIVolume": 9080622.0,
-      "buyNVolume": 271179.0,
-      "sellIVolume": 8890772.0,
-      "sellNVolume": 461029.0,
+      "eps": 2603.0,
+      "pe": 12.4,
+      "buyICount": 2230.0,
+      "buyNCount": 10.0,
+      "sellICount": 5550.0,
+      "sellNCount": 10.0,
+      "buyIVolume": 56867212.0,
+      "buyNVolume": 645529.0,
+      "sellIVolume": 42918826.0,
+      "sellNVolume": 14593915.0,
       "orderBook": {
         "buy": [
           {
+            "count": 621.0,
+            "volume": 4172625.0,
+            "price": 32740.0
+          },
+          {
+            "count": 8.0,
+            "volume": 51122.0,
+            "price": 32730.0
+          },
+          {
+            "count": 8.0,
+            "volume": 74361.0,
+            "price": 32720.0
+          },
+          {
             "count": 1.0,
-            "volume": 1000.0,
-            "price": 76590.0
+            "volume": 1111.0,
+            "price": 32710.0
           },
           {
-            "count": 3.0,
-            "volume": 2761.0,
-            "price": 76570.0
-          },
-          {
-            "count": 1.0,
-            "volume": 500.0,
-            "price": 76560.0
-          },
-          {
-            "count": 3.0,
-            "volume": 32306.0,
-            "price": 76550.0
-          },
-          {
-            "count": 5.0,
-            "volume": 20446.0,
-            "price": 76540.0
+            "count": 8.0,
+            "volume": 10244.0,
+            "price": 32700.0
           }
         ],
         "sell": [
           {
             "count": 1.0,
-            "volume": 100.0,
-            "price": 76610.0
+            "volume": 900.0,
+            "price": 32910.0
           },
           {
-            "count": 3.0,
-            "volume": 504.0,
-            "price": 76620.0
-          },
-          {
-            "count": 13.0,
-            "volume": 1460.0,
-            "price": 76630.0
-          },
-          {
-            "count": 3.0,
-            "volume": 117.0,
-            "price": 76640.0
+            "count": 2.0,
+            "volume": 2213.0,
+            "price": 33000.0
           },
           {
             "count": 1.0,
-            "volume": 39.0,
-            "price": 76650.0
+            "volume": 500.0,
+            "price": 33150.0
+          },
+          {
+            "count": 1.0,
+            "volume": 181.0,
+            "price": 33230.0
+          },
+          {
+            "count": 1.0,
+            "volume": 181.0,
+            "price": 33270.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 44107.0,
-        "rangeHigh": 81990.0,
-        "currentPrice": 77280.0,
-        "rangePositionPct": 87.56698255154028,
-        "weekPct": -1.1385441985416356,
-        "monthPct": 22.939866369710458,
-        "sixMonthsPct": 7628.0,
-        "historyCount": 130,
+        "rangeLow": 15300.0,
+        "rangeHigh": 34490.0,
+        "currentPrice": 32320.0,
+        "rangePositionPct": 88.69202709744658,
+        "weekPct": -5.33055390113163,
+        "monthPct": 7.326130992572577,
+        "sixMonthsPct": null,
+        "historyCount": 94,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:36:40+00:00"
+        "updatedAt": "2026-12-15T10:13:38+00:00"
       }
     },
     "شکیمیا": {
       "symbol": "شکیمیا",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "کیمیا پلی استر قم",
       "isin": "IRO3POLQ0001",
@@ -1557,7 +1486,7 @@
       "industryId": 44,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:51",
+      "time": "12:29:59",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -1579,112 +1508,113 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 11570.0,
-      "priceChange": 310.0,
-      "dailyPct": 2.75,
-      "lastPrice": 11590.0,
-      "lastPriceChange": 330.0,
-      "lastPricePct": 2.93,
-      "firstPrice": 11590.0,
-      "yesterdayPrice": 11260.0,
-      "lowPrice": 11260.0,
-      "highPrice": 11590.0,
-      "allowedLow": 10930.0,
-      "allowedHigh": 11590.0,
-      "volume": 153880830.0,
-      "tradeCount": 9953.0,
-      "tradeValue": 1780273009860.0,
-      "marketValue": 173550000000000.0,
+      "marketPrice": 11700.0,
+      "priceChange": 130.0,
+      "dailyPct": 1.12,
+      "lastPrice": 11560.0,
+      "lastPriceChange": -10.0,
+      "lastPricePct": -0.09,
+      "firstPrice": 11630.0,
+      "yesterdayPrice": 11570.0,
+      "lowPrice": 11300.0,
+      "highPrice": 11910.0,
+      "allowedLow": 11230.0,
+      "allowedHigh": 11910.0,
+      "volume": 94327826.0,
+      "tradeCount": 9894.0,
+      "tradeValue": 1103799702260.0,
+      "marketValue": 175500000000000.0,
       "sharesCount": 15000000000.0,
       "baseVolume": 1.0,
       "eps": 1137.0,
-      "pe": 10.2,
-      "buyICount": 2046.0,
-      "buyNCount": 6.0,
-      "sellICount": 4287.0,
-      "sellNCount": 11.0,
-      "buyIVolume": 129414042.0,
-      "buyNVolume": 24466788.0,
-      "sellIVolume": 78362915.0,
-      "sellNVolume": 75517915.0,
+      "pe": 10.3,
+      "buyICount": 1961.0,
+      "buyNCount": 8.0,
+      "sellICount": 5199.0,
+      "sellNCount": 6.0,
+      "buyIVolume": 72141195.0,
+      "buyNVolume": 22186631.0,
+      "sellIVolume": 92583996.0,
+      "sellNVolume": 1743830.0,
       "orderBook": {
         "buy": [
           {
-            "count": 54.0,
-            "volume": 3923265.0,
-            "price": 11590.0
-          },
-          {
-            "count": 2.0,
-            "volume": 3784.0,
-            "price": 11580.0
-          },
-          {
-            "count": 9.0,
-            "volume": 44139.0,
-            "price": 11570.0
-          },
-          {
-            "count": 2.0,
-            "volume": 115832.0,
+            "count": 1.0,
+            "volume": 10000.0,
             "price": 11560.0
           },
           {
-            "count": 6.0,
-            "volume": 23560.0,
+            "count": 5.0,
+            "volume": 110206.0,
             "price": 11550.0
+          },
+          {
+            "count": 2.0,
+            "volume": 8388.0,
+            "price": 11540.0
+          },
+          {
+            "count": 1.0,
+            "volume": 5247.0,
+            "price": 11530.0
+          },
+          {
+            "count": 2.0,
+            "volume": 110000.0,
+            "price": 11520.0
           }
         ],
         "sell": [
           {
             "count": 1.0,
-            "volume": 20000.0,
+            "volume": 4500.0,
+            "price": 11620.0
+          },
+          {
+            "count": 2.0,
+            "volume": 197.0,
             "price": 11630.0
           },
           {
-            "count": 63.0,
-            "volume": 55955.0,
-            "price": 11900.0
+            "count": 3.0,
+            "volume": 1622.0,
+            "price": 11650.0
           },
           {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
+            "count": 1.0,
+            "volume": 1783.0,
+            "price": 11700.0
           },
           {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
+            "count": 4.0,
+            "volume": 2134.0,
+            "price": 11710.0
           }
         ]
       },
       "performance": {
         "rangeLow": 5701.0,
         "rangeHigh": 11670.0,
-        "currentPrice": 11570.0,
-        "rangePositionPct": 98.32467750041883,
+        "currentPrice": 11700.0,
+        "rangePositionPct": 100,
         "weekPct": 5.952380952380953,
         "monthPct": 31.328036322360965,
         "sixMonthsPct": null,
         "historyCount": 102,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:37:41+00:00"
+        "updatedAt": "2026-12-15T10:14:09+00:00"
       }
     },
-    "لبن": {
-      "symbol": "لبن",
+    "ختوسعه": {
+      "symbol": "ختوسعه",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "صنایع دامپروری و لبنی رضوی",
-      "isin": "IRO3LABN0001",
-      "instrumentId": 39485921411827022,
-      "industry": "زراعت و خدمات وابسته",
-      "industryId": 1,
+      "companyName": "توسعه صنعتی تراکتورسازی ایران",
+      "isin": "IRO3ITMC0001",
+      "instrumentId": 57428559299738486,
+      "industry": "خودرو و ساخت قطعات",
+      "industryId": 34,
       "dateUpdate": null,
       "date": null,
       "time": "12:29:58",
@@ -1709,190 +1639,60 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 16160.0,
-      "priceChange": -360.0,
-      "dailyPct": -2.18,
-      "lastPrice": 16050.0,
-      "lastPriceChange": -470.0,
-      "lastPricePct": -2.85,
-      "firstPrice": 16310.0,
-      "yesterdayPrice": 16520.0,
-      "lowPrice": 16030.0,
-      "highPrice": 16630.0,
-      "allowedLow": 16030.0,
-      "allowedHigh": 17010.0,
-      "volume": 66454879.0,
-      "tradeCount": 9441.0,
-      "tradeValue": 1074112765040.0,
-      "marketValue": 202000000000000.0,
-      "sharesCount": 12500000000.0,
-      "baseVolume": 1.0,
-      "eps": 1697.0,
-      "pe": 9.5,
-      "buyICount": 2966.0,
-      "buyNCount": 4.0,
-      "sellICount": 3770.0,
-      "sellNCount": 5.0,
-      "buyIVolume": 58232778.0,
-      "buyNVolume": 8222101.0,
-      "sellIVolume": 63849562.0,
-      "sellNVolume": 2605317.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 118.0,
-            "volume": 852676.0,
-            "price": 16030.0
-          },
-          {
-            "count": 1.0,
-            "volume": 558.0,
-            "price": 16000.0
-          },
-          {
-            "count": 4.0,
-            "volume": 1626.0,
-            "price": 15900.0
-          },
-          {
-            "count": 1.0,
-            "volume": 316.0,
-            "price": 15870.0
-          },
-          {
-            "count": 1.0,
-            "volume": 400.0,
-            "price": 15710.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 7.0,
-            "volume": 11020.0,
-            "price": 16070.0
-          },
-          {
-            "count": 2.0,
-            "volume": 5441.0,
-            "price": 16080.0
-          },
-          {
-            "count": 4.0,
-            "volume": 16223.0,
-            "price": 16090.0
-          },
-          {
-            "count": 6.0,
-            "volume": 38395.0,
-            "price": 16100.0
-          },
-          {
-            "count": 5.0,
-            "volume": 25669.0,
-            "price": 16110.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 9510.0,
-        "rangeHigh": 16930.0,
-        "currentPrice": 16160.0,
-        "rangePositionPct": 89.62264150943396,
-        "weekPct": -1.4634146341463428,
-        "monthPct": 22.610015174506827,
-        "sixMonthsPct": null,
-        "historyCount": 119,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:38:41+00:00"
-      }
-    },
-    "ختوسعه": {
-      "symbol": "ختوسعه",
-      "marketType": 1,
-      "companyName": "توسعه صنعتی تراکتورسازی ایران",
-      "isin": "IRO3ITMC0001",
-      "instrumentId": 57428559299738486,
-      "industry": "خودرو و ساخت قطعات",
-      "industryId": 34,
-      "dateUpdate": null,
-      "date": null,
-      "time": "13:51:15",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 6250.0,
+      "marketPrice": 6430.0,
       "priceChange": 180.0,
-      "dailyPct": 2.97,
-      "lastPrice": 6250.0,
+      "dailyPct": 2.88,
+      "lastPrice": 6430.0,
       "lastPriceChange": 180.0,
-      "lastPricePct": 2.97,
-      "firstPrice": 6250.0,
-      "yesterdayPrice": 6070.0,
-      "lowPrice": 6250.0,
-      "highPrice": 6250.0,
-      "allowedLow": 5890.0,
-      "allowedHigh": 6250.0,
-      "volume": 51644013.0,
-      "tradeCount": 8863.0,
-      "tradeValue": 322775081250.0,
-      "marketValue": 59134375000000.0,
+      "lastPricePct": 2.88,
+      "firstPrice": 6430.0,
+      "yesterdayPrice": 6250.0,
+      "lowPrice": 6430.0,
+      "highPrice": 6430.0,
+      "allowedLow": 6070.0,
+      "allowedHigh": 6430.0,
+      "volume": 53321017.0,
+      "tradeCount": 7976.0,
+      "tradeValue": 342854139310.0,
+      "marketValue": 60837445000000.0,
       "sharesCount": 9461500000.0,
       "baseVolume": 1.0,
       "eps": 859.0,
-      "pe": 7.3,
-      "buyICount": 669.0,
-      "buyNCount": 15.0,
-      "sellICount": 7499.0,
-      "sellNCount": 12.0,
-      "buyIVolume": 50204013.0,
-      "buyNVolume": 1440000.0,
-      "sellIVolume": 1513190.0,
-      "sellNVolume": 50130823.0,
+      "pe": 7.5,
+      "buyICount": 735.0,
+      "buyNCount": 5.0,
+      "sellICount": 6526.0,
+      "sellNCount": 10.0,
+      "buyIVolume": 52921018.0,
+      "buyNVolume": 399999.0,
+      "sellIVolume": 1319064.0,
+      "sellNVolume": 52001953.0,
       "orderBook": {
         "buy": [
           {
             "count": 9999.0,
-            "volume": 702134529.0,
-            "price": 6250.0
+            "volume": 698242336.0,
+            "price": 6430.0
           },
           {
-            "count": 68.0,
-            "volume": 425326.0,
-            "price": 6240.0
+            "count": 146.0,
+            "volume": 8621003.0,
+            "price": 6420.0
           },
           {
-            "count": 16.0,
-            "volume": 213693.0,
-            "price": 6230.0
+            "count": 11.0,
+            "volume": 97375.0,
+            "price": 6410.0
           },
           {
-            "count": 15.0,
-            "volume": 152042.0,
-            "price": 6220.0
+            "count": 43.0,
+            "volume": 235541.0,
+            "price": 6400.0
           },
           {
-            "count": 35.0,
-            "volume": 213005.0,
-            "price": 6210.0
+            "count": 25.0,
+            "volume": 181837.0,
+            "price": 6390.0
           }
         ],
         "sell": [
@@ -1926,28 +1726,29 @@
       "performance": {
         "rangeLow": 5460.0,
         "rangeHigh": 6521.0,
-        "currentPrice": 6250.0,
-        "rangePositionPct": 74.45805843543826,
+        "currentPrice": 6430.0,
+        "rangePositionPct": 91.42318567389256,
         "weekPct": 525.0,
         "monthPct": 525.0,
         "sixMonthsPct": 525.0,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:39:42+00:00"
+        "updatedAt": "2026-12-15T10:15:10+00:00"
       }
     },
-    "فکور": {
-      "symbol": "فکور",
+    "سیمکات": {
+      "symbol": "سیمکات",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "مهندسی فکورصنعت تهران",
-      "isin": "IRO3FSTZ0001",
-      "instrumentId": 40467386864240950,
-      "industry": "خدمات فنی و مهندسی",
-      "industryId": 74,
+      "companyName": "سیم و کابل تبریز",
+      "isin": "IRO3SIMC0001",
+      "instrumentId": 30199365830132996,
+      "industry": "ماشین‌آلات و دستگاه‌های برقی",
+      "industryId": 31,
       "dateUpdate": null,
       "date": null,
-      "time": "13:50:52",
+      "time": "12:29:59",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -1969,236 +1770,107 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 12360.0,
-      "priceChange": -280.0,
-      "dailyPct": -2.22,
-      "lastPrice": 12270.0,
-      "lastPriceChange": -370.0,
-      "lastPricePct": -2.93,
-      "firstPrice": 12550.0,
-      "yesterdayPrice": 12640.0,
-      "lowPrice": 12270.0,
-      "highPrice": 12790.0,
-      "allowedLow": 12270.0,
-      "allowedHigh": 13010.0,
-      "volume": 173903544.0,
-      "tradeCount": 7604.0,
-      "tradeValue": 2148960863140.0,
-      "marketValue": 865200000000000.0,
-      "sharesCount": 70000000000.0,
+      "marketPrice": 77700.0,
+      "priceChange": 420.0,
+      "dailyPct": 0.54,
+      "lastPrice": 77220.0,
+      "lastPriceChange": -60.0,
+      "lastPricePct": -0.08,
+      "firstPrice": 77190.0,
+      "yesterdayPrice": 77280.0,
+      "lowPrice": 76100.0,
+      "highPrice": 78500.0,
+      "allowedLow": 74970.0,
+      "allowedHigh": 79590.0,
+      "volume": 7615460.0,
+      "tradeCount": 7695.0,
+      "tradeValue": 591688529080.0,
+      "marketValue": 63024069376800.0,
+      "sharesCount": 811120584.0,
       "baseVolume": 1.0,
-      "eps": 1413.0,
-      "pe": 8.7,
-      "buyICount": 2494.0,
-      "buyNCount": 14.0,
-      "sellICount": 1726.0,
-      "sellNCount": 10.0,
-      "buyIVolume": 42726457.0,
-      "buyNVolume": 131177087.0,
-      "sellIVolume": 153052142.0,
-      "sellNVolume": 20851402.0,
+      "eps": 8285.0,
+      "pe": 9.4,
+      "buyICount": 1554.0,
+      "buyNCount": 3.0,
+      "sellICount": 4992.0,
+      "sellNCount": 3.0,
+      "buyIVolume": 6819036.0,
+      "buyNVolume": 796424.0,
+      "sellIVolume": 7551676.0,
+      "sellNVolume": 63784.0,
       "orderBook": {
         "buy": [
           {
             "count": 1.0,
-            "volume": 416.0,
-            "price": 12020.0
+            "volume": 7722.0,
+            "price": 77220.0
+          },
+          {
+            "count": 7.0,
+            "volume": 2889.0,
+            "price": 77200.0
           },
           {
             "count": 1.0,
-            "volume": 760.0,
-            "price": 11900.0
+            "volume": 5694.0,
+            "price": 77100.0
+          },
+          {
+            "count": 2.0,
+            "volume": 991.0,
+            "price": 77070.0
           },
           {
             "count": 1.0,
-            "volume": 1000.0,
-            "price": 11690.0
-          },
-          {
-            "count": 1.0,
-            "volume": 5000.0,
-            "price": 11500.0
-          },
-          {
-            "count": 4.0,
-            "volume": 4461.0,
-            "price": 11240.0
+            "volume": 500.0,
+            "price": 77050.0
           }
         ],
         "sell": [
           {
-            "count": 5292.0,
-            "volume": 62861020.0,
-            "price": 12270.0
+            "count": 1.0,
+            "volume": 39.0,
+            "price": 77370.0
           },
           {
-            "count": 49.0,
-            "volume": 183686.0,
-            "price": 12280.0
-          },
-          {
-            "count": 23.0,
-            "volume": 88562.0,
-            "price": 12290.0
-          },
-          {
-            "count": 27.0,
-            "volume": 343279.0,
-            "price": 12300.0
-          },
-          {
-            "count": 32.0,
-            "volume": 62870.0,
-            "price": 12310.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 5560.0,
-        "rangeHigh": 12790.0,
-        "currentPrice": 12360.0,
-        "rangePositionPct": 94.05255878284923,
-        "weekPct": 6.735751295336789,
-        "monthPct": 42.72517321016167,
-        "sixMonthsPct": 1136.0,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:39:43+00:00"
-      }
-    },
-    "وسرمایه": {
-      "symbol": "وسرمایه",
-      "marketType": 1,
-      "companyName": "سرمایه گذاری دنیای سرمایه",
-      "isin": "IRO3SRMY0001",
-      "instrumentId": 15770893497354321,
-      "industry": "سرمایه‌گذاری‌ها",
-      "industryId": 56,
-      "dateUpdate": null,
-      "date": null,
-      "time": "12:29:50",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 6570.0,
-      "priceChange": -40.0,
-      "dailyPct": -0.61,
-      "lastPrice": 6570.0,
-      "lastPriceChange": -40.0,
-      "lastPricePct": -0.61,
-      "firstPrice": 6780.0,
-      "yesterdayPrice": 6610.0,
-      "lowPrice": 6470.0,
-      "highPrice": 6780.0,
-      "allowedLow": 6420.0,
-      "allowedHigh": 6800.0,
-      "volume": 77260452.0,
-      "tradeCount": 6914.0,
-      "tradeValue": 507352517850.0,
-      "marketValue": 229950000000000.0,
-      "sharesCount": 35000000000.0,
-      "baseVolume": 1.0,
-      "eps": 1008.0,
-      "pe": 6.5,
-      "buyICount": 1059.0,
-      "buyNCount": 6.0,
-      "sellICount": 4804.0,
-      "sellNCount": 4.0,
-      "buyIVolume": 32323435.0,
-      "buyNVolume": 44937017.0,
-      "sellIVolume": 76058478.0,
-      "sellNVolume": 1201974.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 6.0,
-            "volume": 14367.0,
-            "price": 6550.0
+            "count": 2.0,
+            "volume": 4923.0,
+            "price": 77380.0
           },
           {
             "count": 3.0,
-            "volume": 52498.0,
-            "price": 6540.0
+            "volume": 5661.0,
+            "price": 77390.0
           },
           {
-            "count": 9.0,
-            "volume": 86117.0,
-            "price": 6530.0
+            "count": 3.0,
+            "volume": 14193.0,
+            "price": 77400.0
           },
-          {
-            "count": 2.0,
-            "volume": 277723.0,
-            "price": 6520.0
-          },
-          {
-            "count": 5.0,
-            "volume": 297747.0,
-            "price": 6510.0
-          }
-        ],
-        "sell": [
           {
             "count": 1.0,
-            "volume": 658.0,
-            "price": 6560.0
-          },
-          {
-            "count": 9.0,
-            "volume": 29665.0,
-            "price": 6570.0
-          },
-          {
-            "count": 2.0,
-            "volume": 49260.0,
-            "price": 6580.0
-          },
-          {
-            "count": 4.0,
-            "volume": 71132.0,
-            "price": 6590.0
-          },
-          {
-            "count": 31.0,
-            "volume": 329270.0,
-            "price": 6600.0
+            "volume": 2039.0,
+            "price": 77410.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 3530.0,
-        "rangeHigh": 6780.0,
-        "currentPrice": 6570.0,
-        "rangePositionPct": 93.53846153846153,
-        "weekPct": 4.784688995215314,
-        "monthPct": 24.904942965779476,
-        "sixMonthsPct": null,
-        "historyCount": 97,
+        "rangeLow": 44107.0,
+        "rangeHigh": 81990.0,
+        "currentPrice": 77700.0,
+        "rangePositionPct": 88.67565926668955,
+        "weekPct": -1.1385441985416356,
+        "monthPct": 22.939866369710458,
+        "sixMonthsPct": 7628.0,
+        "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:40:44+00:00"
+        "updatedAt": "2026-12-15T10:15:41+00:00"
       }
     },
     "داروند": {
       "symbol": "داروند",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "زیست اروند فارمد",
       "isin": "IRO1DRVN0001",
@@ -2207,7 +1879,7 @@
       "industryId": 43,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:45",
+      "time": "12:29:59",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -2229,60 +1901,191 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 15230.0,
-      "priceChange": 390.0,
-      "dailyPct": 2.63,
-      "lastPrice": 15280.0,
-      "lastPriceChange": 440.0,
-      "lastPricePct": 2.96,
-      "firstPrice": 15260.0,
-      "yesterdayPrice": 14840.0,
-      "lowPrice": 14840.0,
-      "highPrice": 15280.0,
-      "allowedLow": 14400.0,
-      "allowedHigh": 15280.0,
-      "volume": 57956130.0,
-      "tradeCount": 5913.0,
-      "tradeValue": 882457806410.0,
-      "marketValue": 182760000000000.0,
+      "marketPrice": 15320.0,
+      "priceChange": 90.0,
+      "dailyPct": 0.59,
+      "lastPrice": 15430.0,
+      "lastPriceChange": 200.0,
+      "lastPricePct": 1.31,
+      "firstPrice": 15670.0,
+      "yesterdayPrice": 15230.0,
+      "lowPrice": 14850.0,
+      "highPrice": 15680.0,
+      "allowedLow": 14780.0,
+      "allowedHigh": 15680.0,
+      "volume": 36230415.0,
+      "tradeCount": 6895.0,
+      "tradeValue": 555037438970.0,
+      "marketValue": 183840000000000.0,
       "sharesCount": 12000000000.0,
       "baseVolume": 1.0,
       "eps": 1207.0,
-      "pe": 12.6,
-      "buyICount": 1459.0,
-      "buyNCount": 6.0,
-      "sellICount": 2899.0,
-      "sellNCount": 11.0,
-      "buyIVolume": 47861684.0,
-      "buyNVolume": 10094446.0,
-      "sellIVolume": 45105564.0,
-      "sellNVolume": 12850566.0,
+      "pe": 12.7,
+      "buyICount": 1722.0,
+      "buyNCount": 7.0,
+      "sellICount": 3645.0,
+      "sellNCount": 4.0,
+      "buyIVolume": 33765230.0,
+      "buyNVolume": 2465185.0,
+      "sellIVolume": 36126849.0,
+      "sellNVolume": 103566.0,
       "orderBook": {
         "buy": [
           {
-            "count": 2.0,
+            "count": 1.0,
+            "volume": 1240.0,
+            "price": 15430.0
+          },
+          {
+            "count": 1.0,
             "volume": 5000.0,
-            "price": 15280.0
+            "price": 15420.0
           },
           {
-            "count": 18.0,
-            "volume": 197797.0,
-            "price": 15270.0
+            "count": 2.0,
+            "volume": 18843.0,
+            "price": 15410.0
           },
           {
-            "count": 10.0,
-            "volume": 59561.0,
-            "price": 15260.0
+            "count": 1.0,
+            "volume": 500.0,
+            "price": 15380.0
           },
           {
-            "count": 4.0,
-            "volume": 17199.0,
-            "price": 15250.0
+            "count": 1.0,
+            "volume": 649.0,
+            "price": 15370.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 2.0,
+            "volume": 1284.0,
+            "price": 15460.0
+          },
+          {
+            "count": 1.0,
+            "volume": 1000.0,
+            "price": 15480.0
+          },
+          {
+            "count": 2.0,
+            "volume": 30284.0,
+            "price": 15500.0
+          },
+          {
+            "count": 1.0,
+            "volume": 2000.0,
+            "price": 15520.0
           },
           {
             "count": 3.0,
-            "volume": 1631.0,
-            "price": 15240.0
+            "volume": 8091.0,
+            "price": 15530.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 5083.0,
+        "rangeHigh": 15280.0,
+        "currentPrice": 15320.0,
+        "rangePositionPct": 100,
+        "weekPct": 8.708065667380449,
+        "monthPct": 38.58052775250227,
+        "sixMonthsPct": null,
+        "historyCount": 88,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:16:45+00:00"
+      }
+    },
+    "آب": {
+      "symbol": "آب",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "مهندسی توسعه آب آسیا",
+      "isin": "IRO3AWRZ0001",
+      "instrumentId": 52795010156899113,
+      "industry": "جمع‌آوری، تصفیه و توزیع آب",
+      "industryId": 41,
+      "dateUpdate": null,
+      "date": null,
+      "time": "09:03:07",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 11980.0,
+      "priceChange": 340.0,
+      "dailyPct": 2.92,
+      "lastPrice": 11980.0,
+      "lastPriceChange": 340.0,
+      "lastPricePct": 2.92,
+      "firstPrice": 11980.0,
+      "yesterdayPrice": 11640.0,
+      "lowPrice": 11980.0,
+      "highPrice": 11980.0,
+      "allowedLow": 11300.0,
+      "allowedHigh": 11980.0,
+      "volume": 45970345.0,
+      "tradeCount": 6454.0,
+      "tradeValue": 550724733100.0,
+      "marketValue": 898500000000000.0,
+      "sharesCount": 75000000000.0,
+      "baseVolume": 1.0,
+      "eps": 606.0,
+      "pe": 19.8,
+      "buyICount": 1014.0,
+      "buyNCount": 12.0,
+      "sellICount": 5486.0,
+      "sellNCount": 6.0,
+      "buyIVolume": 45270345.0,
+      "buyNVolume": 700000.0,
+      "sellIVolume": 27470345.0,
+      "sellNVolume": 18500000.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 9999.0,
+            "volume": 412365769.0,
+            "price": 11980.0
+          },
+          {
+            "count": 100.0,
+            "volume": 4433871.0,
+            "price": 11970.0
+          },
+          {
+            "count": 9.0,
+            "volume": 48895.0,
+            "price": 11960.0
+          },
+          {
+            "count": 14.0,
+            "volume": 280425.0,
+            "price": 11950.0
+          },
+          {
+            "count": 2.0,
+            "volume": 8600.0,
+            "price": 11940.0
           }
         ],
         "sell": [
@@ -2314,27 +2117,28 @@
         ]
       },
       "performance": {
-        "rangeLow": 5083.0,
-        "rangeHigh": 15280.0,
-        "currentPrice": 15230.0,
-        "rangePositionPct": 99.50965970383446,
-        "weekPct": 8.708065667380449,
-        "monthPct": 38.58052775250227,
-        "sixMonthsPct": null,
-        "historyCount": 88,
+        "rangeLow": 7652.0,
+        "rangeHigh": 11640.0,
+        "currentPrice": 11980.0,
+        "rangePositionPct": 100,
+        "weekPct": 15.705765407554662,
+        "monthPct": 1064.0,
+        "sixMonthsPct": 1064.0,
+        "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:40:45+00:00"
+        "updatedAt": "2026-12-15T10:17:16+00:00"
       }
     },
-    "ذرت": {
-      "symbol": "ذرت",
+    "وسرمایه": {
+      "symbol": "وسرمایه",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "زرین ذرت شاهرود",
-      "isin": "IRO3ZRTZ0001",
-      "instrumentId": 66565762259123454,
-      "industry": "محصولات غذایی و آشامیدنی به جز قند و شکر",
-      "industryId": 42,
+      "companyName": "سرمایه گذاری دنیای سرمایه",
+      "isin": "IRO3SRMY0001",
+      "instrumentId": 15770893497354321,
+      "industry": "سرمایه‌گذاری‌ها",
+      "industryId": 56,
       "dateUpdate": null,
       "date": null,
       "time": "12:29:58",
@@ -2359,115 +2163,116 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 10820.0,
-      "priceChange": -320.0,
-      "dailyPct": -2.87,
-      "lastPrice": 10810.0,
-      "lastPriceChange": -330.0,
-      "lastPricePct": -2.96,
-      "firstPrice": 11190.0,
-      "yesterdayPrice": 11140.0,
-      "lowPrice": 10810.0,
-      "highPrice": 11190.0,
-      "allowedLow": 10810.0,
-      "allowedHigh": 11470.0,
-      "volume": 70843609.0,
-      "tradeCount": 4893.0,
-      "tradeValue": 766681586470.0,
-      "marketValue": 83314000000000.0,
-      "sharesCount": 7700000000.0,
+      "marketPrice": 6580.0,
+      "priceChange": 10.0,
+      "dailyPct": 0.15,
+      "lastPrice": 6640.0,
+      "lastPriceChange": 70.0,
+      "lastPricePct": 1.07,
+      "firstPrice": 6640.0,
+      "yesterdayPrice": 6570.0,
+      "lowPrice": 6500.0,
+      "highPrice": 6660.0,
+      "allowedLow": 6380.0,
+      "allowedHigh": 6760.0,
+      "volume": 48617744.0,
+      "tradeCount": 6225.0,
+      "tradeValue": 319828761940.0,
+      "marketValue": 230300000000000.0,
+      "sharesCount": 35000000000.0,
       "baseVolume": 1.0,
-      "eps": 1050.0,
-      "pe": 10.3,
-      "buyICount": 1682.0,
-      "buyNCount": 3.0,
-      "sellICount": 1237.0,
-      "sellNCount": 5.0,
-      "buyIVolume": 62198439.0,
-      "buyNVolume": 8645170.0,
-      "sellIVolume": 61993929.0,
-      "sellNVolume": 8849680.0,
+      "eps": 1008.0,
+      "pe": 6.5,
+      "buyICount": 856.0,
+      "buyNCount": 5.0,
+      "sellICount": 4259.0,
+      "sellNCount": 4.0,
+      "buyIVolume": 29858131.0,
+      "buyNVolume": 18759613.0,
+      "sellIVolume": 47009942.0,
+      "sellNVolume": 1607802.0,
       "orderBook": {
         "buy": [
           {
-            "count": 1.0,
-            "volume": 30000.0,
-            "price": 10600.0
+            "count": 7.0,
+            "volume": 316864.0,
+            "price": 6620.0
+          },
+          {
+            "count": 5.0,
+            "volume": 94718.0,
+            "price": 6610.0
+          },
+          {
+            "count": 11.0,
+            "volume": 133242.0,
+            "price": 6600.0
+          },
+          {
+            "count": 5.0,
+            "volume": 62491.0,
+            "price": 6590.0
           },
           {
             "count": 1.0,
-            "volume": 474.0,
-            "price": 10550.0
-          },
-          {
-            "count": 2.0,
-            "volume": 975.0,
-            "price": 10540.0
-          },
-          {
-            "count": 1.0,
-            "volume": 8000.0,
-            "price": 10500.0
-          },
-          {
-            "count": 2.0,
-            "volume": 20000.0,
-            "price": 10330.0
+            "volume": 150363.0,
+            "price": 6580.0
           }
         ],
         "sell": [
           {
-            "count": 3.0,
-            "volume": 997.0,
-            "price": 10820.0
-          },
-          {
-            "count": 3.0,
-            "volume": 10549.0,
-            "price": 10830.0
-          },
-          {
-            "count": 3.0,
-            "volume": 11795.0,
-            "price": 10850.0
-          },
-          {
-            "count": 5.0,
-            "volume": 34579.0,
-            "price": 10900.0
-          },
-          {
             "count": 1.0,
-            "volume": 399.0,
-            "price": 10910.0
+            "volume": 137540.0,
+            "price": 6640.0
+          },
+          {
+            "count": 8.0,
+            "volume": 397007.0,
+            "price": 6650.0
+          },
+          {
+            "count": 8.0,
+            "volume": 254449.0,
+            "price": 6660.0
+          },
+          {
+            "count": 6.0,
+            "volume": 43633.0,
+            "price": 6670.0
+          },
+          {
+            "count": 6.0,
+            "volume": 648974.0,
+            "price": 6680.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 8300.0,
-        "rangeHigh": 27780.0,
-        "currentPrice": 10820.0,
-        "rangePositionPct": 12.93634496919918,
-        "weekPct": -3.3065236818587973,
-        "monthPct": 23.234624145785876,
-        "sixMonthsPct": 982.0,
-        "historyCount": 130,
+        "rangeLow": 3530.0,
+        "rangeHigh": 6780.0,
+        "currentPrice": 6580.0,
+        "rangePositionPct": 93.84615384615384,
+        "weekPct": 4.784688995215314,
+        "monthPct": 24.904942965779476,
+        "sixMonthsPct": null,
+        "historyCount": 97,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:41:15+00:00"
+        "updatedAt": "2026-12-15T10:18:17+00:00"
       }
     },
-    "سیسکو": {
-      "symbol": "سیسکو",
+    "لبن": {
+      "symbol": "لبن",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "فولاد سیرجان ایرانیان",
-      "isin": "IRO1SSCO0001",
-      "instrumentId": 5286237676293152,
-      "industry": "فلزات اساسی",
-      "industryId": 27,
+      "companyName": "صنایع دامپروری و لبنی رضوی",
+      "isin": "IRO3LABN0001",
+      "instrumentId": 39485921411827022,
+      "industry": "زراعت و خدمات وابسته",
+      "industryId": 1,
       "dateUpdate": null,
       "date": null,
-      "time": "17:06:39",
+      "time": "12:29:36",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -2489,106 +2294,369 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 7270.0,
-      "priceChange": 170.0,
-      "dailyPct": 2.39,
-      "lastPrice": 7310.0,
-      "lastPriceChange": 210.0,
-      "lastPricePct": 2.96,
-      "firstPrice": 7250.0,
-      "yesterdayPrice": 7100.0,
-      "lowPrice": 6900.0,
-      "highPrice": 7310.0,
-      "allowedLow": 6890.0,
-      "allowedHigh": 7310.0,
-      "volume": 194712476.0,
-      "tradeCount": 4343.0,
-      "tradeValue": 1415290117380.0,
-      "marketValue": 908750000000000.0,
-      "sharesCount": 125000000000.0,
+      "marketPrice": 16620.0,
+      "priceChange": 460.0,
+      "dailyPct": 2.85,
+      "lastPrice": 16640.0,
+      "lastPriceChange": 480.0,
+      "lastPricePct": 2.97,
+      "firstPrice": 16070.0,
+      "yesterdayPrice": 16160.0,
+      "lowPrice": 16070.0,
+      "highPrice": 16640.0,
+      "allowedLow": 15680.0,
+      "allowedHigh": 16640.0,
+      "volume": 72147344.0,
+      "tradeCount": 5351.0,
+      "tradeValue": 1198994150770.0,
+      "marketValue": 207750000000000.0,
+      "sharesCount": 12500000000.0,
       "baseVolume": 1.0,
-      "eps": 956.0,
-      "pe": 7.6,
-      "buyICount": 1076.0,
-      "buyNCount": 15.0,
-      "sellICount": 1325.0,
-      "sellNCount": 11.0,
-      "buyIVolume": 142235956.0,
-      "buyNVolume": 52476520.0,
-      "sellIVolume": 155424402.0,
-      "sellNVolume": 39288074.0,
+      "eps": 1697.0,
+      "pe": 9.8,
+      "buyICount": 1081.0,
+      "buyNCount": 4.0,
+      "sellICount": 2473.0,
+      "sellNCount": 7.0,
+      "buyIVolume": 65912404.0,
+      "buyNVolume": 6234940.0,
+      "sellIVolume": 37278842.0,
+      "sellNVolume": 34868502.0,
       "orderBook": {
         "buy": [
           {
-            "count": 1.0,
-            "volume": 293880.0,
-            "price": 7300.0
+            "count": 119.0,
+            "volume": 6364146.0,
+            "price": 16640.0
           },
           {
-            "count": 3.0,
-            "volume": 84473.0,
-            "price": 7280.0
+            "count": 19.0,
+            "volume": 207510.0,
+            "price": 16630.0
           },
           {
-            "count": 3.0,
-            "volume": 12000.0,
-            "price": 7270.0
+            "count": 6.0,
+            "volume": 29995.0,
+            "price": 16620.0
           },
           {
-            "count": 1.0,
-            "volume": 80000.0,
-            "price": 7260.0
+            "count": 4.0,
+            "volume": 21160.0,
+            "price": 16610.0
           },
           {
-            "count": 1.0,
-            "volume": 10000.0,
-            "price": 7250.0
+            "count": 7.0,
+            "volume": 12823.0,
+            "price": 16600.0
           }
         ],
         "sell": [
           {
             "count": 1.0,
-            "volume": 10000.0,
-            "price": 7310.0
+            "volume": 3000.0,
+            "price": 16700.0
           },
           {
             "count": 1.0,
-            "volume": 1000.0,
-            "price": 7370.0
+            "volume": 442.0,
+            "price": 16710.0
           },
           {
             "count": 1.0,
-            "volume": 80000.0,
-            "price": 7380.0
+            "volume": 365.0,
+            "price": 16750.0
           },
           {
-            "count": 8.0,
-            "volume": 55051.0,
-            "price": 7410.0
+            "count": 5.0,
+            "volume": 3596.0,
+            "price": 16800.0
           },
           {
             "count": 1.0,
-            "volume": 1200.0,
-            "price": 7440.0
+            "volume": 300.0,
+            "price": 16850.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 3040.0,
-        "rangeHigh": 7700.0,
-        "currentPrice": 7270.0,
-        "rangePositionPct": 90.77253218884121,
-        "weekPct": 0.9722222222222188,
-        "monthPct": 14.308176100628934,
-        "sixMonthsPct": 140.88800530152417,
+        "rangeLow": 9510.0,
+        "rangeHigh": 16930.0,
+        "currentPrice": 16620.0,
+        "rangePositionPct": 95.82210242587601,
+        "weekPct": -1.4634146341463428,
+        "monthPct": 22.610015174506827,
+        "sixMonthsPct": null,
+        "historyCount": 119,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:18:18+00:00"
+      }
+    },
+    "آلومینا": {
+      "symbol": "آلومینا",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "آلومینای ایران",
+      "isin": "IRO1ALMN0001",
+      "instrumentId": 18661507395759423,
+      "industry": "فلزات اساسی",
+      "industryId": 27,
+      "dateUpdate": null,
+      "date": null,
+      "time": "12:29:59",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 327900.0,
+      "priceChange": -10100.0,
+      "dailyPct": -2.99,
+      "lastPrice": 327900.0,
+      "lastPriceChange": -10100.0,
+      "lastPricePct": -2.99,
+      "firstPrice": 328300.0,
+      "yesterdayPrice": 338000.0,
+      "lowPrice": 327900.0,
+      "highPrice": 335900.0,
+      "allowedLow": 327900.0,
+      "allowedHigh": 348100.0,
+      "volume": 2858701.0,
+      "tradeCount": 4198.0,
+      "tradeValue": 937457150000.0,
+      "marketValue": 655724266576500.0,
+      "sharesCount": 1999769035.0,
+      "baseVolume": 1.0,
+      "eps": 25958.0,
+      "pe": 12.6,
+      "buyICount": 1481.0,
+      "buyNCount": 5.0,
+      "sellICount": 506.0,
+      "sellNCount": 7.0,
+      "buyIVolume": 1811159.0,
+      "buyNVolume": 1047542.0,
+      "sellIVolume": 1401527.0,
+      "sellNVolume": 1457174.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 1.0,
+            "volume": 16.0,
+            "price": 319900.0
+          },
+          {
+            "count": 1.0,
+            "volume": 17.0,
+            "price": 311700.0
+          },
+          {
+            "count": 1.0,
+            "volume": 2000.0,
+            "price": 134100.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 8.0,
+            "volume": 461.0,
+            "price": 327900.0
+          },
+          {
+            "count": 1.0,
+            "volume": 95.0,
+            "price": 328500.0
+          },
+          {
+            "count": 1.0,
+            "volume": 73.0,
+            "price": 329000.0
+          },
+          {
+            "count": 2.0,
+            "volume": 77.0,
+            "price": 329900.0
+          },
+          {
+            "count": 4.0,
+            "volume": 3146.0,
+            "price": 330000.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 116200.0,
+        "rangeHigh": 380100.0,
+        "currentPrice": 327900.0,
+        "rangePositionPct": 80.21978021978022,
+        "weekPct": -5.295601008685901,
+        "monthPct": 5.295950155763229,
+        "sixMonthsPct": 124.16766149356677,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:41:16+00:00"
+        "updatedAt": "2026-12-15T10:18:50+00:00"
+      }
+    },
+    "ذرت": {
+      "symbol": "ذرت",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "زرین ذرت شاهرود",
+      "isin": "IRO3ZRTZ0001",
+      "instrumentId": 66565762259123454,
+      "industry": "محصولات غذایی و آشامیدنی به جز قند و شکر",
+      "industryId": 42,
+      "dateUpdate": null,
+      "date": null,
+      "time": "12:29:54",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 10910.0,
+      "priceChange": 90.0,
+      "dailyPct": 0.83,
+      "lastPrice": 11100.0,
+      "lastPriceChange": 280.0,
+      "lastPricePct": 2.59,
+      "firstPrice": 10680.0,
+      "yesterdayPrice": 10820.0,
+      "lowPrice": 10670.0,
+      "highPrice": 11120.0,
+      "allowedLow": 10500.0,
+      "allowedHigh": 11140.0,
+      "volume": 27455126.0,
+      "tradeCount": 2932.0,
+      "tradeValue": 299667899620.0,
+      "marketValue": 84007000000000.0,
+      "sharesCount": 7700000000.0,
+      "baseVolume": 1.0,
+      "eps": 1050.0,
+      "pe": 10.4,
+      "buyICount": 669.0,
+      "buyNCount": 2.0,
+      "sellICount": 1403.0,
+      "sellNCount": 4.0,
+      "buyIVolume": 26246063.0,
+      "buyNVolume": 1209063.0,
+      "sellIVolume": 25745159.0,
+      "sellNVolume": 1709967.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 1.0,
+            "volume": 98571.0,
+            "price": 11100.0
+          },
+          {
+            "count": 2.0,
+            "volume": 5803.0,
+            "price": 11090.0
+          },
+          {
+            "count": 6.0,
+            "volume": 185000.0,
+            "price": 11080.0
+          },
+          {
+            "count": 3.0,
+            "volume": 44886.0,
+            "price": 11070.0
+          },
+          {
+            "count": 2.0,
+            "volume": 20137.0,
+            "price": 11060.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 9.0,
+            "volume": 258467.0,
+            "price": 11120.0
+          },
+          {
+            "count": 22.0,
+            "volume": 790140.0,
+            "price": 11130.0
+          },
+          {
+            "count": 159.0,
+            "volume": 1273137.0,
+            "price": 11140.0
+          },
+          {
+            "count": 2.0,
+            "volume": 5399.0,
+            "price": 11200.0
+          },
+          {
+            "count": 2.0,
+            "volume": 100399.0,
+            "price": 11240.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 8300.0,
+        "rangeHigh": 27780.0,
+        "currentPrice": 10910.0,
+        "rangePositionPct": 13.398357289527722,
+        "weekPct": -3.3065236818587973,
+        "monthPct": 23.234624145785876,
+        "sixMonthsPct": 982.0,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:19:52+00:00"
       }
     },
     "زشک": {
       "symbol": "زشک",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "تولیدی حسنانو",
       "isin": "IRO1ZSHK0001",
@@ -2597,7 +2665,7 @@
       "industryId": 42,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:53",
+      "time": "12:29:47",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -2619,106 +2687,107 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 23800.0,
-      "priceChange": 620.0,
-      "dailyPct": 2.67,
-      "lastPrice": 23870.0,
-      "lastPriceChange": 690.0,
+      "marketPrice": 24510.0,
+      "priceChange": 710.0,
+      "dailyPct": 2.98,
+      "lastPrice": 24510.0,
+      "lastPriceChange": 710.0,
       "lastPricePct": 2.98,
-      "firstPrice": 23780.0,
-      "yesterdayPrice": 23180.0,
-      "lowPrice": 23300.0,
-      "highPrice": 23870.0,
-      "allowedLow": 22490.0,
-      "allowedHigh": 23870.0,
-      "volume": 11124979.0,
-      "tradeCount": 3216.0,
-      "tradeValue": 264741810660.0,
-      "marketValue": 119549304000000.0,
+      "firstPrice": 24510.0,
+      "yesterdayPrice": 23800.0,
+      "lowPrice": 24510.0,
+      "highPrice": 24510.0,
+      "allowedLow": 23090.0,
+      "allowedHigh": 24510.0,
+      "volume": 14716655.0,
+      "tradeCount": 2655.0,
+      "tradeValue": 360705214050.0,
+      "marketValue": 123115690800000.0,
       "sharesCount": 5023080000.0,
       "baseVolume": 1.0,
       "eps": 2334.0,
-      "pe": 10.2,
-      "buyICount": 143.0,
-      "buyNCount": 4.0,
-      "sellICount": 2799.0,
-      "sellNCount": 2.0,
-      "buyIVolume": 2800107.0,
-      "buyNVolume": 8324872.0,
-      "sellIVolume": 10124769.0,
-      "sellNVolume": 1000210.0,
+      "pe": 10.5,
+      "buyICount": 192.0,
+      "buyNCount": 5.0,
+      "sellICount": 2146.0,
+      "sellNCount": 3.0,
+      "buyIVolume": 5916518.0,
+      "buyNVolume": 8800137.0,
+      "sellIVolume": 2716445.0,
+      "sellNVolume": 12000210.0,
       "orderBook": {
         "buy": [
           {
-            "count": 264.0,
-            "volume": 6556553.0,
-            "price": 23870.0
+            "count": 188.0,
+            "volume": 869695.0,
+            "price": 24510.0
+          },
+          {
+            "count": 6.0,
+            "volume": 6143.0,
+            "price": 24500.0
+          },
+          {
+            "count": 1.0,
+            "volume": 12375.0,
+            "price": 24250.0
           },
           {
             "count": 3.0,
-            "volume": 10382.0,
-            "price": 23860.0
-          },
-          {
-            "count": 3.0,
-            "volume": 13000.0,
-            "price": 23800.0
-          },
-          {
-            "count": 2.0,
-            "volume": 100040.0,
-            "price": 23750.0
-          },
-          {
-            "count": 2.0,
-            "volume": 5459.0,
-            "price": 23700.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 3.0,
-            "volume": 631.0,
+            "volume": 3340.0,
             "price": 24000.0
-          },
-          {
-            "count": 54.0,
-            "volume": 21901.0,
-            "price": 24050.0
           },
           {
             "count": 1.0,
             "volume": 210.0,
-            "price": 24370.0
+            "price": 23900.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 1.0,
+            "volume": 210.0,
+            "price": 24520.0
           },
           {
-            "count": 2.0,
-            "volume": 420.0,
-            "price": 24420.0
+            "count": 6.0,
+            "volume": 1264.0,
+            "price": 24600.0
           },
           {
-            "count": 2.0,
-            "volume": 422.0,
-            "price": 24500.0
+            "count": 32.0,
+            "volume": 6531.0,
+            "price": 24630.0
+          },
+          {
+            "count": 1.0,
+            "volume": 210.0,
+            "price": 24670.0
+          },
+          {
+            "count": 47.0,
+            "volume": 122873.0,
+            "price": 24680.0
           }
         ]
       },
       "performance": {
         "rangeLow": 9954.0,
         "rangeHigh": 24420.0,
-        "currentPrice": 23800.0,
-        "rangePositionPct": 95.7140882068298,
+        "currentPrice": 24510.0,
+        "rangePositionPct": 100,
         "weekPct": 3.5232709873858292,
         "monthPct": 31.419105466593034,
         "sixMonthsPct": null,
         "historyCount": 82,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:41:47+00:00"
+        "updatedAt": "2026-12-15T10:19:54+00:00"
       }
     },
     "جوانه کوچک": {
       "symbol": "جوانه کوچک",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "صندوق س.جوانه کوچک گندم-سهام",
       "isin": "IRT1JVAN0001",
@@ -2749,115 +2818,116 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 52015.0,
-      "priceChange": 633.0,
-      "dailyPct": 1.23,
-      "lastPrice": 52075.0,
-      "lastPriceChange": 693.0,
-      "lastPricePct": 1.35,
-      "firstPrice": 52920.0,
-      "yesterdayPrice": 51382.0,
-      "lowPrice": 51508.0,
-      "highPrice": 52923.0,
-      "allowedLow": 49841.0,
-      "allowedHigh": 52923.0,
-      "volume": 23445951.0,
-      "tradeCount": 2801.0,
-      "tradeValue": 1219552641796.0,
-      "marketValue": 62418000000000.0,
+      "marketPrice": 51934.0,
+      "priceChange": -81.0,
+      "dailyPct": -0.16,
+      "lastPrice": 52500.0,
+      "lastPriceChange": 485.0,
+      "lastPricePct": 0.93,
+      "firstPrice": 52800.0,
+      "yesterdayPrice": 52015.0,
+      "lowPrice": 51555.0,
+      "highPrice": 53100.0,
+      "allowedLow": 50455.0,
+      "allowedHigh": 53575.0,
+      "volume": 38806002.0,
+      "tradeCount": 2418.0,
+      "tradeValue": 2015346356347.0,
+      "marketValue": 62320800000000.0,
       "sharesCount": 1200000000.0,
       "baseVolume": 1.0,
       "eps": null,
       "pe": null,
-      "buyICount": 1260.0,
-      "buyNCount": 6.0,
-      "sellICount": 470.0,
-      "sellNCount": 1.0,
-      "buyIVolume": 22629493.0,
-      "buyNVolume": 816458.0,
-      "sellIVolume": 8445951.0,
-      "sellNVolume": 15000000.0,
+      "buyICount": 1029.0,
+      "buyNCount": 10.0,
+      "sellICount": 454.0,
+      "sellNCount": 4.0,
+      "buyIVolume": 14940545.0,
+      "buyNVolume": 23865457.0,
+      "sellIVolume": 11172716.0,
+      "sellNVolume": 27633286.0,
       "orderBook": {
         "buy": [
           {
             "count": 1.0,
-            "volume": 1748.0,
-            "price": 51998.0
+            "volume": 16065.0,
+            "price": 52480.0
           },
           {
             "count": 1.0,
-            "volume": 400.0,
-            "price": 51943.0
+            "volume": 10131.0,
+            "price": 52460.0
+          },
+          {
+            "count": 2.0,
+            "volume": 325.0,
+            "price": 52450.0
           },
           {
             "count": 1.0,
-            "volume": 960.0,
-            "price": 51940.0
+            "volume": 9430.0,
+            "price": 52341.0
           },
           {
             "count": 1.0,
-            "volume": 2000.0,
-            "price": 51933.0
-          },
-          {
-            "count": 1.0,
-            "volume": 44.0,
-            "price": 51918.0
+            "volume": 1907.0,
+            "price": 52340.0
           }
         ],
         "sell": [
           {
             "count": 1.0,
-            "volume": 1450.0,
-            "price": 52076.0
-          },
-          {
-            "count": 2.0,
-            "volume": 287242.0,
-            "price": 52077.0
+            "volume": 5383.0,
+            "price": 52500.0
           },
           {
             "count": 1.0,
-            "volume": 1434.0,
-            "price": 52151.0
+            "volume": 100000.0,
+            "price": 52538.0
           },
           {
             "count": 1.0,
-            "volume": 5092.0,
-            "price": 52157.0
+            "volume": 100000.0,
+            "price": 52666.0
           },
           {
             "count": 1.0,
-            "volume": 2966.0,
-            "price": 52159.0
+            "volume": 1000.0,
+            "price": 52723.0
+          },
+          {
+            "count": 1.0,
+            "volume": 50000.0,
+            "price": 52825.0
           }
         ]
       },
       "performance": {
         "rangeLow": 17933.0,
         "rangeHigh": 52923.0,
-        "currentPrice": 52015.0,
-        "rangePositionPct": 97.40497284938554,
+        "currentPrice": 51934.0,
+        "rangePositionPct": 97.17347813661046,
         "weekPct": 7.042166567201047,
         "monthPct": 27.895254487337095,
         "sixMonthsPct": 179.45521947026273,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:41:47+00:00"
+        "updatedAt": "2026-12-15T10:20:55+00:00"
       }
     },
-    "خگلپا": {
-      "symbol": "خگلپا",
+    "داتام": {
+      "symbol": "داتام",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "فنرسازی زر گلپایگان",
-      "isin": "IRO5GLPA0001",
-      "instrumentId": 19492025284339283,
-      "industry": "خودرو و ساخت قطعات",
-      "industryId": 34,
+      "companyName": "گروه مالی داتام",
+      "isin": "IRO1DTAM0001",
+      "instrumentId": 68863997659126807,
+      "industry": "سرمایه‌گذاری‌ها",
+      "industryId": 56,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:04",
+      "time": "12:29:38",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -2879,115 +2949,116 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 9240.0,
-      "priceChange": -120.0,
-      "dailyPct": -1.28,
-      "lastPrice": 9080.0,
-      "lastPriceChange": -280.0,
-      "lastPricePct": -2.99,
-      "firstPrice": 9640.0,
-      "yesterdayPrice": 9360.0,
-      "lowPrice": 9080.0,
-      "highPrice": 9640.0,
-      "allowedLow": 9080.0,
-      "allowedHigh": 9640.0,
-      "volume": 23516879.0,
-      "tradeCount": 1885.0,
-      "tradeValue": 217241883260.0,
-      "marketValue": 16632000000000.0,
-      "sharesCount": 1800000000.0,
+      "marketPrice": 7810.0,
+      "priceChange": 210.0,
+      "dailyPct": 2.76,
+      "lastPrice": 7790.0,
+      "lastPriceChange": 190.0,
+      "lastPricePct": 2.5,
+      "firstPrice": 7790.0,
+      "yesterdayPrice": 7600.0,
+      "lowPrice": 7700.0,
+      "highPrice": 7820.0,
+      "allowedLow": 7380.0,
+      "allowedHigh": 7820.0,
+      "volume": 46795548.0,
+      "tradeCount": 1868.0,
+      "tradeValue": 365511241110.0,
+      "marketValue": 93720000000000.0,
+      "sharesCount": 12000000000.0,
       "baseVolume": 1.0,
-      "eps": 545.0,
-      "pe": 17.0,
-      "buyICount": 1047.0,
-      "buyNCount": 2.0,
-      "sellICount": 443.0,
-      "sellNCount": 1.0,
-      "buyIVolume": 20454655.0,
-      "buyNVolume": 3062224.0,
-      "sellIVolume": 21868526.0,
-      "sellNVolume": 1648353.0,
+      "eps": 1429.0,
+      "pe": 5.5,
+      "buyICount": 900.0,
+      "buyNCount": 1.0,
+      "sellICount": 250.0,
+      "sellNCount": 7.0,
+      "buyIVolume": 46298072.0,
+      "buyNVolume": 497476.0,
+      "sellIVolume": 10932271.0,
+      "sellNVolume": 35863277.0,
       "orderBook": {
         "buy": [
           {
+            "count": 8.0,
+            "volume": 303051.0,
+            "price": 7790.0
+          },
+          {
             "count": 2.0,
-            "volume": 10653.0,
-            "price": 8580.0
+            "volume": 15000.0,
+            "price": 7780.0
           },
           {
-            "count": 1.0,
-            "volume": 10000.0,
-            "price": 8130.0
+            "count": 12.0,
+            "volume": 89387.0,
+            "price": 7770.0
           },
           {
-            "count": 1.0,
-            "volume": 696.0,
-            "price": 7190.0
+            "count": 11.0,
+            "volume": 708885.0,
+            "price": 7760.0
           },
           {
-            "count": 1.0,
-            "volume": 716.0,
-            "price": 6990.0
-          },
-          {
-            "count": 1.0,
-            "volume": 1735.0,
-            "price": 6610.0
+            "count": 4.0,
+            "volume": 41000.0,
+            "price": 7750.0
           }
         ],
         "sell": [
           {
-            "count": 1591.0,
-            "volume": 16450602.0,
-            "price": 9080.0
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
           },
           {
-            "count": 10.0,
-            "volume": 3112.0,
-            "price": 9090.0
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
           },
           {
-            "count": 6.0,
-            "volume": 5556.0,
-            "price": 9100.0
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
           },
           {
-            "count": 3.0,
-            "volume": 334.0,
-            "price": 9110.0
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
           },
           {
-            "count": 8.0,
-            "volume": 7171.0,
-            "price": 9140.0
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 3191.0,
-        "rangeHigh": 9640.0,
-        "currentPrice": 9240.0,
-        "rangePositionPct": 93.79748798263296,
-        "weekPct": 10.262529832935563,
-        "monthPct": 42.59259259259258,
-        "sixMonthsPct": 824.0,
+        "rangeLow": 2592.0,
+        "rangeHigh": 7600.0,
+        "currentPrice": 7810.0,
+        "rangePositionPct": 100,
+        "weekPct": 7.042253521126751,
+        "monthPct": 21.405750798722046,
+        "sixMonthsPct": 89.00770952499377,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:42:48+00:00"
+        "updatedAt": "2026-12-15T10:20:56+00:00"
       }
     },
-    "آلومینا": {
-      "symbol": "آلومینا",
+    "سیسکو": {
+      "symbol": "سیسکو",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "آلومینای ایران",
-      "isin": "IRO1ALMN0001",
-      "instrumentId": 18661507395759423,
+      "companyName": "فولاد سیرجان ایرانیان",
+      "isin": "IRO1SSCO0001",
+      "instrumentId": 5286237676293152,
       "industry": "فلزات اساسی",
       "industryId": 27,
       "dateUpdate": null,
       "date": null,
-      "time": "12:30:00",
+      "time": "12:29:33",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -3009,106 +3080,500 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 338000.0,
-      "priceChange": -8300.0,
-      "dailyPct": -2.4,
-      "lastPrice": 336000.0,
-      "lastPriceChange": -10300.0,
-      "lastPricePct": -2.97,
-      "firstPrice": 343600.0,
-      "yesterdayPrice": 346300.0,
-      "lowPrice": 336000.0,
-      "highPrice": 351400.0,
-      "allowedLow": 336000.0,
-      "allowedHigh": 356600.0,
-      "volume": 757018.0,
-      "tradeCount": 1806.0,
-      "tradeValue": 255905145000.0,
-      "marketValue": 675921933830000.0,
-      "sharesCount": 1999769035.0,
+      "marketPrice": 7480.0,
+      "priceChange": 210.0,
+      "dailyPct": 2.89,
+      "lastPrice": 7480.0,
+      "lastPriceChange": 210.0,
+      "lastPricePct": 2.89,
+      "firstPrice": 7470.0,
+      "yesterdayPrice": 7270.0,
+      "lowPrice": 7350.0,
+      "highPrice": 7480.0,
+      "allowedLow": 7060.0,
+      "allowedHigh": 7480.0,
+      "volume": 87406385.0,
+      "tradeCount": 1842.0,
+      "tradeValue": 653446577640.0,
+      "marketValue": 935000000000000.0,
+      "sharesCount": 125000000000.0,
       "baseVolume": 1.0,
-      "eps": 25958.0,
-      "pe": 13.0,
-      "buyICount": 940.0,
-      "buyNCount": 1.0,
-      "sellICount": 206.0,
-      "sellNCount": 1.0,
-      "buyIVolume": 607018.0,
-      "buyNVolume": 150000.0,
-      "sellIVolume": 496313.0,
-      "sellNVolume": 260705.0,
+      "eps": 956.0,
+      "pe": 7.8,
+      "buyICount": 469.0,
+      "buyNCount": 10.0,
+      "sellICount": 684.0,
+      "sellNCount": 5.0,
+      "buyIVolume": 52808196.0,
+      "buyNVolume": 34598189.0,
+      "sellIVolume": 47651022.0,
+      "sellNVolume": 39755363.0,
       "orderBook": {
         "buy": [
           {
-            "count": 1.0,
-            "volume": 3000.0,
-            "price": 329800.0
+            "count": 219.0,
+            "volume": 25027764.0,
+            "price": 7480.0
           },
           {
-            "count": 2.0,
-            "volume": 246.0,
-            "price": 329100.0
-          },
-          {
-            "count": 1.0,
-            "volume": 16.0,
-            "price": 319900.0
+            "count": 12.0,
+            "volume": 1368976.0,
+            "price": 7470.0
           },
           {
             "count": 1.0,
-            "volume": 17.0,
-            "price": 311700.0
+            "volume": 5120.0,
+            "price": 7440.0
           },
           {
             "count": 1.0,
-            "volume": 2000.0,
-            "price": 134100.0
+            "volume": 4000.0,
+            "price": 7430.0
+          },
+          {
+            "count": 1.0,
+            "volume": 20000.0,
+            "price": 7420.0
           }
         ],
         "sell": [
           {
-            "count": 438.0,
-            "volume": 725609.0,
-            "price": 336000.0
+            "count": 1.0,
+            "volume": 5000.0,
+            "price": 7500.0
           },
           {
-            "count": 3.0,
-            "volume": 229.0,
-            "price": 336200.0
+            "count": 9.0,
+            "volume": 24435.0,
+            "price": 7510.0
           },
           {
             "count": 1.0,
-            "volume": 20.0,
-            "price": 336400.0
+            "volume": 5120.0,
+            "price": 7520.0
           },
           {
             "count": 1.0,
-            "volume": 40.0,
-            "price": 336500.0
+            "volume": 5000.0,
+            "price": 7600.0
           },
           {
-            "count": 3.0,
-            "volume": 2354.0,
-            "price": 336600.0
+            "count": 1.0,
+            "volume": 3550.0,
+            "price": 7620.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 116200.0,
-        "rangeHigh": 380100.0,
-        "currentPrice": 338000.0,
-        "rangePositionPct": 84.04698749526335,
-        "weekPct": -5.295601008685901,
-        "monthPct": 5.295950155763229,
-        "sixMonthsPct": 124.16766149356677,
+        "rangeLow": 3040.0,
+        "rangeHigh": 7700.0,
+        "currentPrice": 7480.0,
+        "rangePositionPct": 95.27896995708154,
+        "weekPct": 0.9722222222222188,
+        "monthPct": 14.308176100628934,
+        "sixMonthsPct": 140.88800530152417,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:42:49+00:00"
+        "updatedAt": "2026-12-15T10:20:58+00:00"
+      }
+    },
+    "زهلال": {
+      "symbol": "زهلال",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "کشت و صنعت هلال",
+      "isin": "IRO3HELZ0001",
+      "instrumentId": 48636523343139021,
+      "industry": "زراعت و خدمات وابسته",
+      "industryId": 1,
+      "dateUpdate": null,
+      "date": null,
+      "time": "12:29:59",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 89300.0,
+      "priceChange": -620.0,
+      "dailyPct": -0.69,
+      "lastPrice": 91000.0,
+      "lastPriceChange": 1080.0,
+      "lastPricePct": 1.2,
+      "firstPrice": 87230.0,
+      "yesterdayPrice": 89920.0,
+      "lowPrice": 87230.0,
+      "highPrice": 91880.0,
+      "allowedLow": 87230.0,
+      "allowedHigh": 92610.0,
+      "volume": 1690303.0,
+      "tradeCount": 1772.0,
+      "tradeValue": 150937011230.0,
+      "marketValue": 44650000000000.0,
+      "sharesCount": 500000000.0,
+      "baseVolume": 1.0,
+      "eps": 8326.0,
+      "pe": 10.7,
+      "buyICount": 347.0,
+      "buyNCount": 3.0,
+      "sellICount": 1110.0,
+      "sellNCount": 4.0,
+      "buyIVolume": 1062106.0,
+      "buyNVolume": 628197.0,
+      "sellIVolume": 1386518.0,
+      "sellNVolume": 303785.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 1.0,
+            "volume": 4630.0,
+            "price": 88830.0
+          },
+          {
+            "count": 1.0,
+            "volume": 1500.0,
+            "price": 88820.0
+          },
+          {
+            "count": 1.0,
+            "volume": 150.0,
+            "price": 88500.0
+          },
+          {
+            "count": 1.0,
+            "volume": 146.0,
+            "price": 88200.0
+          },
+          {
+            "count": 1.0,
+            "volume": 771.0,
+            "price": 88010.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 4.0,
+            "volume": 130.0,
+            "price": 91010.0
+          },
+          {
+            "count": 1.0,
+            "volume": 89.0,
+            "price": 91020.0
+          },
+          {
+            "count": 2.0,
+            "volume": 1033.0,
+            "price": 91490.0
+          },
+          {
+            "count": 2.0,
+            "volume": 12000.0,
+            "price": 91500.0
+          },
+          {
+            "count": 1.0,
+            "volume": 100.0,
+            "price": 91560.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 35002.0,
+        "rangeHigh": 94160.0,
+        "currentPrice": 89300.0,
+        "rangePositionPct": 91.78471212684674,
+        "weekPct": 7.136899797450247,
+        "monthPct": 35.7487922705314,
+        "sixMonthsPct": 8892.0,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:20:59+00:00"
+      }
+    },
+    "فجهان": {
+      "symbol": "فجهان",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "جهان فولاد سیرجان",
+      "isin": "IRO3SJSZ0001",
+      "instrumentId": 45507655586782998,
+      "industry": "فلزات اساسی",
+      "industryId": 27,
+      "dateUpdate": null,
+      "date": null,
+      "time": "12:28:04",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 5170.0,
+      "priceChange": 120.0,
+      "dailyPct": 2.38,
+      "lastPrice": 5200.0,
+      "lastPriceChange": 150.0,
+      "lastPricePct": 2.97,
+      "firstPrice": 5010.0,
+      "yesterdayPrice": 5050.0,
+      "lowPrice": 4950.0,
+      "highPrice": 5200.0,
+      "allowedLow": 4900.0,
+      "allowedHigh": 5200.0,
+      "volume": 80531046.0,
+      "tradeCount": 1341.0,
+      "tradeValue": 416519980560.0,
+      "marketValue": 878900000000000.0,
+      "sharesCount": 170000000000.0,
+      "baseVolume": 1.0,
+      "eps": 255.0,
+      "pe": 20.3,
+      "buyICount": 199.0,
+      "buyNCount": 12.0,
+      "sellICount": 518.0,
+      "sellNCount": 7.0,
+      "buyIVolume": 24367069.0,
+      "buyNVolume": 56163977.0,
+      "sellIVolume": 35375739.0,
+      "sellNVolume": 45155307.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 3.0,
+            "volume": 108888.0,
+            "price": 5200.0
+          },
+          {
+            "count": 2.0,
+            "volume": 12168.0,
+            "price": 5170.0
+          },
+          {
+            "count": 1.0,
+            "volume": 6029.0,
+            "price": 5150.0
+          },
+          {
+            "count": 4.0,
+            "volume": 99671.0,
+            "price": 5140.0
+          },
+          {
+            "count": 7.0,
+            "volume": 226704.0,
+            "price": 5130.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 1.0,
+            "volume": 100000.0,
+            "price": 5300.0
+          },
+          {
+            "count": 7.0,
+            "volume": 17898.0,
+            "price": 5320.0
+          },
+          {
+            "count": 5.0,
+            "volume": 5566.0,
+            "price": 5330.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 1480.0,
+        "rangeHigh": 5270.0,
+        "currentPrice": 5170.0,
+        "rangePositionPct": 97.36147757255937,
+        "weekPct": 3.2719836400818103,
+        "monthPct": 33.5978835978836,
+        "sixMonthsPct": 185.14963297571992,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:22:00+00:00"
+      }
+    },
+    "رانیز": {
+      "symbol": "رانیز",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "کارخانجات رینگ اسپرت نورنی ریز",
+      "isin": "IRO3NEYZ0001",
+      "instrumentId": 13386281759834677,
+      "industry": "خودرو و ساخت قطعات",
+      "industryId": 34,
+      "dateUpdate": null,
+      "date": null,
+      "time": "12:29:29",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 20870.0,
+      "priceChange": 600.0,
+      "dailyPct": 2.96,
+      "lastPrice": 20870.0,
+      "lastPriceChange": 600.0,
+      "lastPricePct": 2.96,
+      "firstPrice": 20870.0,
+      "yesterdayPrice": 20270.0,
+      "lowPrice": 20870.0,
+      "highPrice": 20870.0,
+      "allowedLow": 19670.0,
+      "allowedHigh": 20870.0,
+      "volume": 12820314.0,
+      "tradeCount": 964.0,
+      "tradeValue": 267559953180.0,
+      "marketValue": 146090000000000.0,
+      "sharesCount": 7000000000.0,
+      "baseVolume": 1.0,
+      "eps": 3014.0,
+      "pe": 6.9,
+      "buyICount": 126.0,
+      "buyNCount": 3.0,
+      "sellICount": 647.0,
+      "sellNCount": 4.0,
+      "buyIVolume": 12520314.0,
+      "buyNVolume": 300000.0,
+      "sellIVolume": 1220314.0,
+      "sellNVolume": 11600000.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 619.0,
+            "volume": 34432729.0,
+            "price": 20870.0
+          },
+          {
+            "count": 1.0,
+            "volume": 4778.0,
+            "price": 20850.0
+          },
+          {
+            "count": 1.0,
+            "volume": 488.0,
+            "price": 20600.0
+          },
+          {
+            "count": 1.0,
+            "volume": 2774.0,
+            "price": 20500.0
+          },
+          {
+            "count": 1.0,
+            "volume": 247.0,
+            "price": 20390.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 14780.0,
+        "rangeHigh": 20270.0,
+        "currentPrice": 20870.0,
+        "rangePositionPct": 100,
+        "weekPct": 7.191961924907453,
+        "monthPct": 19.587020648967556,
+        "sixMonthsPct": 1927.0,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:22:01+00:00"
       }
     },
     "غویتا": {
       "symbol": "غویتا",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "ویتانا",
       "isin": "IRO3VITZ0001",
@@ -3117,7 +3582,7 @@
       "industryId": 42,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:30",
+      "time": "12:28:26",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -3139,60 +3604,60 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 5140.0,
-      "priceChange": 140.0,
-      "dailyPct": 2.8,
-      "lastPrice": 5150.0,
+      "marketPrice": 5290.0,
+      "priceChange": 150.0,
+      "dailyPct": 2.92,
+      "lastPrice": 5290.0,
       "lastPriceChange": 150.0,
-      "lastPricePct": 3.0,
-      "firstPrice": 5140.0,
-      "yesterdayPrice": 5000.0,
-      "lowPrice": 4890.0,
-      "highPrice": 5150.0,
-      "allowedLow": 4850.0,
-      "allowedHigh": 5150.0,
-      "volume": 137978524.0,
-      "tradeCount": 1645.0,
-      "tradeValue": 709547941400.0,
-      "marketValue": 71960000000000.0,
+      "lastPricePct": 2.92,
+      "firstPrice": 5290.0,
+      "yesterdayPrice": 5140.0,
+      "lowPrice": 5290.0,
+      "highPrice": 5290.0,
+      "allowedLow": 4990.0,
+      "allowedHigh": 5290.0,
+      "volume": 46879880.0,
+      "tradeCount": 839.0,
+      "tradeValue": 247994565200.0,
+      "marketValue": 74060000000000.0,
       "sharesCount": 14000000000.0,
       "baseVolume": 1.0,
       "eps": 704.0,
-      "pe": 7.3,
-      "buyICount": 192.0,
-      "buyNCount": 8.0,
-      "sellICount": 633.0,
-      "sellNCount": 5.0,
-      "buyIVolume": 53516630.0,
-      "buyNVolume": 84461894.0,
-      "sellIVolume": 115838956.0,
-      "sellNVolume": 22139568.0,
+      "pe": 7.5,
+      "buyICount": 164.0,
+      "buyNCount": 3.0,
+      "sellICount": 353.0,
+      "sellNCount": 3.0,
+      "buyIVolume": 21979880.0,
+      "buyNVolume": 24900000.0,
+      "sellIVolume": 38129880.0,
+      "sellNVolume": 8750000.0,
       "orderBook": {
         "buy": [
           {
-            "count": 120.0,
-            "volume": 12633735.0,
+            "count": 252.0,
+            "volume": 58108747.0,
+            "price": 5290.0
+          },
+          {
+            "count": 1.0,
+            "volume": 1200.0,
+            "price": 5200.0
+          },
+          {
+            "count": 1.0,
+            "volume": 50000.0,
+            "price": 5160.0
+          },
+          {
+            "count": 7.0,
+            "volume": 50495.0,
             "price": 5150.0
           },
           {
-            "count": 2.0,
-            "volume": 12310.0,
+            "count": 3.0,
+            "volume": 78000.0,
             "price": 5140.0
-          },
-          {
-            "count": 1.0,
-            "volume": 100000.0,
-            "price": 5110.0
-          },
-          {
-            "count": 6.0,
-            "volume": 542208.0,
-            "price": 5000.0
-          },
-          {
-            "count": 1.0,
-            "volume": 1500.0,
-            "price": 4970.0
           }
         ],
         "sell": [
@@ -3226,418 +3691,29 @@
       "performance": {
         "rangeLow": 3680.0,
         "rangeHigh": 8040.0,
-        "currentPrice": 5140.0,
-        "rangePositionPct": 33.48623853211009,
+        "currentPrice": 5290.0,
+        "rangePositionPct": 36.92660550458716,
         "weekPct": 8.438818565400851,
         "monthPct": 18.981481481481488,
         "sixMonthsPct": 31.525076765609008,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:42:50+00:00"
+        "updatedAt": "2026-12-15T10:23:02+00:00"
       }
     },
-    "فجهان": {
-      "symbol": "فجهان",
+    "خگلپا": {
+      "symbol": "خگلپا",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "جهان فولاد سیرجان",
-      "isin": "IRO3SJSZ0001",
-      "instrumentId": 45507655586782998,
-      "industry": "فلزات اساسی",
-      "industryId": 27,
-      "dateUpdate": null,
-      "date": null,
-      "time": "12:29:45",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 5050.0,
-      "priceChange": -130.0,
-      "dailyPct": -2.51,
-      "lastPrice": 5030.0,
-      "lastPriceChange": -150.0,
-      "lastPricePct": -2.9,
-      "firstPrice": 5190.0,
-      "yesterdayPrice": 5180.0,
-      "lowPrice": 5030.0,
-      "highPrice": 5190.0,
-      "allowedLow": 5030.0,
-      "allowedHigh": 5330.0,
-      "volume": 102533239.0,
-      "tradeCount": 1621.0,
-      "tradeValue": 518228001470.0,
-      "marketValue": 858500000000000.0,
-      "sharesCount": 170000000000.0,
-      "baseVolume": 1.0,
-      "eps": 255.0,
-      "pe": 19.8,
-      "buyICount": 415.0,
-      "buyNCount": 8.0,
-      "sellICount": 491.0,
-      "sellNCount": 6.0,
-      "buyIVolume": 21905758.0,
-      "buyNVolume": 80627481.0,
-      "sellIVolume": 93918844.0,
-      "sellNVolume": 8614395.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 2.0,
-            "volume": 1898431.0,
-            "price": 5030.0
-          },
-          {
-            "count": 1.0,
-            "volume": 1200.0,
-            "price": 4890.0
-          },
-          {
-            "count": 2.0,
-            "volume": 6331.0,
-            "price": 4750.0
-          },
-          {
-            "count": 1.0,
-            "volume": 50000.0,
-            "price": 4190.0
-          },
-          {
-            "count": 1.0,
-            "volume": 1500.0,
-            "price": 3880.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 6.0,
-            "volume": 299296.0,
-            "price": 5040.0
-          },
-          {
-            "count": 1.0,
-            "volume": 5000.0,
-            "price": 5060.0
-          },
-          {
-            "count": 2.0,
-            "volume": 3435.0,
-            "price": 5070.0
-          },
-          {
-            "count": 3.0,
-            "volume": 23178.0,
-            "price": 5080.0
-          },
-          {
-            "count": 17.0,
-            "volume": 909984.0,
-            "price": 5090.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 1480.0,
-        "rangeHigh": 5270.0,
-        "currentPrice": 5050.0,
-        "rangePositionPct": 94.1952506596306,
-        "weekPct": 3.2719836400818103,
-        "monthPct": 33.5978835978836,
-        "sixMonthsPct": 185.14963297571992,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:43:51+00:00"
-      }
-    },
-    "داتام": {
-      "symbol": "داتام",
-      "marketType": 1,
-      "companyName": "گروه مالی داتام",
-      "isin": "IRO1DTAM0001",
-      "instrumentId": 68863997659126807,
-      "industry": "سرمایه‌گذاری‌ها",
-      "industryId": 56,
-      "dateUpdate": null,
-      "date": null,
-      "time": "12:30:00",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 7600.0,
-      "priceChange": 220.0,
-      "dailyPct": 2.98,
-      "lastPrice": 7590.0,
-      "lastPriceChange": 210.0,
-      "lastPricePct": 2.85,
-      "firstPrice": 7600.0,
-      "yesterdayPrice": 7380.0,
-      "lowPrice": 7500.0,
-      "highPrice": 7600.0,
-      "allowedLow": 7160.0,
-      "allowedHigh": 7600.0,
-      "volume": 39722961.0,
-      "tradeCount": 1406.0,
-      "tradeValue": 301805014230.0,
-      "marketValue": 91200000000000.0,
-      "sharesCount": 12000000000.0,
-      "baseVolume": 1.0,
-      "eps": 1429.0,
-      "pe": 5.3,
-      "buyICount": 638.0,
-      "buyNCount": 2.0,
-      "sellICount": 247.0,
-      "sellNCount": 3.0,
-      "buyIVolume": 34583796.0,
-      "buyNVolume": 5139165.0,
-      "sellIVolume": 17214370.0,
-      "sellNVolume": 22508591.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 3.0,
-            "volume": 27199.0,
-            "price": 7530.0
-          },
-          {
-            "count": 1.0,
-            "volume": 10000.0,
-            "price": 7520.0
-          },
-          {
-            "count": 1.0,
-            "volume": 30000.0,
-            "price": 7510.0
-          },
-          {
-            "count": 1.0,
-            "volume": 100000.0,
-            "price": 7420.0
-          },
-          {
-            "count": 1.0,
-            "volume": 100000.0,
-            "price": 7410.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 1.0,
-            "volume": 277500.0,
-            "price": 7590.0
-          },
-          {
-            "count": 5.0,
-            "volume": 1185593.0,
-            "price": 7600.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 2592.0,
-        "rangeHigh": 7600.0,
-        "currentPrice": 7600.0,
-        "rangePositionPct": 100,
-        "weekPct": 7.042253521126751,
-        "monthPct": 21.405750798722046,
-        "sixMonthsPct": 89.00770952499377,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:43:51+00:00"
-      }
-    },
-    "زهلال": {
-      "symbol": "زهلال",
-      "marketType": 1,
-      "companyName": "کشت و صنعت هلال",
-      "isin": "IRO3HELZ0001",
-      "instrumentId": 48636523343139021,
-      "industry": "زراعت و خدمات وابسته",
-      "industryId": 1,
-      "dateUpdate": null,
-      "date": null,
-      "time": "12:29:56",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 89920.0,
-      "priceChange": -1500.0,
-      "dailyPct": -1.64,
-      "lastPrice": 88680.0,
-      "lastPriceChange": -2740.0,
-      "lastPricePct": -3.0,
-      "firstPrice": 94160.0,
-      "yesterdayPrice": 91420.0,
-      "lowPrice": 88680.0,
-      "highPrice": 94160.0,
-      "allowedLow": 88680.0,
-      "allowedHigh": 94160.0,
-      "volume": 2387775.0,
-      "tradeCount": 1383.0,
-      "tradeValue": 214700733150.0,
-      "marketValue": 44960000000000.0,
-      "sharesCount": 500000000.0,
-      "baseVolume": 1.0,
-      "eps": 8326.0,
-      "pe": 10.8,
-      "buyICount": 592.0,
-      "buyNCount": 5.0,
-      "sellICount": 444.0,
-      "sellNCount": 2.0,
-      "buyIVolume": 1518742.0,
-      "buyNVolume": 869033.0,
-      "sellIVolume": 2247775.0,
-      "sellNVolume": 140000.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 1.0,
-            "volume": 60.0,
-            "price": 83860.0
-          },
-          {
-            "count": 1.0,
-            "volume": 64.0,
-            "price": 79260.0
-          },
-          {
-            "count": 1.0,
-            "volume": 500.0,
-            "price": 77640.0
-          },
-          {
-            "count": 2.0,
-            "volume": 566.0,
-            "price": 75980.0
-          },
-          {
-            "count": 2.0,
-            "volume": 567.0,
-            "price": 75460.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 269.0,
-            "volume": 737103.0,
-            "price": 88680.0
-          },
-          {
-            "count": 2.0,
-            "volume": 66.0,
-            "price": 88800.0
-          },
-          {
-            "count": 1.0,
-            "volume": 33.0,
-            "price": 89000.0
-          },
-          {
-            "count": 3.0,
-            "volume": 405.0,
-            "price": 89360.0
-          },
-          {
-            "count": 1.0,
-            "volume": 162.0,
-            "price": 89380.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 35002.0,
-        "rangeHigh": 94160.0,
-        "currentPrice": 89920.0,
-        "rangePositionPct": 92.83275296663174,
-        "weekPct": 7.136899797450247,
-        "monthPct": 35.7487922705314,
-        "sixMonthsPct": 8892.0,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:43:52+00:00"
-      }
-    },
-    "رانیز": {
-      "symbol": "رانیز",
-      "marketType": 1,
-      "companyName": "کارخانجات رینگ اسپرت نورنی ریز",
-      "isin": "IRO3NEYZ0001",
-      "instrumentId": 13386281759834677,
+      "companyName": "فنرسازی زر گلپایگان",
+      "isin": "IRO5GLPA0001",
+      "instrumentId": 19492025284339283,
       "industry": "خودرو و ساخت قطعات",
       "industryId": 34,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:24",
+      "time": "12:29:48",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -3659,236 +3735,107 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 20270.0,
-      "priceChange": 590.0,
-      "dailyPct": 3.0,
-      "lastPrice": 20270.0,
-      "lastPriceChange": 590.0,
-      "lastPricePct": 3.0,
-      "firstPrice": 20270.0,
-      "yesterdayPrice": 19680.0,
-      "lowPrice": 20270.0,
-      "highPrice": 20270.0,
-      "allowedLow": 19090.0,
-      "allowedHigh": 20270.0,
-      "volume": 14519000.0,
-      "tradeCount": 1144.0,
-      "tradeValue": 294300130000.0,
-      "marketValue": 141890000000000.0,
-      "sharesCount": 7000000000.0,
+      "marketPrice": 8970.0,
+      "priceChange": -270.0,
+      "dailyPct": -2.92,
+      "lastPrice": 8970.0,
+      "lastPriceChange": -270.0,
+      "lastPricePct": -2.92,
+      "firstPrice": 8970.0,
+      "yesterdayPrice": 9240.0,
+      "lowPrice": 8970.0,
+      "highPrice": 8970.0,
+      "allowedLow": 8970.0,
+      "allowedHigh": 9510.0,
+      "volume": 8757331.0,
+      "tradeCount": 716.0,
+      "tradeValue": 78553259070.0,
+      "marketValue": 16146000000000.0,
+      "sharesCount": 1800000000.0,
       "baseVolume": 1.0,
-      "eps": 3014.0,
-      "pe": 6.7,
-      "buyICount": 41.0,
-      "buyNCount": 0.0,
-      "sellICount": 780.0,
-      "sellNCount": 5.0,
-      "buyIVolume": 14519000.0,
-      "buyNVolume": 0.0,
-      "sellIVolume": 2767032.0,
-      "sellNVolume": 11751968.0,
+      "eps": 545.0,
+      "pe": 16.5,
+      "buyICount": 552.0,
+      "buyNCount": 3.0,
+      "sellICount": 42.0,
+      "sellNCount": 0.0,
+      "buyIVolume": 4024978.0,
+      "buyNVolume": 4732353.0,
+      "sellIVolume": 8757331.0,
+      "sellNVolume": 0.0,
       "orderBook": {
         "buy": [
           {
-            "count": 348.0,
-            "volume": 7127202.0,
-            "price": 20270.0
-          },
-          {
-            "count": 1.0,
-            "volume": 5047.0,
-            "price": 20100.0
-          },
-          {
-            "count": 1.0,
-            "volume": 100000.0,
-            "price": 20020.0
-          },
-          {
-            "count": 1.0,
-            "volume": 253.0,
-            "price": 19710.0
-          },
-          {
             "count": 2.0,
-            "volume": 5516.0,
-            "price": 19700.0
+            "volume": 10653.0,
+            "price": 8580.0
+          },
+          {
+            "count": 1.0,
+            "volume": 10000.0,
+            "price": 8130.0
+          },
+          {
+            "count": 1.0,
+            "volume": 696.0,
+            "price": 7190.0
+          },
+          {
+            "count": 1.0,
+            "volume": 716.0,
+            "price": 6990.0
+          },
+          {
+            "count": 1.0,
+            "volume": 1735.0,
+            "price": 6610.0
           }
         ],
         "sell": [
+          {
+            "count": 2309.0,
+            "volume": 31451709.0,
+            "price": 8970.0
+          },
           {
             "count": 11.0,
-            "volume": 3113.0,
-            "price": 20320.0
+            "volume": 3206.0,
+            "price": 8980.0
           },
           {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
+            "count": 6.0,
+            "volume": 666.0,
+            "price": 8990.0
           },
           {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
+            "count": 14.0,
+            "volume": 20298.0,
+            "price": 9000.0
           },
           {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
+            "count": 34.0,
+            "volume": 91957.0,
+            "price": 9080.0
           }
         ]
       },
       "performance": {
-        "rangeLow": 14780.0,
-        "rangeHigh": 20270.0,
-        "currentPrice": 20270.0,
-        "rangePositionPct": 100,
-        "weekPct": 7.191961924907453,
-        "monthPct": 19.587020648967556,
-        "sixMonthsPct": 1927.0,
+        "rangeLow": 3191.0,
+        "rangeHigh": 9640.0,
+        "currentPrice": 8970.0,
+        "rangePositionPct": 89.61079237091022,
+        "weekPct": 10.262529832935563,
+        "monthPct": 42.59259259259258,
+        "sixMonthsPct": 824.0,
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:44:23+00:00"
-      }
-    },
-    "تکاردان": {
-      "symbol": "تکاردان",
-      "marketType": 1,
-      "companyName": "تامین سرمایه کاردان",
-      "isin": "IRO1KRDN0001",
-      "instrumentId": 52932092555708556,
-      "industry": "فعالیت‌های کمکی به نهادهای مالی واسط",
-      "industryId": 67,
-      "dateUpdate": null,
-      "date": null,
-      "time": "12:29:31",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 4170.0,
-      "priceChange": 90.0,
-      "dailyPct": 2.21,
-      "lastPrice": 4200.0,
-      "lastPriceChange": 120.0,
-      "lastPricePct": 2.94,
-      "firstPrice": 3980.0,
-      "yesterdayPrice": 4080.0,
-      "lowPrice": 3980.0,
-      "highPrice": 4200.0,
-      "allowedLow": 3960.0,
-      "allowedHigh": 4200.0,
-      "volume": 30369924.0,
-      "tradeCount": 809.0,
-      "tradeValue": 126693194350.0,
-      "marketValue": 208500000000000.0,
-      "sharesCount": 50000000000.0,
-      "baseVolume": 1.0,
-      "eps": 889.0,
-      "pe": 4.7,
-      "buyICount": 173.0,
-      "buyNCount": 2.0,
-      "sellICount": 330.0,
-      "sellNCount": 2.0,
-      "buyIVolume": 30084197.0,
-      "buyNVolume": 285727.0,
-      "sellIVolume": 11566849.0,
-      "sellNVolume": 18803075.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 13.0,
-            "volume": 1070247.0,
-            "price": 4200.0
-          },
-          {
-            "count": 3.0,
-            "volume": 13000.0,
-            "price": 4190.0
-          },
-          {
-            "count": 2.0,
-            "volume": 5854.0,
-            "price": 4180.0
-          },
-          {
-            "count": 1.0,
-            "volume": 25000.0,
-            "price": 4170.0
-          },
-          {
-            "count": 3.0,
-            "volume": 7545.0,
-            "price": 4160.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 1.0,
-            "volume": 20000.0,
-            "price": 4260.0
-          },
-          {
-            "count": 4.0,
-            "volume": 26937.0,
-            "price": 4290.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 1870.0,
-        "rangeHigh": 4270.0,
-        "currentPrice": 4170.0,
-        "rangePositionPct": 95.83333333333334,
-        "weekPct": 8.87728459530026,
-        "monthPct": 24.850299401197606,
-        "sixMonthsPct": 102.42718446601944,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:44:53+00:00"
+        "updatedAt": "2026-12-15T10:23:03+00:00"
       }
     },
     "سمگا": {
       "symbol": "سمگا",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "گروه سرمایه گذاری میراث فرهنگی",
       "isin": "IRO3IMFZ0001",
@@ -3897,7 +3844,7 @@
       "industryId": 55,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:19",
+      "time": "12:28:40",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -3919,60 +3866,60 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 6090.0,
-      "priceChange": 170.0,
-      "dailyPct": 2.87,
-      "lastPrice": 6090.0,
-      "lastPriceChange": 170.0,
-      "lastPricePct": 2.87,
-      "firstPrice": 6090.0,
-      "yesterdayPrice": 5920.0,
-      "lowPrice": 6090.0,
-      "highPrice": 6090.0,
-      "allowedLow": 5750.0,
-      "allowedHigh": 6090.0,
-      "volume": 63976845.0,
-      "tradeCount": 609.0,
-      "tradeValue": 389618986050.0,
-      "marketValue": 152250000000000.0,
+      "marketPrice": 6270.0,
+      "priceChange": 180.0,
+      "dailyPct": 2.96,
+      "lastPrice": 6270.0,
+      "lastPriceChange": 180.0,
+      "lastPricePct": 2.96,
+      "firstPrice": 6270.0,
+      "yesterdayPrice": 6090.0,
+      "lowPrice": 6270.0,
+      "highPrice": 6270.0,
+      "allowedLow": 5910.0,
+      "allowedHigh": 6270.0,
+      "volume": 58061518.0,
+      "tradeCount": 540.0,
+      "tradeValue": 364045717860.0,
+      "marketValue": 156750000000000.0,
       "sharesCount": 25000000000.0,
       "baseVolume": 1.0,
       "eps": 1016.0,
-      "pe": 6.0,
-      "buyICount": 198.0,
-      "buyNCount": 3.0,
-      "sellICount": 149.0,
-      "sellNCount": 2.0,
-      "buyIVolume": 63076845.0,
-      "buyNVolume": 900000.0,
-      "sellIVolume": 12064261.0,
-      "sellNVolume": 51912584.0,
+      "pe": 6.2,
+      "buyICount": 193.0,
+      "buyNCount": 5.0,
+      "sellICount": 166.0,
+      "sellNCount": 3.0,
+      "buyIVolume": 56261518.0,
+      "buyNVolume": 1800000.0,
+      "sellIVolume": 14161518.0,
+      "sellNVolume": 43900000.0,
       "orderBook": {
         "buy": [
           {
-            "count": 667.0,
-            "volume": 147585848.0,
-            "price": 6090.0
+            "count": 862.0,
+            "volume": 189272857.0,
+            "price": 6270.0
           },
           {
             "count": 1.0,
-            "volume": 16634.0,
-            "price": 5990.0
+            "volume": 2000.0,
+            "price": 6250.0
           },
           {
             "count": 1.0,
-            "volume": 5000.0,
-            "price": 5970.0
+            "volume": 16201.0,
+            "price": 6150.0
+          },
+          {
+            "count": 2.0,
+            "volume": 223690.0,
+            "price": 6110.0
           },
           {
             "count": 1.0,
-            "volume": 50000.0,
-            "price": 5950.0
-          },
-          {
-            "count": 1.0,
-            "volume": 300000.0,
-            "price": 5930.0
+            "volume": 20000.0,
+            "price": 6100.0
           }
         ],
         "sell": [
@@ -4006,7 +3953,7 @@
       "performance": {
         "rangeLow": 2709.0,
         "rangeHigh": 6090.0,
-        "currentPrice": 6090.0,
+        "currentPrice": 6270.0,
         "rangePositionPct": 100,
         "weekPct": 13.197026022304836,
         "monthPct": 55.754475703324815,
@@ -4014,20 +3961,21 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:45:54+00:00"
+        "updatedAt": "2026-12-15T10:24:07+00:00"
       }
     },
-    "خودران": {
-      "symbol": "خودران",
+    "تکاردان": {
+      "symbol": "تکاردان",
+      "matchMethod": "ticker",
       "marketType": 1,
-      "companyName": "صندوق س صنایع مفید2-بخشی",
-      "isin": "IRT1KHOD0001",
-      "instrumentId": 67261627618765635,
-      "industry": "صندوق سرمایه‌گذاری قابل معامله",
-      "industryId": 68,
+      "companyName": "تامین سرمایه کاردان",
+      "isin": "IRO1KRDN0001",
+      "instrumentId": 52932092555708556,
+      "industry": "فعالیت‌های کمکی به نهادهای مالی واسط",
+      "industryId": 67,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:57",
+      "time": "12:29:15",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -4049,60 +3997,191 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 23137.0,
-      "priceChange": 673.0,
+      "marketPrice": 4290.0,
+      "priceChange": 120.0,
+      "dailyPct": 2.88,
+      "lastPrice": 4290.0,
+      "lastPriceChange": 120.0,
+      "lastPricePct": 2.88,
+      "firstPrice": 4290.0,
+      "yesterdayPrice": 4170.0,
+      "lowPrice": 4210.0,
+      "highPrice": 4290.0,
+      "allowedLow": 4050.0,
+      "allowedHigh": 4290.0,
+      "volume": 10924380.0,
+      "tradeCount": 443.0,
+      "tradeValue": 46857694600.0,
+      "marketValue": 214500000000000.0,
+      "sharesCount": 50000000000.0,
+      "baseVolume": 1.0,
+      "eps": 889.0,
+      "pe": 4.8,
+      "buyICount": 128.0,
+      "buyNCount": 0.0,
+      "sellICount": 224.0,
+      "sellNCount": 4.0,
+      "buyIVolume": 10924380.0,
+      "buyNVolume": 0.0,
+      "sellIVolume": 2769400.0,
+      "sellNVolume": 8154980.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 2.0,
+            "volume": 117337.0,
+            "price": 4290.0
+          },
+          {
+            "count": 2.0,
+            "volume": 107504.0,
+            "price": 4280.0
+          },
+          {
+            "count": 1.0,
+            "volume": 2000.0,
+            "price": 4250.0
+          },
+          {
+            "count": 3.0,
+            "volume": 14513.0,
+            "price": 4240.0
+          },
+          {
+            "count": 1.0,
+            "volume": 2589.0,
+            "price": 4230.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          },
+          {
+            "count": 0.0,
+            "volume": 0.0,
+            "price": 0.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 1870.0,
+        "rangeHigh": 4270.0,
+        "currentPrice": 4290.0,
+        "rangePositionPct": 100,
+        "weekPct": 8.87728459530026,
+        "monthPct": 24.850299401197606,
+        "sixMonthsPct": 102.42718446601944,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T10:24:08+00:00"
+      }
+    },
+    "خودران": {
+      "symbol": "خودران",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "صندوق س صنایع مفید2-بخشی",
+      "isin": "IRT1KHOD0001",
+      "instrumentId": 67261627618765635,
+      "industry": "صندوق سرمایه‌گذاری قابل معامله",
+      "industryId": 68,
+      "dateUpdate": null,
+      "date": null,
+      "time": "12:27:45",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 23831.0,
+      "priceChange": 694.0,
       "dailyPct": 3.0,
-      "lastPrice": 23137.0,
-      "lastPriceChange": 673.0,
+      "lastPrice": 23831.0,
+      "lastPriceChange": 694.0,
       "lastPricePct": 3.0,
-      "firstPrice": 23137.0,
-      "yesterdayPrice": 22464.0,
-      "lowPrice": 23137.0,
-      "highPrice": 23137.0,
-      "allowedLow": 21791.0,
-      "allowedHigh": 23137.0,
-      "volume": 18296132.0,
-      "tradeCount": 360.0,
-      "tradeValue": 423317606084.0,
-      "marketValue": 46274000000000.0,
+      "firstPrice": 23831.0,
+      "yesterdayPrice": 23137.0,
+      "lowPrice": 23831.0,
+      "highPrice": 23831.0,
+      "allowedLow": 22443.0,
+      "allowedHigh": 23831.0,
+      "volume": 25973923.0,
+      "tradeCount": 305.0,
+      "tradeValue": 618984559013.0,
+      "marketValue": 47662000000000.0,
       "sharesCount": 2000000000.0,
       "baseVolume": 1.0,
       "eps": null,
       "pe": null,
-      "buyICount": 42.0,
-      "buyNCount": 1.0,
-      "sellICount": 216.0,
+      "buyICount": 77.0,
+      "buyNCount": 4.0,
+      "sellICount": 163.0,
       "sellNCount": 1.0,
-      "buyIVolume": 18196132.0,
-      "buyNVolume": 100000.0,
-      "sellIVolume": 3096132.0,
-      "sellNVolume": 15200000.0,
+      "buyIVolume": 23953923.0,
+      "buyNVolume": 2020000.0,
+      "sellIVolume": 4873923.0,
+      "sellNVolume": 21100000.0,
       "orderBook": {
         "buy": [
           {
-            "count": 1717.0,
-            "volume": 31108118.0,
-            "price": 23137.0
+            "count": 1948.0,
+            "volume": 30650736.0,
+            "price": 23831.0
+          },
+          {
+            "count": 5.0,
+            "volume": 9857.0,
+            "price": 23830.0
           },
           {
             "count": 1.0,
-            "volume": 431.0,
-            "price": 23133.0
+            "volume": 8374.0,
+            "price": 23829.0
           },
           {
-            "count": 1.0,
-            "volume": 2388.0,
-            "price": 23132.0
+            "count": 3.0,
+            "volume": 10000.0,
+            "price": 23800.0
           },
           {
-            "count": 2.0,
-            "volume": 4644.0,
-            "price": 23100.0
-          },
-          {
-            "count": 2.0,
-            "volume": 1000.0,
-            "price": 23003.0
+            "count": 4.0,
+            "volume": 1080.0,
+            "price": 23600.0
           }
         ],
         "sell": [
@@ -4136,7 +4215,7 @@
       "performance": {
         "rangeLow": 9830.0,
         "rangeHigh": 23137.0,
-        "currentPrice": 23137.0,
+        "currentPrice": 23831.0,
         "rangePositionPct": 100,
         "weekPct": 7.684073350088427,
         "monthPct": 44.35363114549538,
@@ -4144,11 +4223,12 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:46:25+00:00"
+        "updatedAt": "2026-12-15T10:25:09+00:00"
       }
     },
     "کماسه": {
       "symbol": "کماسه",
+      "matchMethod": "ticker",
       "marketType": 1,
       "companyName": "تامین‌ ماسه‌ ریخته‌گری",
       "isin": "IRO1TAMI0001",
@@ -4157,7 +4237,7 @@
       "industryId": 14,
       "dateUpdate": null,
       "date": null,
-      "time": "12:29:49",
+      "time": "12:29:15",
       "state": null,
       "companyNameEn": null,
       "code12": null,
@@ -4179,60 +4259,60 @@
       "yearHigh": null,
       "monthlyAverageVolume": null,
       "assemblies": [],
-      "marketPrice": 6560.0,
+      "marketPrice": 6750.0,
       "priceChange": 190.0,
-      "dailyPct": 2.98,
-      "lastPrice": 6560.0,
+      "dailyPct": 2.9,
+      "lastPrice": 6750.0,
       "lastPriceChange": 190.0,
-      "lastPricePct": 2.98,
-      "firstPrice": 6560.0,
-      "yesterdayPrice": 6370.0,
-      "lowPrice": 6560.0,
-      "highPrice": 6560.0,
-      "allowedLow": 6180.0,
-      "allowedHigh": 6560.0,
-      "volume": 15618250.0,
-      "tradeCount": 276.0,
-      "tradeValue": 102455720000.0,
-      "marketValue": 39360000000000.0,
+      "lastPricePct": 2.9,
+      "firstPrice": 6750.0,
+      "yesterdayPrice": 6560.0,
+      "lowPrice": 6750.0,
+      "highPrice": 6750.0,
+      "allowedLow": 6370.0,
+      "allowedHigh": 6750.0,
+      "volume": 11593316.0,
+      "tradeCount": 170.0,
+      "tradeValue": 78254883000.0,
+      "marketValue": 40500000000000.0,
       "sharesCount": 6000000000.0,
       "baseVolume": 1.0,
       "eps": 205.0,
-      "pe": 32.0,
-      "buyICount": 53.0,
+      "pe": 32.9,
+      "buyICount": 42.0,
       "buyNCount": 0.0,
-      "sellICount": 148.0,
-      "sellNCount": 3.0,
-      "buyIVolume": 15618250.0,
+      "sellICount": 55.0,
+      "sellNCount": 2.0,
+      "buyIVolume": 11593316.0,
       "buyNVolume": 0.0,
-      "sellIVolume": 4078937.0,
-      "sellNVolume": 11539313.0,
+      "sellIVolume": 1194146.0,
+      "sellNVolume": 10399170.0,
       "orderBook": {
         "buy": [
           {
-            "count": 179.0,
-            "volume": 21769074.0,
+            "count": 141.0,
+            "volume": 11270617.0,
+            "price": 6750.0
+          },
+          {
+            "count": 1.0,
+            "volume": 3300.0,
+            "price": 6610.0
+          },
+          {
+            "count": 2.0,
+            "volume": 6600.0,
+            "price": 6600.0
+          },
+          {
+            "count": 1.0,
+            "volume": 4000.0,
+            "price": 6570.0
+          },
+          {
+            "count": 3.0,
+            "volume": 11843.0,
             "price": 6560.0
-          },
-          {
-            "count": 1.0,
-            "volume": 3087.0,
-            "price": 6550.0
-          },
-          {
-            "count": 1.0,
-            "volume": 7628.0,
-            "price": 6530.0
-          },
-          {
-            "count": 1.0,
-            "volume": 10000.0,
-            "price": 6460.0
-          },
-          {
-            "count": 7.0,
-            "volume": 147461.0,
-            "price": 6370.0
           }
         ],
         "sell": [
@@ -4266,7 +4346,7 @@
       "performance": {
         "rangeLow": 2255.0,
         "rangeHigh": 6560.0,
-        "currentPrice": 6560.0,
+        "currentPrice": 6750.0,
         "rangePositionPct": 100,
         "weekPct": 15.696649029982357,
         "monthPct": 26.39691714836223,
@@ -4274,137 +4354,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:46:26+00:00"
-      }
-    },
-    "فساپ": {
-      "symbol": "فساپ",
-      "marketType": 1,
-      "companyName": "سازه پوشش ماموت",
-      "isin": "IRO1MMUT0001",
-      "instrumentId": 23842604089739254,
-      "industry": "ساخت محصولات فلزی",
-      "industryId": 28,
-      "dateUpdate": null,
-      "date": null,
-      "time": "09:03:00",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 14080.0,
-      "priceChange": 410.0,
-      "dailyPct": 3.0,
-      "lastPrice": 14080.0,
-      "lastPriceChange": 410.0,
-      "lastPricePct": 3.0,
-      "firstPrice": 14080.0,
-      "yesterdayPrice": 13670.0,
-      "lowPrice": 14080.0,
-      "highPrice": 14080.0,
-      "allowedLow": 13260.0,
-      "allowedHigh": 14080.0,
-      "volume": 216856.0,
-      "tradeCount": 251.0,
-      "tradeValue": 3053332480.0,
-      "marketValue": 103769600000000.0,
-      "sharesCount": 7370000000.0,
-      "baseVolume": 1.0,
-      "eps": 1113.0,
-      "pe": 12.7,
-      "buyICount": 4.0,
-      "buyNCount": 0.0,
-      "sellICount": 248.0,
-      "sellNCount": 0.0,
-      "buyIVolume": 216856.0,
-      "buyNVolume": 0.0,
-      "sellIVolume": 216856.0,
-      "sellNVolume": 0.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 2347.0,
-            "volume": 93748430.0,
-            "price": 14080.0
-          },
-          {
-            "count": 3.0,
-            "volume": 13400.0,
-            "price": 14000.0
-          },
-          {
-            "count": 1.0,
-            "volume": 575.0,
-            "price": 13860.0
-          },
-          {
-            "count": 2.0,
-            "volume": 37000.0,
-            "price": 13700.0
-          },
-          {
-            "count": 4.0,
-            "volume": 52000.0,
-            "price": 13680.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          },
-          {
-            "count": 0.0,
-            "volume": 0.0,
-            "price": 0.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 4070.0,
-        "rangeHigh": 14080.0,
-        "currentPrice": 14080.0,
-        "rangePositionPct": 100,
-        "weekPct": 15.694330320460148,
-        "monthPct": 73.82716049382717,
-        "sixMonthsPct": null,
-        "historyCount": 75,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-14T22:47:27+00:00"
+        "updatedAt": "2026-12-15T10:25:10+00:00"
       }
     }
   }
