@@ -1,0 +1,22 @@
+{
+  "source": "ROSHA Market Data API",
+  "tested_at": "2026-12-15T13:23:49+00:00",
+  "symbol": "عیار",
+  "ins_code": "34144395039913458",
+  "endpoint": "/instruments/34144395039913458/daily",
+  "method": "GET",
+  "request_count": 1,
+  "portfolio_data_modified": false,
+  "production_price_feed_switched": false,
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "status": "daily_payload_received",
+  "top_level_fields": [
+    "ins_code",
+    "ticker",
+    "adjusted",
+    "rows"
+  ]
+}
