@@ -47,12 +47,25 @@ fatal_status = None
 for index, symbol in enumerate(symbols, start=1):
     item = {"requestedSymbol": symbol}
     try:
-        response = session.get(
-            f"{BASE_URL}/instruments",
-            params={"q": symbol, "limit": 20},
-            timeout=30,
-        )
-        item["httpStatus"] = response.status_code
+        # Respect provider throttling. Retry 429 responses using Retry-After
+        # when supplied; otherwise use increasing waits. Never retry auth/plan
+        # errors, and keep the test read-only.
+        for attempt in range(4):
+            response = session.get(
+                f"{BASE_URL}/instruments",
+                params={"q": symbol, "limit": 20},
+                timeout=30,
+            )
+            item["httpStatus"] = response.status_code
+            if response.status_code != 429 or attempt == 3:
+                break
+            retry_after = response.headers.get("Retry-After", "").strip()
+            try:
+                wait_seconds = max(1, min(int(retry_after), 300))
+            except ValueError:
+                wait_seconds = 60 * (attempt + 1)
+            print(f"HTTP 429 for {symbol}; waiting {wait_seconds}s before retry {attempt + 1}/3")
+            time.sleep(wait_seconds)
         response.raise_for_status()
         payload = response.json()
         item["response"] = payload
@@ -109,7 +122,7 @@ for index, symbol in enumerate(symbols, start=1):
         item["error"] = f"{type(exc).__name__}: {exc}"
         print(f"[{index}/{len(symbols)}] {symbol}: request/response error: {type(exc).__name__}")
     results.append(item)
-    time.sleep(0.15)
+    time.sleep(2.5)
 
 report = {
     "source": "ROSHA Market Data API",
