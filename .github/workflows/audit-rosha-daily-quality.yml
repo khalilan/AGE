@@ -1,0 +1,45 @@
+name: Audit ROSHA daily data quality (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rosha-daily-quality-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout AGE
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependency
+        run: python -m pip install --upgrade requests
+
+      - name: Run read-only ROSHA quality audit
+        env:
+          ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
+        run: python scripts/audit_rosha_daily_quality.py
+
+      - name: Upload raw data and quality summary
+        if: always() && hashFiles('artifacts/rosha_daily_quality_summary.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosha-daily-quality-audit
+          path: |
+            artifacts/rosha_daily_quality_raw.json
+            artifacts/rosha_daily_quality_summary.json
+          if-no-files-found: warn
+          retention-days: 7
