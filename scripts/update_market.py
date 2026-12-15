@@ -52,20 +52,35 @@ for symbol_type in (1, 2):
         raise RuntimeError(f"Unexpected API response for type={symbol_type}")
     market_rows.extend((row, symbol_type) for row in rows if isinstance(row, dict))
 
-# BrsApi field guide: l18 is the trading ticker; l30 is the company name.
+# Match by normalized trading ticker first; use a verified ISIN only as fallback.
+# Keep this registry limited to identifiers explicitly confirmed for AGE holdings.
 wanted = {norm(symbol): symbol for symbol in SYMBOLS}
+VERIFIED_ISINS = {
+    "شتبریز": "IRO1TBRZ0001",
+}
+wanted_by_isin = {
+    norm(isin): symbol for symbol, isin in VERIFIED_ISINS.items()
+}
 matched = {}
 
 for row, symbol_type in market_rows:
     ticker = norm(row.get("l18"))
     if not ticker:
         ticker = norm(row.get("symbol") or row.get("ticker"))
-    if ticker not in wanted:
+    isin = norm(row.get("isin"))
+
+    if ticker in wanted:
+        symbol = wanted[ticker]
+        match_method = "ticker"
+    elif isin in wanted_by_isin:
+        symbol = wanted_by_isin[isin]
+        match_method = "isin"
+    else:
         continue
 
-    symbol = wanted[ticker]
     matched[symbol] = {
         "symbol": symbol,
+        "matchMethod": match_method,
         "marketType": symbol_type,
         "companyName": row.get("l30"),
         "isin": row.get("isin"),
