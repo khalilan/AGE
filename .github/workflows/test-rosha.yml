@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test:
@@ -27,6 +27,22 @@ jobs:
         env:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
         run: python scripts/test_rosha.py
+
+
+      - name: Publish compact mapping report to repository
+        if: success()
+        run: |
+          mkdir -p reports
+          cp artifacts/rosha_instrument_summary.json reports/rosha_instrument_summary.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/rosha_instrument_summary.json
+          if git diff --cached --quiet; then
+            echo "Mapping report is unchanged."
+          else
+            git commit -m "Update ROSHA instrument mapping report"
+            git push
+          fi
 
       - name: Upload search report
         if: always()
