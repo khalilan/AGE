@@ -67,44 +67,6 @@ def discover_quote_operation(_spec=None):
         [("path", "ref", "ins_code")],
     )
 
-def discover_quote_operation(spec):
-    paths = spec.get("paths", {})
-    candidates = []
-    for path, path_item in paths.items():
-        if "quote" not in path.lower():
-            continue
-        operation = path_item.get("get")
-        if not isinstance(operation, dict):
-            continue
-        params = []
-        for raw in path_item.get("parameters", []) + operation.get("parameters", []):
-            params.append(resolve_ref(raw, spec))
-        path_names = re.findall(r"{([^}]+)}", path)
-        identifiers = []
-        for name in path_names:
-            key = name.lower().replace("-", "_")
-            if key in IDENTIFIER_FIELDS:
-                identifiers.append(("path", name, IDENTIFIER_FIELDS[key]))
-        for param in params:
-            name = str(param.get("name", ""))
-            key = name.lower().replace("-", "_")
-            if key in IDENTIFIER_FIELDS:
-                identifiers.append((param.get("in", "query"), name, IDENTIFIER_FIELDS[key]))
-        if not identifiers:
-            continue
-        # Prefer explicit instrument paths and explicit ins_code/instrument_id.
-        score = (100 if "instrument" in path.lower() else 0)
-        score += 20 if any(x[2] == "ins_code" for x in identifiers) else 0
-        score += 10 if any(x[2] == "instrument_id" for x in identifiers) else 0
-        candidates.append((score, path, operation, params, identifiers))
-    if not candidates:
-        raise RuntimeError("OpenAPI did not expose a GET quote route with a recognized instrument identifier")
-    candidates.sort(key=lambda item: item[0], reverse=True)
-    best = candidates[0]
-    if len(candidates) > 1 and candidates[0][0] == candidates[1][0] and candidates[0][1] != candidates[1][1]:
-        raise RuntimeError("OpenAPI exposes multiple equally ranked quote routes; refusing to guess")
-    return best[1], best[2], best[3], best[4]
-
 def build_request(path, operation, params, identifiers, instrument):
     url_path = path
     query = {}
