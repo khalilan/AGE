@@ -1,0 +1,858 @@
+{
+  "source": "ROSHA Market Data API",
+  "testedAt": "2026-12-15T11:16:12+00:00",
+  "requestedCount": 35,
+  "completedCount": 35,
+  "successfulRequests": 35,
+  "totalCandidates": 339,
+  "fatalHttpStatus": null,
+  "uniqueExactMatches": 33,
+  "ambiguousSymbols": [
+    "غویتا",
+    "وسرمایه"
+  ],
+  "unmatchedSymbols": [],
+  "results": [
+    {
+      "requestedSymbol": "خساپا",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "44891482026867833",
+          "ticker": "خساپا",
+          "name": "سایپا",
+          "instrument_id": "IRO1SIPA0001",
+          "isin": "IRO1SIPA0001",
+          "ticker_latin": "SIPA1",
+          "name_latin": "S*Saipa",
+          "company_name": "سایپا",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "وبملت",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "778253364357513",
+          "ticker": "وبملت",
+          "name": "بانک ملت",
+          "instrument_id": "IRO1BMLT0001",
+          "isin": "IRO1BMLT0007",
+          "ticker_latin": "BMLT1",
+          "name_latin": "S*Mellat Bank",
+          "company_name": "بانک ملت",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "سمگا",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "46741025610365786",
+          "ticker": "سمگا",
+          "name": "گروه سرمایه گذاری میراث فرهنگی",
+          "instrument_id": "IRO3IMFZ0001",
+          "isin": "IRO3IMFZ0008",
+          "ticker_latin": "IMFZ1",
+          "name_latin": "Cultur.Herit. Inv.",
+          "company_name": "گروه سرمایه گذاری میراث فرهنگی",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "شپنا",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "7745894403636165",
+          "ticker": "شپنا",
+          "name": "پالایش نفت اصفهان",
+          "instrument_id": "IRO1PNES0001",
+          "isin": "IRO1PNES0000",
+          "ticker_latin": "PNES1",
+          "name_latin": "S*Isf. Oil Ref.Co.",
+          "company_name": "پالایش نفت اصفهان",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "فملی",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "35425587644337450",
+          "ticker": "فملی",
+          "name": "ملی صنایع مس ایران",
+          "instrument_id": "IRO1MSMI0001",
+          "isin": "IRO1MSMI0000",
+          "ticker_latin": "MSMI1",
+          "name_latin": "S*I. N. C. Ind.",
+          "company_name": "ملی صنایع مس ایران",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "کماسه",
+      "httpStatus": 200,
+      "candidateCount": 5,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "67690708346979840",
+          "ticker": "کماسه",
+          "name": "تامین ماسه ریخته گری",
+          "instrument_id": "IRO1TAMI0001",
+          "isin": "IRO1TAMI0003",
+          "ticker_latin": "TAMI1",
+          "name_latin": "Sand Foundry",
+          "company_name": "تامین ماسه ریخته گری",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "تاصیکو",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "23293437377896568",
+          "ticker": "تاصیکو",
+          "name": "سرمایه گذاری صدرتامین",
+          "instrument_id": "IRO1SADR0001",
+          "isin": "IRO1SADR0004",
+          "ticker_latin": "SADR1",
+          "name_latin": "Sadr Tamin Inv.",
+          "company_name": "سرمایه گذاری صدرتامین",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "غویتا",
+      "httpStatus": 200,
+      "candidateCount": 10,
+      "exactTickerMatchCount": 3,
+      "matchStatus": "ambiguous_multiple_exact_matches",
+      "exactTickerMatches": [
+        {
+          "ins_code": "37842793167868642",
+          "ticker": "غویتا",
+          "name": "ویتانا",
+          "instrument_id": "IRO3VITZ0001",
+          "isin": "IRO3VITZ0001",
+          "ticker_latin": "VITZ1",
+          "name_latin": "Vitana",
+          "company_name": "ویتانا",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        },
+        {
+          "ins_code": "347802782032969",
+          "ticker": "غویتا",
+          "name": "ویتانا",
+          "instrument_id": "IRO1VITN0001",
+          "isin": "IRO1VITN0007",
+          "ticker_latin": "VITN1",
+          "name_latin": "Vitana",
+          "company_name": "ویتانا",
+          "active": false,
+          "market_code": "NO"
+        },
+        {
+          "ins_code": "24131253368329756",
+          "ticker": "غویتا",
+          "name": "ویتانا",
+          "instrument_id": "IRO7VITP0001",
+          "isin": "IRO7VITP0009",
+          "ticker_latin": "VITP1",
+          "name_latin": "Vitana",
+          "company_name": "ویتانا",
+          "active": false,
+          "market_code": "NO"
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "عیار",
+      "httpStatus": 200,
+      "candidateCount": 19,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "34144395039913458",
+          "ticker": "عیار",
+          "name": "صندوق طلای عیار مفید",
+          "instrument_id": "IRTKMOFD0001",
+          "isin": "IRTKMOFD0006",
+          "ticker_latin": "MOFD1",
+          "name_latin": "Ayar",
+          "company_name": "صندوق طلای عیار مفید",
+          "active": true,
+          "market_code": "NO",
+          "flow": 7
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "آلومینا",
+      "httpStatus": 200,
+      "candidateCount": 4,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "18661507395759423",
+          "ticker": "آلومینا",
+          "name": "آلومینای ایران",
+          "instrument_id": "IRO1ALMN0001",
+          "isin": "IRO1ALMN0004",
+          "ticker_latin": "ALMN1",
+          "name_latin": "Alomina Iran",
+          "company_name": "آلومینای ایران",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "فجهان",
+      "httpStatus": 200,
+      "candidateCount": 11,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "45507655586782998",
+          "ticker": "فجهان",
+          "name": "جهان فولاد سیرجان",
+          "instrument_id": "IRO3SJSZ0001",
+          "isin": "IRO3SJSZ0006",
+          "ticker_latin": "SJSZ1",
+          "name_latin": "Sirjan Jahan Steel",
+          "company_name": "جهان فولاد سیرجان",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "سیسکو",
+      "httpStatus": 200,
+      "candidateCount": 7,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "5286237676293152",
+          "ticker": "سیسکو",
+          "name": "فولاد سیرجان ایرانیان",
+          "instrument_id": "IRO1SSCO0001",
+          "isin": "IRO1SSCO0008",
+          "ticker_latin": "SSCO1",
+          "name_latin": "Sirjan Iranian Stl",
+          "company_name": "فولاد سیرجان ایرانیان",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "تکاردان",
+      "httpStatus": 200,
+      "candidateCount": 4,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "52932092555708556",
+          "ticker": "تکاردان",
+          "name": "تامین سرمایه کاردان",
+          "instrument_id": "IRO1KRDN0001",
+          "isin": "IRO1KRDN0007",
+          "ticker_latin": "KRDN1",
+          "name_latin": "Kardan Investment",
+          "company_name": "تامین سرمایه کاردان",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "داتام",
+      "httpStatus": 200,
+      "candidateCount": 5,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "68863997659126807",
+          "ticker": "داتام",
+          "name": "گروه مالی داتام",
+          "instrument_id": "IRO1DTAM0001",
+          "isin": "IRO1DTAM0008",
+          "ticker_latin": "DTAM1",
+          "name_latin": "DATAM Group",
+          "company_name": "گروه مالی داتام",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "زهلال",
+      "httpStatus": 200,
+      "candidateCount": 4,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "48636523343139021",
+          "ticker": "زهلال",
+          "name": "کشت و صنعت هلال",
+          "instrument_id": "IRO3HELZ0001",
+          "isin": "IRO3HELZ0001",
+          "ticker_latin": "HELZ1",
+          "name_latin": "HelalAgroIndustry",
+          "company_name": "کشت و صنعت هلال",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "خودران",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "67261627618765635",
+          "ticker": "خودران",
+          "name": "صندوق س صنایع مفید2-بخشی",
+          "instrument_id": "IRT1KHOD0001",
+          "isin": "IRT1KHOD0007",
+          "ticker_latin": "KHOD1",
+          "name_latin": "Khodran ETF",
+          "company_name": "صندوق س صنایع مفید2-بخشی",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "وسرمایه",
+      "httpStatus": 200,
+      "candidateCount": 5,
+      "exactTickerMatchCount": 2,
+      "matchStatus": "ambiguous_multiple_exact_matches",
+      "exactTickerMatches": [
+        {
+          "ins_code": "15770893497354321",
+          "ticker": "وسرمایه",
+          "name": "سرمایه گذاری دنیای سرمایه",
+          "instrument_id": "IRO3SRMY0001",
+          "isin": "IRO3SRMY0003",
+          "ticker_latin": "SRMY1",
+          "name_latin": "Sarmayeh Invest",
+          "company_name": "دنیای سرمایه ایرانیان",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        },
+        {
+          "ins_code": "65865502818810115",
+          "ticker": "وسرمایه",
+          "name": "سرمایه گذاری دنیای سرمایه",
+          "instrument_id": "IROTSRMY0001",
+          "isin": "IROTSRMY0009",
+          "ticker_latin": "SRMY1",
+          "name_latin": "Sarmayeh Invest",
+          "company_name": "دنیای سرمایه ایرانیان",
+          "active": false,
+          "market_code": "NO"
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "جوانه کوچک",
+      "httpStatus": 200,
+      "candidateCount": 3,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "67455383896188985",
+          "ticker": "جوانه کوچک",
+          "name": "صندوق س.جوانه کوچک گندم-سهام",
+          "instrument_id": "IRT1JVAN0001",
+          "isin": "IRT1JVAN0006",
+          "ticker_latin": "JVAN1",
+          "name_latin": "Javaneh Gandom ETF",
+          "company_name": "صندوق س.جوانه کوچک گندم-سهام",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "سیمکات",
+      "httpStatus": 200,
+      "candidateCount": 3,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "30199365830132996",
+          "ticker": "سیمکات",
+          "name": "سیم و کابل تبریز",
+          "instrument_id": "IRO3SIMC0001",
+          "isin": "IRO3SIMC0000",
+          "ticker_latin": "SIMC1",
+          "name_latin": "Simcat",
+          "company_name": "سیم و کابل تبریز",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "فپردیس",
+      "httpStatus": 200,
+      "candidateCount": 5,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "10979459081222858",
+          "ticker": "فپردیس",
+          "name": "صنعت تجارت پردیس آذربایجان",
+          "instrument_id": "IRO3PRDT0001",
+          "isin": "IRO3PRDT0004",
+          "ticker_latin": "PRDT1",
+          "name_latin": "Pardiss Teel",
+          "company_name": "صنعت تجارت پردیس آذربایجان",
+          "active": false,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "مایکت",
+      "httpStatus": 200,
+      "candidateCount": 2,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "23163370927660164",
+          "ticker": "مایکت",
+          "name": "هوشمند گستر هوتن پارس",
+          "instrument_id": "IRO5MYKT0001",
+          "isin": "IRO5MYKT0007",
+          "ticker_latin": "MYKT1",
+          "name_latin": "Myket Co.",
+          "company_name": "هوشمند گستر هوتن پارس",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "ختوسعه",
+      "httpStatus": 200,
+      "candidateCount": 2,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "57428559299738486",
+          "ticker": "ختوسعه",
+          "name": "توسعه صنعتی تراکتورسازی ایران",
+          "instrument_id": "IRO3ITMC0001",
+          "isin": "IRO3ITMC0009",
+          "ticker_latin": "ITMC1",
+          "name_latin": "Tractor Mfg.",
+          "company_name": "توسعه صنعتی تراکتورسازی ایران",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "رانیز",
+      "httpStatus": 200,
+      "candidateCount": 4,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "13386281759834677",
+          "ticker": "رانیز",
+          "name": "کارخانجات رینگ اسپرت نورنی ریز",
+          "instrument_id": "IRO3NEYZ0001",
+          "isin": "IRO3NEYZ0008",
+          "ticker_latin": "NEYZ1",
+          "name_latin": "Noor Neyriz Wheel",
+          "company_name": "رینگ اسپرت نور نی ریز",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "آب",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "52795010156899113",
+          "ticker": "آب",
+          "name": "مهندسی توسعه آب آسیا",
+          "instrument_id": "IRO3AWRZ0001",
+          "isin": "IRO3AWRZ0000",
+          "ticker_latin": "AWRZ1",
+          "name_latin": "Asia Waterco",
+          "company_name": "مهندسی توسعه آب آسیا",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "ذرت",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "66565762259123454",
+          "ticker": "ذرت",
+          "name": "زرین ذرت شاهرود",
+          "instrument_id": "IRO3ZRTZ0001",
+          "isin": "IRO3ZRTZ0006",
+          "ticker_latin": "ZRTZ1",
+          "name_latin": "Zarin Zorat",
+          "company_name": "زرین ذرت شاهرود",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "فکور",
+      "httpStatus": 200,
+      "candidateCount": 3,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "40467386864240950",
+          "ticker": "فکور",
+          "name": "مهندسی فکورصنعت تهران",
+          "instrument_id": "IRO3FSTZ0001",
+          "isin": "IRO3FSTZ0009",
+          "ticker_latin": "FSTZ1",
+          "name_latin": "Fakoor Ind Tehran",
+          "company_name": "مهندسی فکورصنعت تهران",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "خگلپا",
+      "httpStatus": 200,
+      "candidateCount": 2,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "19492025284339283",
+          "ticker": "خگلپا",
+          "name": "فنرسازی زر گلپایگان",
+          "instrument_id": "IRO5GLPA0001",
+          "isin": "IRO5GLPA0006",
+          "ticker_latin": "GLPA1",
+          "name_latin": "Golpayegan Spring",
+          "company_name": "فنرسازی زر گلپایگان",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "شتبریز",
+      "httpStatus": 200,
+      "candidateCount": 3,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "24874570116421877",
+          "ticker": "شتبریز",
+          "name": "پتروشیمی تبریز",
+          "instrument_id": "IRO1TBRZ0001",
+          "isin": "IRO1TBRZ0006",
+          "ticker_latin": "TBRZ1",
+          "name_latin": "TabrizPetro Co.",
+          "company_name": "پتروشیمی تبریز",
+          "active": false,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "لبن",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "39485921411827022",
+          "ticker": "لبن",
+          "name": "صنایع دامپروری و لبنی رضوی",
+          "instrument_id": "IRO3LABN0001",
+          "isin": "IRO3LABN0005",
+          "ticker_latin": "LABN1",
+          "name_latin": "Razavi Livestock",
+          "company_name": "صنایع دامپروری و لبنی رضوی",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "شکیمیا",
+      "httpStatus": 200,
+      "candidateCount": 3,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "57848902730525508",
+          "ticker": "شکیمیا",
+          "name": "کیمیا پلی استر قم",
+          "instrument_id": "IRO3POLQ0001",
+          "isin": "IRO3POLQ0000",
+          "ticker_latin": "POLQ1",
+          "name_latin": "KimiaPolyester Qom",
+          "company_name": "کیمیا پلی استرقم",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "فنقره",
+      "httpStatus": 200,
+      "candidateCount": 20,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "35026822153186010",
+          "ticker": "فنقره",
+          "name": "ذوب گران رنگین فلز",
+          "instrument_id": "IRO3NGRE0001",
+          "isin": "IRO3NGRE0000",
+          "ticker_latin": "NGRE1",
+          "name_latin": "Zobgarane Rangin",
+          "company_name": "ذوب گران رنگین فلز",
+          "active": true,
+          "market_code": "NO",
+          "flow": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "داروند",
+      "httpStatus": 200,
+      "candidateCount": 5,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "7740831252462823",
+          "ticker": "داروند",
+          "name": "زیست اروند فارمد",
+          "instrument_id": "IRO1DRVN0001",
+          "isin": "IRO1DRVN0004",
+          "ticker_latin": "DRVN1",
+          "name_latin": "Zist Arvand",
+          "company_name": "زیست اروند فارمد",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "زشک",
+      "httpStatus": 200,
+      "candidateCount": 5,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "4260037344198858",
+          "ticker": "زشک",
+          "name": "تولیدی حسنانو",
+          "instrument_id": "IRO1ZSHK0001",
+          "isin": "IRO1ZSHK0008",
+          "ticker_latin": "ZSHK1",
+          "name_latin": "Zoshk",
+          "company_name": "تولیدی حسنانو",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "فساپ",
+      "httpStatus": 200,
+      "candidateCount": 2,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "23842604089739254",
+          "ticker": "فساپ",
+          "name": "سازه پوشش ماموت",
+          "instrument_id": "IRO1MMUT0001",
+          "isin": "IRO1MMUT0003",
+          "ticker_latin": "MMUT1",
+          "name_latin": "Saze Mammut",
+          "company_name": "سازه پوشش ماموت",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "requestedSymbol": "کاوان",
+      "httpStatus": 200,
+      "candidateCount": 3,
+      "exactTickerMatchCount": 1,
+      "matchStatus": "unique_exact_match",
+      "exactTickerMatches": [
+        {
+          "ins_code": "29712227786531574",
+          "ticker": "کاوان",
+          "name": "مس کاوان نماد",
+          "instrument_id": "IRO1KVAN0001",
+          "isin": "IRO1KVAN0004",
+          "ticker_latin": "KVAN1",
+          "name_latin": "Meskavan namad",
+          "company_name": "مس کاوان نماد",
+          "active": true,
+          "market_code": "NO",
+          "flow": 1
+        }
+      ],
+      "error": null
+    }
+  ]
+}
