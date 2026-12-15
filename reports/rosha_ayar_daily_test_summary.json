@@ -1,6 +1,6 @@
 {
   "source": "ROSHA Market Data API",
-  "tested_at": "2026-12-15T13:23:49+00:00",
+  "tested_at": "2026-12-15T13:48:04+00:00",
   "symbol": "عیار",
   "ins_code": "34144395039913458",
   "endpoint": "/instruments/34144395039913458/daily",
@@ -18,5 +18,61 @@
     "ticker",
     "adjusted",
     "rows"
+  ],
+  "adjusted": false,
+  "row_count": 1000,
+  "row_fields": [
+    "d",
+    "open",
+    "high",
+    "low",
+    "close",
+    "last",
+    "prev_close",
+    "volume",
+    "value",
+    "trades",
+    "jdate"
+  ],
+  "sample_rows": [
+    {
+      "d": "2026-12-06",
+      "open": 698500.0,
+      "high": 707070.0,
+      "low": 696000.0,
+      "close": 701052.0,
+      "last": 704208.0,
+      "prev_close": 707610.0,
+      "volume": 74409818.0,
+      "value": 52165165111212.0,
+      "trades": 86627,
+      "jdate": "1405-09-15"
+    },
+    {
+      "d": "2026-12-13",
+      "open": 685000.0,
+      "high": 687100.0,
+      "low": 676500.0,
+      "close": 681991.0,
+      "last": 677676.0,
+      "prev_close": 680351.0,
+      "volume": 66109104.0,
+      "value": 45085815957804.0,
+      "trades": 88143,
+      "jdate": "1405-09-22"
+    },
+    {
+      "d": "2026-12-14",
+      "open": 662900.0,
+      "high": 668994.0,
+      "low": 662345.0,
+      "close": 665780.0,
+      "last": 665490.0,
+      "prev_close": 681991.0,
+      "volume": 73661382.0,
+      "value": 49042243636546.0,
+      "trades": 101412,
+      "jdate": "1405-09-23"
+    }
   ]
 }
