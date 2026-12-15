@@ -17,6 +17,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 SYMBOLS_FILE = ROOT / "data" / "portfolio_symbols.json"
 OUT = ROOT / "artifacts" / "rosha_instrument_search.json"
+SUMMARY_OUT = ROOT / "artifacts" / "rosha_instrument_summary.json"
 BASE_URL = "https://poolick.ir/v1"
 API_KEY = os.getenv("ROSHA_KEY", "").strip()
 
@@ -138,6 +139,52 @@ report = {
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+# Produce a compact, human-readable mapping report. Keep every exact match;
+# never select one automatically when a ticker has multiple candidates.
+summary_fields = (
+    "ins_code", "ticker", "name", "instrument_id", "isin",
+    "ticker_latin", "name_latin", "company_name", "active",
+    "market_code", "flow",
+)
+summary_results = []
+for item in results:
+    matches = item.get("exactTickerMatches", [])
+    compact_matches = [
+        {key: candidate.get(key) for key in summary_fields if candidate.get(key) is not None}
+        for candidate in matches
+    ]
+    count = len(compact_matches)
+    summary_results.append({
+        "requestedSymbol": item.get("requestedSymbol"),
+        "httpStatus": item.get("httpStatus"),
+        "candidateCount": item.get("candidateCount", 0),
+        "exactTickerMatchCount": count,
+        "matchStatus": (
+            "unique_exact_match" if count == 1 else
+            "ambiguous_multiple_exact_matches" if count > 1 else
+            "no_exact_match"
+        ),
+        "exactTickerMatches": compact_matches,
+        "error": item.get("error"),
+    })
+
+summary = {
+    "source": report["source"],
+    "testedAt": report["testedAt"],
+    "requestedCount": report["requestedCount"],
+    "completedCount": report["completedCount"],
+    "successfulRequests": report["successfulRequests"],
+    "totalCandidates": report["totalCandidates"],
+    "fatalHttpStatus": report["fatalHttpStatus"],
+    "uniqueExactMatches": sum(x["matchStatus"] == "unique_exact_match" for x in summary_results),
+    "ambiguousSymbols": [x["requestedSymbol"] for x in summary_results if x["matchStatus"] == "ambiguous_multiple_exact_matches"],
+    "unmatchedSymbols": [x["requestedSymbol"] for x in summary_results if x["matchStatus"] == "no_exact_match"],
+    "results": summary_results,
+}
+SUMMARY_OUT.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+print("Compact mapping summary:")
+print(json.dumps(summary, ensure_ascii=False, indent=2))
 print(
     f"ROSHA search test complete: {success_count}/{len(symbols)} successful; "
     f"{total_candidates} candidate records; report saved."
