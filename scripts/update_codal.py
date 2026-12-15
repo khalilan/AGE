@@ -60,6 +60,7 @@ def text_value(row, *keys):
 now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 announcements = {}
 failed_symbols = []
+failed_status_codes = []
 total = 0
 
 for symbol in SYMBOLS:
@@ -98,6 +99,8 @@ for symbol in SYMBOLS:
         print(f"Codal {symbol}: {len(normalized)} announcement(s)")
     except Exception as exc:
         failed_symbols.append(symbol)
+        status_code = getattr(getattr(exc, "response", None), "status_code", None)
+        failed_status_codes.append(status_code)
         old = previous.get("symbols", {}).get(symbol)
         if isinstance(old, dict):
             announcements[symbol] = {
@@ -118,6 +121,9 @@ for symbol in SYMBOLS:
 
 successful = len(SYMBOLS) - len(failed_symbols)
 if successful == 0:
+    if failed_status_codes and all(code == 402 for code in failed_status_codes):
+        print("Codal API returned HTTP 402 for every symbol (subscription/payment required). Previous codal.json was preserved; continuing workflow without fresh Codal data.")
+        raise SystemExit(0)
     raise SystemExit("Codal API failed for every symbol; previous codal.json was preserved")
 
 result = {
