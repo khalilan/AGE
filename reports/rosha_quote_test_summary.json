@@ -1,0 +1,336 @@
+{
+  "source": "ROSHA Market Data API",
+  "tested_at": "2026-12-15T12:19:33+00:00",
+  "endpoint": "/instruments/{ref}/quote",
+  "method": "GET",
+  "requested_count": 35,
+  "completed_count": 35,
+  "result_counts": {
+    "http_error": 35
+  },
+  "symbols_with_quote_payload": [],
+  "symbols_with_detected_price_fields": [],
+  "symbols_needing_price_verification": [
+    "فپردیس",
+    "شتبریز"
+  ],
+  "portfolio_data_modified": false,
+  "production_price_feed_switched": false,
+  "results": [
+    {
+      "symbol": "خساپا",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "وبملت",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "سمگا",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "شپنا",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "فملی",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "کماسه",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "تاصیکو",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "غویتا",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "عیار",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "آلومینا",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "فجهان",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "سیسکو",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "تکاردان",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "داتام",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "زهلال",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "خودران",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "وسرمایه",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "جوانه کوچک",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "سیمکات",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "فپردیس",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "needs_price_verification",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "مایکت",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "ختوسعه",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "رانیز",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "آب",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "ذرت",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "فکور",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "خگلپا",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "شتبریز",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "needs_price_verification",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "لبن",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "شکیمیا",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "فنقره",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "داروند",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "زشک",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "فساپ",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    },
+    {
+      "symbol": "کاوان",
+      "http_status": 401,
+      "result": "http_error",
+      "mapping_status": "selected_active_candidate",
+      "detected_price_fields": [],
+      "error": null,
+      "response_excerpt": "{\"detail\":\"API key is not valid.\",\"code\":\"invalid_key\"}"
+    }
+  ]
+}
