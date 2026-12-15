@@ -56,7 +56,9 @@ def resolve_ref(obj, root):
     return node
 
 def load_openapi():
-    response = requests.get(f"{BASE_URL}/openapi.json", timeout=30)
+    # The provider protects its OpenAPI document too; use the same Bearer
+    # session as quote requests. Never print or persist the API key.
+    response = session.get(f"{BASE_URL}/openapi.json", timeout=30)
     response.raise_for_status()
     return response.json()
 
