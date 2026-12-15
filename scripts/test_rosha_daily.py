@@ -61,9 +61,17 @@ try:
             result["status"] = "daily_payload_received" if payload not in (None, {}, []) else "empty_payload"
             if isinstance(payload, dict):
                 result["top_level_fields"] = list(payload.keys())[:60]
+                rows = payload.get("rows")
+                result["adjusted"] = payload.get("adjusted")
+                if isinstance(rows, list):
+                    result["row_count"] = len(rows)
+                    if rows and isinstance(rows[0], dict):
+                        result["row_fields"] = list(rows[0].keys())[:80]
+                        result["sample_rows"] = rows[-3:]
             elif isinstance(payload, list) and payload and isinstance(payload[0], dict):
-                result["row_fields"] = list(payload[0].keys())[:60]
+                result["row_fields"] = list(payload[0].keys())[:80]
                 result["row_count"] = len(payload)
+                result["sample_rows"] = payload[-3:]
         else:
             result["status"] = "http_error"
             result["response_excerpt"] = json.dumps(payload, ensure_ascii=False)[:1000]
