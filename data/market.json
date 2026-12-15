@@ -4,7 +4,7 @@
     1,
     2
   ],
-  "updatedAt": "2026-12-15T10:25:10+00:00",
+  "updatedAt": "2026-12-15T11:36:00+00:00",
   "requestedCount": 35,
   "matchedCount": 32,
   "missingSymbols": [
@@ -156,11 +156,11 @@
     ]
   },
   "ayarNAV": {
-    "navRedemption": 670167.0,
-    "navSubscription": 673224.0,
+    "navRedemption": 666475.0,
+    "navSubscription": 669515.0,
     "date": 20261215,
-    "time": 133409,
-    "updatedAt": "2026-12-15T10:06:26+00:00",
+    "time": 144802,
+    "updatedAt": "2026-12-15T11:18:31+00:00",
     "source": "TSETMC Fund API",
     "sourceUrl": "https://cdn.tsetmc.com/api/Fund/GetETFByInsCode/34144395039913458"
   },
@@ -229,8 +229,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 21.0,
-            "volume": 250447.0,
+            "count": 20.0,
+            "volume": 219349.0,
             "price": 15860.0
           },
           {
@@ -293,7 +293,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:07:27+00:00"
+        "updatedAt": "2026-12-15T11:19:02+00:00"
       }
     },
     "فملی": {
@@ -424,7 +424,138 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:07:58+00:00"
+        "updatedAt": "2026-12-15T11:19:03+00:00"
+      }
+    },
+    "عیار": {
+      "symbol": "عیار",
+      "matchMethod": "ticker",
+      "marketType": 1,
+      "companyName": "صندوق طلای عیار مفید",
+      "isin": "IRTKMOFD0001",
+      "instrumentId": 34144395039913458,
+      "industry": "صندوق سرمایه‌گذاری قابل معامله",
+      "industryId": 68,
+      "dateUpdate": null,
+      "date": null,
+      "time": "14:47:53",
+      "state": null,
+      "companyNameEn": null,
+      "code12": null,
+      "code5": null,
+      "code4": null,
+      "market": null,
+      "marketBoard": null,
+      "marketBoardId": null,
+      "marketBoardCode": null,
+      "industrySubgroup": null,
+      "industrySubgroupId": null,
+      "issuedUnits": null,
+      "freeFloatPct": null,
+      "groupPe": null,
+      "priceToSales": null,
+      "weekLow": null,
+      "weekHigh": null,
+      "yearLow": null,
+      "yearHigh": null,
+      "monthlyAverageVolume": null,
+      "assemblies": [],
+      "marketPrice": 671152.0,
+      "priceChange": 5372.0,
+      "dailyPct": 0.81,
+      "lastPrice": 669474.0,
+      "lastPriceChange": 3694.0,
+      "lastPricePct": 0.55,
+      "firstPrice": 670000.0,
+      "yesterdayPrice": 665780.0,
+      "lowPrice": 669101.0,
+      "highPrice": 672539.0,
+      "allowedLow": 599202.0,
+      "allowedHigh": 732358.0,
+      "volume": 32214004.0,
+      "tradeCount": 37861.0,
+      "tradeValue": 21620482749931.0,
+      "marketValue": 3956441040000000.0,
+      "sharesCount": 5895000000.0,
+      "baseVolume": 1.0,
+      "eps": null,
+      "pe": null,
+      "buyICount": 15343.0,
+      "buyNCount": 46.0,
+      "sellICount": 8387.0,
+      "sellNCount": 65.0,
+      "buyIVolume": 30582108.0,
+      "buyNVolume": 1509672.0,
+      "sellIVolume": 28286985.0,
+      "sellNVolume": 3804795.0,
+      "orderBook": {
+        "buy": [
+          {
+            "count": 1.0,
+            "volume": 200.0,
+            "price": 669333.0
+          },
+          {
+            "count": 3.0,
+            "volume": 6494.0,
+            "price": 669332.0
+          },
+          {
+            "count": 3.0,
+            "volume": 419.0,
+            "price": 669321.0
+          },
+          {
+            "count": 2.0,
+            "volume": 449.0,
+            "price": 669301.0
+          },
+          {
+            "count": 9.0,
+            "volume": 3055.0,
+            "price": 669300.0
+          }
+        ],
+        "sell": [
+          {
+            "count": 1.0,
+            "volume": 13302.0,
+            "price": 669382.0
+          },
+          {
+            "count": 4.0,
+            "volume": 5527.0,
+            "price": 669402.0
+          },
+          {
+            "count": 2.0,
+            "volume": 529.0,
+            "price": 669474.0
+          },
+          {
+            "count": 3.0,
+            "volume": 63692.0,
+            "price": 669500.0
+          },
+          {
+            "count": 6.0,
+            "volume": 15467.0,
+            "price": 669501.0
+          }
+        ]
+      },
+      "performance": {
+        "rangeLow": 435980.0,
+        "rangeHigh": 758991.0,
+        "currentPrice": 671152.0,
+        "rangePositionPct": 72.80618926290437,
+        "weekPct": -5.279496478106783,
+        "monthPct": 0.6980103302503871,
+        "sixMonthsPct": 34.402176985004964,
+        "historyCount": 130,
+        "asOf": "20261214",
+        "source": "TSETMC ClosingPriceDailyList",
+        "updatedAt": "2026-12-15T11:19:34+00:00"
       }
     },
     "فکور": {
@@ -507,13 +638,13 @@
           },
           {
             "count": 1.0,
-            "volume": 10000.0,
-            "price": 12300.0
-          },
-          {
-            "count": 1.0,
             "volume": 2000.0,
             "price": 12290.0
+          },
+          {
+            "count": 4.0,
+            "volume": 102222.0,
+            "price": 12270.0
           }
         ],
         "sell": [
@@ -555,7 +686,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:08:00+00:00"
+        "updatedAt": "2026-12-15T11:20:35+00:00"
       }
     },
     "وبملت": {
@@ -637,8 +768,8 @@
             "price": 1930.0
           },
           {
-            "count": 5.0,
-            "volume": 634279.0,
+            "count": 4.0,
+            "volume": 469004.0,
             "price": 1929.0
           },
           {
@@ -659,8 +790,8 @@
             "price": 1939.0
           },
           {
-            "count": 3.0,
-            "volume": 2097483.0,
+            "count": 2.0,
+            "volume": 1097483.0,
             "price": 1940.0
           },
           {
@@ -669,8 +800,8 @@
             "price": 1941.0
           },
           {
-            "count": 5.0,
-            "volume": 3340690.0,
+            "count": 3.0,
+            "volume": 1340690.0,
             "price": 1942.0
           }
         ]
@@ -686,138 +817,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:09:01+00:00"
-      }
-    },
-    "عیار": {
-      "symbol": "عیار",
-      "matchMethod": "ticker",
-      "marketType": 1,
-      "companyName": "صندوق طلای عیار مفید",
-      "isin": "IRTKMOFD0001",
-      "instrumentId": 34144395039913458,
-      "industry": "صندوق سرمایه‌گذاری قابل معامله",
-      "industryId": 68,
-      "dateUpdate": null,
-      "date": null,
-      "time": "13:36:05",
-      "state": null,
-      "companyNameEn": null,
-      "code12": null,
-      "code5": null,
-      "code4": null,
-      "market": null,
-      "marketBoard": null,
-      "marketBoardId": null,
-      "marketBoardCode": null,
-      "industrySubgroup": null,
-      "industrySubgroupId": null,
-      "issuedUnits": null,
-      "freeFloatPct": null,
-      "groupPe": null,
-      "priceToSales": null,
-      "weekLow": null,
-      "weekHigh": null,
-      "yearLow": null,
-      "yearHigh": null,
-      "monthlyAverageVolume": null,
-      "assemblies": [],
-      "marketPrice": 671262.0,
-      "priceChange": 5482.0,
-      "dailyPct": 0.82,
-      "lastPrice": 672490.0,
-      "lastPriceChange": 6710.0,
-      "lastPricePct": 1.01,
-      "firstPrice": 670000.0,
-      "yesterdayPrice": 665780.0,
-      "lowPrice": 669101.0,
-      "highPrice": 672500.0,
-      "allowedLow": 599202.0,
-      "allowedHigh": 732358.0,
-      "volume": 24638839.0,
-      "tradeCount": 25895.0,
-      "tradeValue": 16539124911310.0,
-      "marketValue": 3957089490000000.0,
-      "sharesCount": 5895000000.0,
-      "baseVolume": 1.0,
-      "eps": null,
-      "pe": null,
-      "buyICount": 9908.0,
-      "buyNCount": 27.0,
-      "sellICount": 6327.0,
-      "sellNCount": 58.0,
-      "buyIVolume": 23058783.0,
-      "buyNVolume": 608588.0,
-      "sellIVolume": 20311858.0,
-      "sellNVolume": 3355513.0,
-      "orderBook": {
-        "buy": [
-          {
-            "count": 8.0,
-            "volume": 42340.0,
-            "price": 672490.0
-          },
-          {
-            "count": 3.0,
-            "volume": 397.0,
-            "price": 672489.0
-          },
-          {
-            "count": 12.0,
-            "volume": 3719.0,
-            "price": 672488.0
-          },
-          {
-            "count": 4.0,
-            "volume": 1217.0,
-            "price": 672486.0
-          },
-          {
-            "count": 4.0,
-            "volume": 3646.0,
-            "price": 672485.0
-          }
-        ],
-        "sell": [
-          {
-            "count": 5.0,
-            "volume": 366.0,
-            "price": 672491.0
-          },
-          {
-            "count": 1.0,
-            "volume": 8.0,
-            "price": 672493.0
-          },
-          {
-            "count": 6.0,
-            "volume": 1428.0,
-            "price": 672494.0
-          },
-          {
-            "count": 12.0,
-            "volume": 7012.0,
-            "price": 672495.0
-          },
-          {
-            "count": 5.0,
-            "volume": 1342.0,
-            "price": 672497.0
-          }
-        ]
-      },
-      "performance": {
-        "rangeLow": 435980.0,
-        "rangeHigh": 758991.0,
-        "currentPrice": 671262.0,
-        "rangePositionPct": 72.84024383070545,
-        "weekPct": -5.279496478106783,
-        "monthPct": 0.6980103302503871,
-        "sixMonthsPct": 34.402176985004964,
-        "historyCount": 130,
-        "asOf": "20261214",
-        "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:10:02+00:00"
+        "updatedAt": "2026-12-15T11:21:35+00:00"
       }
     },
     "خساپا": {
@@ -895,11 +895,6 @@
           },
           {
             "count": 1.0,
-            "volume": 200000.0,
-            "price": 891.0
-          },
-          {
-            "count": 1.0,
             "volume": 10000.0,
             "price": 890.0
           },
@@ -907,6 +902,11 @@
             "count": 1.0,
             "volume": 10000.0,
             "price": 889.0
+          },
+          {
+            "count": 7.0,
+            "volume": 3956179.0,
+            "price": 888.0
           }
         ],
         "sell": [
@@ -916,8 +916,8 @@
             "price": 895.0
           },
           {
-            "count": 10.0,
-            "volume": 10308724.0,
+            "count": 9.0,
+            "volume": 10298725.0,
             "price": 896.0
           },
           {
@@ -948,7 +948,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:10:33+00:00"
+        "updatedAt": "2026-12-15T11:21:36+00:00"
       }
     },
     "تاصیکو": {
@@ -1025,8 +1025,8 @@
             "price": 39130.0
           },
           {
-            "count": 3.0,
-            "volume": 7475.0,
+            "count": 2.0,
+            "volume": 7093.0,
             "price": 39120.0
           },
           {
@@ -1079,7 +1079,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:11:04+00:00"
+        "updatedAt": "2026-12-15T11:22:37+00:00"
       }
     },
     "کاوان": {
@@ -1146,8 +1146,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 7427.0,
-            "volume": 99358892.0,
+            "count": 7319.0,
+            "volume": 97608481.0,
             "price": 56110.0
           },
           {
@@ -1210,7 +1210,7 @@
         "historyCount": 51,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:12:05+00:00"
+        "updatedAt": "2026-12-15T11:22:38+00:00"
       }
     },
     "مایکت": {
@@ -1277,8 +1277,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 2640.0,
-            "volume": 1365084.0,
+            "count": 2602.0,
+            "volume": 1353024.0,
             "price": 385800.0
           },
           {
@@ -1341,7 +1341,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:13:06+00:00"
+        "updatedAt": "2026-12-15T11:22:39+00:00"
       }
     },
     "فنقره": {
@@ -1408,8 +1408,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 621.0,
-            "volume": 4172625.0,
+            "count": 601.0,
+            "volume": 3887679.0,
             "price": 32740.0
           },
           {
@@ -1472,7 +1472,7 @@
         "historyCount": 94,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:13:38+00:00"
+        "updatedAt": "2026-12-15T11:22:39+00:00"
       }
     },
     "شکیمیا": {
@@ -1603,7 +1603,7 @@
         "historyCount": 102,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:14:09+00:00"
+        "updatedAt": "2026-12-15T11:23:40+00:00"
       }
     },
     "ختوسعه": {
@@ -1671,7 +1671,7 @@
         "buy": [
           {
             "count": 9999.0,
-            "volume": 698242336.0,
+            "volume": 682625725.0,
             "price": 6430.0
           },
           {
@@ -1734,7 +1734,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:15:10+00:00"
+        "updatedAt": "2026-12-15T11:23:41+00:00"
       }
     },
     "سیمکات": {
@@ -1822,8 +1822,8 @@
           },
           {
             "count": 1.0,
-            "volume": 500.0,
-            "price": 77050.0
+            "volume": 9143.0,
+            "price": 77030.0
           }
         ],
         "sell": [
@@ -1865,7 +1865,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:15:41+00:00"
+        "updatedAt": "2026-12-15T11:24:41+00:00"
       }
     },
     "داروند": {
@@ -1942,8 +1942,8 @@
             "price": 15420.0
           },
           {
-            "count": 2.0,
-            "volume": 18843.0,
+            "count": 1.0,
+            "volume": 3884.0,
             "price": 15410.0
           },
           {
@@ -1996,7 +1996,7 @@
         "historyCount": 88,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:16:45+00:00"
+        "updatedAt": "2026-12-15T11:25:42+00:00"
       }
     },
     "آب": {
@@ -2127,7 +2127,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:17:16+00:00"
+        "updatedAt": "2026-12-15T11:26:13+00:00"
       }
     },
     "وسرمایه": {
@@ -2204,8 +2204,8 @@
             "price": 6610.0
           },
           {
-            "count": 11.0,
-            "volume": 133242.0,
+            "count": 10.0,
+            "volume": 123242.0,
             "price": 6600.0
           },
           {
@@ -2258,7 +2258,7 @@
         "historyCount": 97,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:18:17+00:00"
+        "updatedAt": "2026-12-15T11:26:44+00:00"
       }
     },
     "لبن": {
@@ -2325,8 +2325,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 119.0,
-            "volume": 6364146.0,
+            "count": 117.0,
+            "volume": 6356146.0,
             "price": 16640.0
           },
           {
@@ -2389,7 +2389,7 @@
         "historyCount": 119,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:18:18+00:00"
+        "updatedAt": "2026-12-15T11:27:15+00:00"
       }
     },
     "آلومینا": {
@@ -2520,7 +2520,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:18:50+00:00"
+        "updatedAt": "2026-12-15T11:27:16+00:00"
       }
     },
     "ذرت": {
@@ -2614,8 +2614,8 @@
         ],
         "sell": [
           {
-            "count": 9.0,
-            "volume": 258467.0,
+            "count": 7.0,
+            "volume": 104467.0,
             "price": 11120.0
           },
           {
@@ -2624,8 +2624,8 @@
             "price": 11130.0
           },
           {
-            "count": 159.0,
-            "volume": 1273137.0,
+            "count": 158.0,
+            "volume": 1271037.0,
             "price": 11140.0
           },
           {
@@ -2651,7 +2651,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:19:52+00:00"
+        "updatedAt": "2026-12-15T11:28:17+00:00"
       }
     },
     "زشک": {
@@ -2718,8 +2718,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 188.0,
-            "volume": 869695.0,
+            "count": 184.0,
+            "volume": 840636.0,
             "price": 24510.0
           },
           {
@@ -2782,7 +2782,7 @@
         "historyCount": 82,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:19:54+00:00"
+        "updatedAt": "2026-12-15T11:28:47+00:00"
       }
     },
     "جوانه کوچک": {
@@ -2913,7 +2913,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:20:55+00:00"
+        "updatedAt": "2026-12-15T11:29:48+00:00"
       }
     },
     "داتام": {
@@ -2990,8 +2990,8 @@
             "price": 7780.0
           },
           {
-            "count": 12.0,
-            "volume": 89387.0,
+            "count": 11.0,
+            "volume": 63743.0,
             "price": 7770.0
           },
           {
@@ -3044,7 +3044,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:20:56+00:00"
+        "updatedAt": "2026-12-15T11:29:49+00:00"
       }
     },
     "سیسکو": {
@@ -3111,8 +3111,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 219.0,
-            "volume": 25027764.0,
+            "count": 215.0,
+            "volume": 24933914.0,
             "price": 7480.0
           },
           {
@@ -3175,7 +3175,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:20:58+00:00"
+        "updatedAt": "2026-12-15T11:30:52+00:00"
       }
     },
     "زهلال": {
@@ -3306,7 +3306,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:20:59+00:00"
+        "updatedAt": "2026-12-15T11:30:52+00:00"
       }
     },
     "فجهان": {
@@ -3437,7 +3437,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:22:00+00:00"
+        "updatedAt": "2026-12-15T11:31:53+00:00"
       }
     },
     "رانیز": {
@@ -3504,8 +3504,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 619.0,
-            "volume": 34432729.0,
+            "count": 583.0,
+            "volume": 31214560.0,
             "price": 20870.0
           },
           {
@@ -3568,7 +3568,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:22:01+00:00"
+        "updatedAt": "2026-12-15T11:32:54+00:00"
       }
     },
     "غویتا": {
@@ -3635,8 +3635,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 252.0,
-            "volume": 58108747.0,
+            "count": 250.0,
+            "volume": 57844347.0,
             "price": 5290.0
           },
           {
@@ -3699,7 +3699,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:23:02+00:00"
+        "updatedAt": "2026-12-15T11:32:55+00:00"
       }
     },
     "خگلپا": {
@@ -3793,8 +3793,8 @@
         ],
         "sell": [
           {
-            "count": 2309.0,
-            "volume": 31451709.0,
+            "count": 2303.0,
+            "volume": 31371169.0,
             "price": 8970.0
           },
           {
@@ -3830,7 +3830,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:23:03+00:00"
+        "updatedAt": "2026-12-15T11:33:56+00:00"
       }
     },
     "سمگا": {
@@ -3897,8 +3897,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 862.0,
-            "volume": 189272857.0,
+            "count": 850.0,
+            "volume": 187175124.0,
             "price": 6270.0
           },
           {
@@ -3961,7 +3961,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:24:07+00:00"
+        "updatedAt": "2026-12-15T11:34:57+00:00"
       }
     },
     "تکاردان": {
@@ -4092,7 +4092,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:24:08+00:00"
+        "updatedAt": "2026-12-15T11:34:58+00:00"
       }
     },
     "خودران": {
@@ -4159,8 +4159,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 1948.0,
-            "volume": 30650736.0,
+            "count": 1919.0,
+            "volume": 29890534.0,
             "price": 23831.0
           },
           {
@@ -4174,8 +4174,8 @@
             "price": 23829.0
           },
           {
-            "count": 3.0,
-            "volume": 10000.0,
+            "count": 2.0,
+            "volume": 8000.0,
             "price": 23800.0
           },
           {
@@ -4223,7 +4223,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:25:09+00:00"
+        "updatedAt": "2026-12-15T11:35:29+00:00"
       }
     },
     "کماسه": {
@@ -4290,8 +4290,8 @@
       "orderBook": {
         "buy": [
           {
-            "count": 141.0,
-            "volume": 11270617.0,
+            "count": 140.0,
+            "volume": 11269047.0,
             "price": 6750.0
           },
           {
@@ -4354,7 +4354,7 @@
         "historyCount": 130,
         "asOf": "20261214",
         "source": "TSETMC ClosingPriceDailyList",
-        "updatedAt": "2026-12-15T10:25:10+00:00"
+        "updatedAt": "2026-12-15T11:35:59+00:00"
       }
     }
   }
