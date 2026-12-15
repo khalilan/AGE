@@ -26,7 +26,7 @@ IDENTIFIER_FIELDS = {
     "instrument_id": "instrument_id",
     "instrumentid": "instrument_id",
     "isin": "isin",
-    "ref": "instrument_id",
+    "ref": "ins_code",
     "id": "instrument_id",
     "code": "ins_code",
 }
@@ -55,12 +55,17 @@ def resolve_ref(obj, root):
         node = node[part]
     return node
 
-def load_openapi():
-    # The provider protects its OpenAPI document too; use the same Bearer
-    # session as quote requests. Never print or persist the API key.
-    response = session.get(f"{BASE_URL}/openapi.json", timeout=30)
-    response.raise_for_status()
-    return response.json()
+def discover_quote_operation(_spec=None):
+    # Fixed from the provider's documented OpenAPI contract. The live
+    # OpenAPI document itself returns 401 to this account, while the
+    # instruments endpoint was verified successfully. The quote route is:
+    # GET /v1/instruments/{ref}/quote, where ref accepts TSETMC insCode.
+    return (
+        "/instruments/{ref}/quote",
+        {},
+        [],
+        [("path", "ref", "ins_code")],
+    )
 
 def discover_quote_operation(spec):
     paths = spec.get("paths", {})
@@ -165,10 +170,9 @@ def find_price_fields(value, prefix=""):
     return found[:30]
 
 try:
-    spec = load_openapi()
-    route, operation, params, identifiers = discover_quote_operation(spec)
+    route, operation, params, identifiers = discover_quote_operation()
 except Exception as exc:
-    raise SystemExit(f"Could not safely discover ROSHA quote endpoint: {type(exc).__name__}: {exc}")
+    raise SystemExit(f"Could not configure documented ROSHA quote endpoint: {type(exc).__name__}: {exc}")
 
 print(f"Discovered quote route: GET {route}")
 results = []
