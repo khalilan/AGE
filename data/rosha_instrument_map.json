@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "source": "ROSHA Market Data API",
+  "source_report": "reports/rosha_instrument_summary.json",
+  "tested_at": "2026-12-15T11:16:12+00:00",
+  "portfolio_data_modified": false,
+  "production_price_feed_switched": false,
+  "policy": "For duplicate exact ticker matches, selected the sole active candidate. Inactive unique matches are retained and flagged for price verification. Quote validation is pending.",
+  "summary": {
+    "requested_symbols": 35,
+    "mapped_symbols": 35,
+    "ambiguous_symbols_resolved": [
+      "غویتا",
+      "وسرمایه"
+    ],
+    "inactive_selected_symbols": [
+      "فپردیس",
+      "شتبریز"
+    ]
+  },
+  "instruments": {
+    "خساپا": {
+      "ins_code": "44891482026867833",
+      "instrument_id": "IRO1SIPA0001",
+      "isin": "IRO1SIPA0001",
+      "ticker_latin": "SIPA1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "وبملت": {
+      "ins_code": "778253364357513",
+      "instrument_id": "IRO1BMLT0001",
+      "isin": "IRO1BMLT0007",
+      "ticker_latin": "BMLT1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "سمگا": {
+      "ins_code": "46741025610365786",
+      "instrument_id": "IRO3IMFZ0001",
+      "isin": "IRO3IMFZ0008",
+      "ticker_latin": "IMFZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "شپنا": {
+      "ins_code": "7745894403636165",
+      "instrument_id": "IRO1PNES0001",
+      "isin": "IRO1PNES0000",
+      "ticker_latin": "PNES1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "فملی": {
+      "ins_code": "35425587644337450",
+      "instrument_id": "IRO1MSMI0001",
+      "isin": "IRO1MSMI0000",
+      "ticker_latin": "MSMI1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "کماسه": {
+      "ins_code": "67690708346979840",
+      "instrument_id": "IRO1TAMI0001",
+      "isin": "IRO1TAMI0003",
+      "ticker_latin": "TAMI1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "تاصیکو": {
+      "ins_code": "23293437377896568",
+      "instrument_id": "IRO1SADR0001",
+      "isin": "IRO1SADR0004",
+      "ticker_latin": "SADR1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "غویتا": {
+      "ins_code": "37842793167868642",
+      "instrument_id": "IRO3VITZ0001",
+      "isin": "IRO3VITZ0001",
+      "ticker_latin": "VITZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "عیار": {
+      "ins_code": "34144395039913458",
+      "instrument_id": "IRTKMOFD0001",
+      "isin": "IRTKMOFD0006",
+      "ticker_latin": "MOFD1",
+      "active": true,
+      "flow": 7,
+      "status": "selected_active_candidate"
+    },
+    "آلومینا": {
+      "ins_code": "18661507395759423",
+      "instrument_id": "IRO1ALMN0001",
+      "isin": "IRO1ALMN0004",
+      "ticker_latin": "ALMN1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "فجهان": {
+      "ins_code": "45507655586782998",
+      "instrument_id": "IRO3SJSZ0001",
+      "isin": "IRO3SJSZ0006",
+      "ticker_latin": "SJSZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "سیسکو": {
+      "ins_code": "5286237676293152",
+      "instrument_id": "IRO1SSCO0001",
+      "isin": "IRO1SSCO0008",
+      "ticker_latin": "SSCO1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "تکاردان": {
+      "ins_code": "52932092555708556",
+      "instrument_id": "IRO1KRDN0001",
+      "isin": "IRO1KRDN0007",
+      "ticker_latin": "KRDN1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "داتام": {
+      "ins_code": "68863997659126807",
+      "instrument_id": "IRO1DTAM0001",
+      "isin": "IRO1DTAM0008",
+      "ticker_latin": "DTAM1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "زهلال": {
+      "ins_code": "48636523343139021",
+      "instrument_id": "IRO3HELZ0001",
+      "isin": "IRO3HELZ0001",
+      "ticker_latin": "HELZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "خودران": {
+      "ins_code": "67261627618765635",
+      "instrument_id": "IRT1KHOD0001",
+      "isin": "IRT1KHOD0007",
+      "ticker_latin": "KHOD1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "وسرمایه": {
+      "ins_code": "15770893497354321",
+      "instrument_id": "IRO3SRMY0001",
+      "isin": "IRO3SRMY0003",
+      "ticker_latin": "SRMY1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "جوانه کوچک": {
+      "ins_code": "67455383896188985",
+      "instrument_id": "IRT1JVAN0001",
+      "isin": "IRT1JVAN0006",
+      "ticker_latin": "JVAN1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "سیمکات": {
+      "ins_code": "30199365830132996",
+      "instrument_id": "IRO3SIMC0001",
+      "isin": "IRO3SIMC0000",
+      "ticker_latin": "SIMC1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "فپردیس": {
+      "ins_code": "10979459081222858",
+      "instrument_id": "IRO3PRDT0001",
+      "isin": "IRO3PRDT0004",
+      "ticker_latin": "PRDT1",
+      "active": false,
+      "flow": 2,
+      "status": "needs_price_verification"
+    },
+    "مایکت": {
+      "ins_code": "23163370927660164",
+      "instrument_id": "IRO5MYKT0001",
+      "isin": "IRO5MYKT0007",
+      "ticker_latin": "MYKT1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "ختوسعه": {
+      "ins_code": "57428559299738486",
+      "instrument_id": "IRO3ITMC0001",
+      "isin": "IRO3ITMC0009",
+      "ticker_latin": "ITMC1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "رانیز": {
+      "ins_code": "13386281759834677",
+      "instrument_id": "IRO3NEYZ0001",
+      "isin": "IRO3NEYZ0008",
+      "ticker_latin": "NEYZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "آب": {
+      "ins_code": "52795010156899113",
+      "instrument_id": "IRO3AWRZ0001",
+      "isin": "IRO3AWRZ0000",
+      "ticker_latin": "AWRZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "ذرت": {
+      "ins_code": "66565762259123454",
+      "instrument_id": "IRO3ZRTZ0001",
+      "isin": "IRO3ZRTZ0006",
+      "ticker_latin": "ZRTZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "فکور": {
+      "ins_code": "40467386864240950",
+      "instrument_id": "IRO3FSTZ0001",
+      "isin": "IRO3FSTZ0009",
+      "ticker_latin": "FSTZ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "خگلپا": {
+      "ins_code": "19492025284339283",
+      "instrument_id": "IRO5GLPA0001",
+      "isin": "IRO5GLPA0006",
+      "ticker_latin": "GLPA1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "شتبریز": {
+      "ins_code": "24874570116421877",
+      "instrument_id": "IRO1TBRZ0001",
+      "isin": "IRO1TBRZ0006",
+      "ticker_latin": "TBRZ1",
+      "active": false,
+      "flow": 1,
+      "status": "needs_price_verification"
+    },
+    "لبن": {
+      "ins_code": "39485921411827022",
+      "instrument_id": "IRO3LABN0001",
+      "isin": "IRO3LABN0005",
+      "ticker_latin": "LABN1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "شکیمیا": {
+      "ins_code": "57848902730525508",
+      "instrument_id": "IRO3POLQ0001",
+      "isin": "IRO3POLQ0000",
+      "ticker_latin": "POLQ1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "فنقره": {
+      "ins_code": "35026822153186010",
+      "instrument_id": "IRO3NGRE0001",
+      "isin": "IRO3NGRE0000",
+      "ticker_latin": "NGRE1",
+      "active": true,
+      "flow": 2,
+      "status": "selected_active_candidate"
+    },
+    "داروند": {
+      "ins_code": "7740831252462823",
+      "instrument_id": "IRO1DRVN0001",
+      "isin": "IRO1DRVN0004",
+      "ticker_latin": "DRVN1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "زشک": {
+      "ins_code": "4260037344198858",
+      "instrument_id": "IRO1ZSHK0001",
+      "isin": "IRO1ZSHK0008",
+      "ticker_latin": "ZSHK1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "فساپ": {
+      "ins_code": "23842604089739254",
+      "instrument_id": "IRO1MMUT0001",
+      "isin": "IRO1MMUT0003",
+      "ticker_latin": "MMUT1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    },
+    "کاوان": {
+      "ins_code": "29712227786531574",
+      "instrument_id": "IRO1KVAN0001",
+      "isin": "IRO1KVAN0004",
+      "ticker_latin": "KVAN1",
+      "active": true,
+      "flow": 1,
+      "status": "selected_active_candidate"
+    }
+  },
+  "alternatives": {
+    "غویتا": [
+      {
+        "ins_code": "37842793167868642",
+        "instrument_id": "IRO3VITZ0001",
+        "isin": "IRO3VITZ0001",
+        "active": true
+      },
+      {
+        "ins_code": "347802782032969",
+        "instrument_id": "IRO1VITN0001",
+        "isin": "IRO1VITN0007",
+        "active": false
+      },
+      {
+        "ins_code": "24131253368329756",
+        "instrument_id": "IRO7VITP0001",
+        "isin": "IRO7VITP0009",
+        "active": false
+      }
+    ],
+    "وسرمایه": [
+      {
+        "ins_code": "15770893497354321",
+        "instrument_id": "IRO3SRMY0001",
+        "isin": "IRO3SRMY0003",
+        "active": true
+      },
+      {
+        "ins_code": "65865502818810115",
+        "instrument_id": "IROTSRMY0001",
+        "isin": "IROTSRMY0009",
+        "active": false
+      }
+    ]
+  }
+}
