@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only quality audit of ROSHA daily history for AGE's mapped instruments."""
 import json
+import math
 import os
 import time
 from datetime import datetime, timezone
@@ -17,160 +18,308 @@ SUMMARY_OUT = OUT_DIR / "rosha_daily_quality_summary.json"
 BASE_URL = "https://poolick.ir/v1"
 API_KEY = os.getenv("ROSHA_KEY", "").strip()
 DELAY_SECONDS = 7
+
 REQUIRED_FIELDS = {
     "d", "open", "high", "low", "close", "last",
     "prev_close", "volume", "value", "trades", "jdate"
 }
+PRICE_FIELDS = ("open", "high", "low", "close", "last")
+CORE_PRICE_FIELDS = ("close", "last", "prev_close")
+NUMERIC_FIELDS = (*PRICE_FIELDS, "prev_close", "volume", "value", "trades")
 
-if not API_KEY:
-    raise SystemExit("Missing ROSHA_KEY repository secret")
-if not MAP_FILE.exists():
-    raise SystemExit("ROSHA instrument mapping file is missing")
 
-mapping = json.loads(MAP_FILE.read_text(encoding="utf-8"))
-instruments = mapping.get("instruments", {})
-if not instruments:
-    raise SystemExit("No mapped instruments found")
+def missing(value):
+    return value is None or value == ""
 
-session = requests.Session()
-session.headers.update({
-    "Authorization": f"Bearer {API_KEY}",
-    "Accept": "application/json",
-    "User-Agent": "AGE-ROSHA-Daily-Quality-Audit/1.0",
-})
 
-raw_results = []
-summary_results = []
-started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-for index, (symbol, instrument) in enumerate(instruments.items()):
-    if index:
-        time.sleep(DELAY_SECONDS)
-
-    ins_code = str(instrument.get("ins_code", "")).strip()
-    item = {
-        "symbol": symbol,
-        "ins_code": ins_code,
-        "mapping_active": instrument.get("active"),
-        "mapping_status": instrument.get("status"),
-        "endpoint": f"/instruments/{quote(ins_code, safe='')}/daily" if ins_code else None,
-        "tested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "http_status": None,
-        "status": "not_tested",
-        "row_count": 0,
-        "missing_fields": [],
-        "invalid_price_rows": 0,
-        "latest_date": None,
-        "latest_jdate": None,
-        "history_note": "row_count_is_informational; no minimum history threshold is applied",
-    }
-
-    if not ins_code:
-        item["status"] = "missing_instrument_code"
-        raw_results.append({"audit": item, "payload": None})
-        summary_results.append(item)
-        continue
-
+def number(value):
+    if missing(value):
+        return None
     try:
-        response = session.get(BASE_URL + item["endpoint"], timeout=30)
-        item["http_status"] = response.status_code
-        if response.status_code != 200:
-            item["status"] = "http_error"
-            item["response_excerpt"] = response.text[:500]
-            payload = None
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    return result if math.isfinite(result) else None
+
+
+def audit_rows(rows):
+    """Treat null intraday prices on zero-trade days as informational."""
+    q = {
+        "row_count": len(rows),
+        "schema_missing_fields": [],
+        "null_field_counts": {},
+        "no_trade_rows": 0,
+        "no_trade_rows_with_null_intraday_prices": 0,
+        "traded_rows": 0,
+        "traded_rows_with_missing_prices": 0,
+        "critical_missing_value_rows": 0,
+        "invalid_numeric_rows": 0,
+        "invalid_high_low_rows": 0,
+        "close_outside_high_low_rows": 0,
+        "last_outside_high_low_rows": 0,
+        "invalid_date_rows": 0,
+        "duplicate_date_rows": 0,
+        "review_examples": {
+            "traded_rows_with_missing_prices": [],
+            "invalid_numeric_values": [],
+            "high_below_low": [],
+            "close_outside_high_low": [],
+            "last_outside_high_low": [],
+        },
+    }
+    dates = set()
+    absent_schema = set()
+
+    def example(kind, value):
+        if len(q["review_examples"][kind]) < 5:
+            q["review_examples"][kind].append(value)
+
+    for idx, row in enumerate(rows):
+        if not isinstance(row, dict):
+            q["critical_missing_value_rows"] += 1
+            continue
+
+        absent_schema.update(REQUIRED_FIELDS - set(row))
+        for field in REQUIRED_FIELDS:
+            if missing(row.get(field)):
+                q["null_field_counts"][field] = q["null_field_counts"].get(field, 0) + 1
+
+        day = str(row.get("d") or "")
+        try:
+            datetime.strptime(day, "%Y-%m-%d")
+            if day in dates:
+                q["duplicate_date_rows"] += 1
+            dates.add(day)
+        except (TypeError, ValueError):
+            q["invalid_date_rows"] += 1
+
+        volume, trades = number(row.get("volume")), number(row.get("trades"))
+        no_trade = volume == 0 and trades == 0
+        missing_prices = [f for f in PRICE_FIELDS if missing(row.get(f))]
+        if no_trade:
+            q["no_trade_rows"] += 1
+            if any(f in missing_prices for f in ("open", "high", "low")):
+                q["no_trade_rows_with_null_intraday_prices"] += 1
+        else:
+            q["traded_rows"] += 1
+            if missing_prices:
+                q["traded_rows_with_missing_prices"] += 1
+                example("traded_rows_with_missing_prices", {
+                    "row_index": idx, "date": day, "missing": missing_prices
+                })
+
+        if (any(missing(row.get(f)) for f in CORE_PRICE_FIELDS)
+                or missing(row.get("volume")) or missing(row.get("trades"))):
+            q["critical_missing_value_rows"] += 1
+
+        bad_fields = []
+        for field in NUMERIC_FIELDS:
+            value = row.get(field)
+            if missing(value):
+                continue
+            parsed = number(value)
+            if parsed is None or parsed < 0:
+                bad_fields.append(field)
+        if bad_fields:
+            q["invalid_numeric_rows"] += 1
+            example("invalid_numeric_values", {
+                "row_index": idx, "date": day, "fields": bad_fields
+            })
+
+        low, high = number(row.get("low")), number(row.get("high"))
+        close, last = number(row.get("close")), number(row.get("last"))
+        if low is not None and high is not None and high < low:
+            q["invalid_high_low_rows"] += 1
+            example("high_below_low", {
+                "row_index": idx, "date": day, "low": low, "high": high
+            })
+        elif low is not None and high is not None:
+            # Review-only: official close/last may differ from the intraday H/L range.
+            if close is not None and not low <= close <= high:
+                q["close_outside_high_low_rows"] += 1
+                example("close_outside_high_low", {
+                    "row_index": idx, "date": day,
+                    "low": low, "high": high, "close": close
+                })
+            if last is not None and not low <= last <= high:
+                q["last_outside_high_low_rows"] += 1
+                example("last_outside_high_low", {
+                    "row_index": idx, "date": day,
+                    "low": low, "high": high, "last": last
+                })
+
+    q["schema_missing_fields"] = sorted(absent_schema)
+    return q
+
+
+def main():
+    if not API_KEY:
+        raise SystemExit("Missing ROSHA_KEY repository secret")
+    if not MAP_FILE.exists():
+        raise SystemExit("ROSHA instrument mapping file is missing")
+
+    mapping = json.loads(MAP_FILE.read_text(encoding="utf-8"))
+    instruments = mapping.get("instruments", {})
+    if not instruments:
+        raise SystemExit("No mapped instruments found")
+
+    session = requests.Session()
+    session.headers.update({
+        "Authorization": f"Bearer {API_KEY}",
+        "Accept": "application/json",
+        "User-Agent": "AGE-ROSHA-Daily-Quality-Audit/2.0",
+    })
+
+    raw_results, summaries = [], []
+    started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    for index, (symbol, instrument) in enumerate(instruments.items()):
+        if index:
+            time.sleep(DELAY_SECONDS)
+        code = str(instrument.get("ins_code", "")).strip()
+        item = {
+            "symbol": symbol,
+            "ins_code": code,
+            "mapping_active": instrument.get("active"),
+            "mapping_status": instrument.get("status"),
+            "endpoint": f"/instruments/{quote(code, safe='')}/daily" if code else None,
+            "tested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "http_status": None,
+            "status": "not_tested",
+            "row_count": 0,
+            "latest_date": None,
+            "latest_jdate": None,
+            "history_note": "row_count_is_informational; no minimum history threshold is applied",
+        }
+        payload = None
+
+        if not code:
+            item["status"] = "missing_instrument_code"
         else:
             try:
-                payload = response.json()
-            except ValueError:
-                payload = None
-                item["status"] = "invalid_json"
-
-            if isinstance(payload, dict):
-                rows = payload.get("rows")
-                item["adjusted"] = payload.get("adjusted")
-            elif isinstance(payload, list):
-                rows = payload
-                item["adjusted"] = None
-            else:
-                rows = None
-
-            if item["status"] != "invalid_json":
-                if not isinstance(rows, list) or not rows:
-                    item["status"] = "empty_or_unrecognized_payload"
-                    rows = []
+                response = session.get(BASE_URL + item["endpoint"], timeout=30)
+                item["http_status"] = response.status_code
+                if response.status_code != 200:
+                    item["status"] = "http_error"
+                    item["response_excerpt"] = response.text[:500]
                 else:
-                    item["row_count"] = len(rows)
-                    first_row = next((r for r in rows if isinstance(r, dict)), {})
-                    fields = set(first_row)
-                    item["missing_fields"] = sorted(REQUIRED_FIELDS - fields)
-                    valid_dates = []
-                    for row in rows:
-                        if not isinstance(row, dict):
-                            item["invalid_price_rows"] += 1
-                            continue
-                        try:
-                            day = str(row.get("d", ""))
-                            datetime.strptime(day, "%Y-%m-%d")
-                            valid_dates.append((day, row.get("jdate")))
-                        except (TypeError, ValueError):
-                            pass
-                        try:
-                            low = float(row["low"])
-                            high = float(row["high"])
-                            values = [float(row[k]) for k in ("open", "high", "low", "close", "last")]
-                            if any(v < 0 for v in values) or high < low:
-                                item["invalid_price_rows"] += 1
-                        except (KeyError, TypeError, ValueError):
-                            item["invalid_price_rows"] += 1
+                    try:
+                        payload = response.json()
+                    except ValueError:
+                        item["status"] = "invalid_json"
 
-                    if valid_dates:
-                        latest = max(valid_dates, key=lambda x: x[0])
-                        item["latest_date"], item["latest_jdate"] = latest
-                    if item["missing_fields"] or item["invalid_price_rows"]:
-                        item["status"] = "payload_received_with_quality_warnings"
+                    if isinstance(payload, dict):
+                        rows = payload.get("rows")
+                        item["adjusted"] = payload.get("adjusted")
+                        ticker, response_code = payload.get("ticker"), payload.get("ins_code")
+                        item["response_ticker"] = ticker
+                        item["response_ins_code"] = str(response_code) if response_code is not None else None
+                        item["ticker_matches_requested"] = ticker == symbol
+                        item["ins_code_matches_requested"] = (
+                            str(response_code) == code if response_code is not None else None
+                        )
+                    elif isinstance(payload, list):
+                        rows = payload
+                        item["adjusted"] = None
                     else:
-                        item["status"] = "daily_payload_received"
+                        rows = None
+
+                    if item["status"] != "invalid_json":
+                        if not isinstance(rows, list) or not rows:
+                            item["status"] = "empty_or_unrecognized_payload"
+                        else:
+                            item.update(audit_rows(rows))
+                            valid_dates = []
+                            for row in rows:
+                                if isinstance(row, dict):
+                                    try:
+                                        d = str(row.get("d", ""))
+                                        datetime.strptime(d, "%Y-%m-%d")
+                                        valid_dates.append((d, row.get("jdate")))
+                                    except (TypeError, ValueError):
+                                        pass
+                            if valid_dates:
+                                item["latest_date"], item["latest_jdate"] = max(valid_dates)
+
+                            mismatch = (
+                                item.get("ticker_matches_requested") is False
+                                or item.get("ins_code_matches_requested") is False
+                            )
+                            has_quality_errors = any((
+                                item["schema_missing_fields"],
+                                item["critical_missing_value_rows"],
+                                item["traded_rows_with_missing_prices"],
+                                item["invalid_numeric_rows"],
+                                item["invalid_high_low_rows"],
+                                item["invalid_date_rows"],
+                                item["duplicate_date_rows"],
+                            ))
+                            if mismatch:
+                                item["status"] = "payload_received_mapping_mismatch"
+                            elif has_quality_errors:
+                                item["status"] = "payload_received_with_quality_warnings"
+                            else:
+                                item["status"] = "daily_payload_received"
+
+            except requests.RequestException as exc:
+                item["status"] = "request_error"
+                item["error"] = type(exc).__name__
 
         raw_results.append({"audit": item, "payload": payload})
-    except requests.RequestException as exc:
-        item["status"] = "request_error"
-        item["error"] = type(exc).__name__
-        raw_results.append({"audit": item, "payload": None})
+        summaries.append(item)
+        print(json.dumps(item, ensure_ascii=False))
 
-    summary_results.append(item)
-    print(json.dumps(item, ensure_ascii=False))
+    finished_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    successful = sum(
+        x["http_status"] == 200 and x["status"] in {
+            "daily_payload_received", "payload_received_with_quality_warnings"
+        } for x in summaries
+    )
+    aggregate_fields = (
+        "row_count", "no_trade_rows", "no_trade_rows_with_null_intraday_prices",
+        "traded_rows", "traded_rows_with_missing_prices", "critical_missing_value_rows",
+        "invalid_numeric_rows", "invalid_high_low_rows", "close_outside_high_low_rows",
+        "last_outside_high_low_rows", "invalid_date_rows", "duplicate_date_rows",
+    )
+    aggregate = {
+        key: sum(x.get(key, 0) for x in summaries)
+        for key in aggregate_fields
+    }
+    summary = {
+        "source": "ROSHA Market Data API",
+        "audit_version": "2.0",
+        "started_at": started_at,
+        "finished_at": finished_at,
+        "requested_symbols": len(instruments),
+        "http_200_symbols": sum(x["http_status"] == 200 for x in summaries),
+        "payload_received_symbols": successful,
+        "clean_schema_symbols": sum(x["status"] == "daily_payload_received" for x in summaries),
+        "failed_symbols": len(instruments) - successful,
+        "mapping_review_symbols": [x["symbol"] for x in summaries if x.get("mapping_active") is False],
+        "aggregate_quality": aggregate,
+        "interpretation_policy": {
+            "no_trade_days": "Null open/high/low on a zero-volume and zero-trade day are informational, not errors.",
+            "traded_days": "Missing open/high/low/close/last on a day with activity is a quality warning.",
+            "close_and_last_vs_high_low": "Out-of-range close/last is review-only and is not automatically classified as invalid.",
+            "history": "No minimum row-count threshold; short histories are informational and may reflect recent IPO/listing dates.",
+            "prices": "Daily unadjusted data remains in source units (rial); close is official closing price and last is last traded price.",
+        },
+        "portfolio_data_modified": False,
+        "production_price_feed_switched": False,
+        "supabase_modified": False,
+        "results": summaries,
+    }
 
-finished_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-success_count = sum(x["http_status"] == 200 and x["status"] in {
-    "daily_payload_received", "payload_received_with_quality_warnings"
-} for x in summary_results)
-clean_count = sum(x["status"] == "daily_payload_received" for x in summary_results)
-mapping_review = [x["symbol"] for x in summary_results if x.get("mapping_active") is False]
-summary = {
-    "source": "ROSHA Market Data API",
-    "started_at": started_at,
-    "finished_at": finished_at,
-    "requested_symbols": len(instruments),
-    "http_200_symbols": sum(x["http_status"] == 200 for x in summary_results),
-    "payload_received_symbols": success_count,
-    "clean_schema_symbols": clean_count,
-    "failed_symbols": len(instruments) - success_count,
-    "mapping_review_symbols": mapping_review,
-    "history_policy": "No minimum row-count threshold; short histories are informational and may reflect recent IPO/listing dates.",
-    "price_policy": "Daily unadjusted data remains in source units (rial); close is official closing price and last is last traded price.",
-    "portfolio_data_modified": False,
-    "production_price_feed_switched": False,
-    "supabase_modified": False,
-    "results": summary_results,
-}
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    RAW_OUT.write_text(json.dumps({
+        "summary": summary, "results": raw_results
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    SUMMARY_OUT.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
 
-OUT_DIR.mkdir(parents=True, exist_ok=True)
-RAW_OUT.write_text(json.dumps({
-    "summary": summary,
-    "results": raw_results,
-}, ensure_ascii=False, indent=2), encoding="utf-8")
-SUMMARY_OUT.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-print(json.dumps(summary, ensure_ascii=False, indent=2))
+    if successful != len(instruments):
+        raise SystemExit("One or more daily-history requests did not return a usable payload")
 
-if success_count != len(instruments):
-    raise SystemExit("One or more daily-history requests did not return a usable payload")
+
+if __name__ == "__main__":
+    main()
