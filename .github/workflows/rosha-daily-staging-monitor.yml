@@ -1,0 +1,48 @@
+name: ROSHA daily staging monitor (read-only)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Sunday to Thursday, after the Tehran market session.
+    - cron: "30 11 * * 0-4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rosha-daily-staging-monitor
+  cancel-in-progress: false
+
+jobs:
+  staging-monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout AGE
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependency
+        run: python -m pip install --upgrade requests
+
+      - name: Run isolated ROSHA staging monitor
+        env:
+          ROSHA_KEY: \${{ secrets.ROSHA_KEY }}
+        run: python scripts/monitor_rosha_daily_staging.py
+
+      - name: Upload staging results
+        if: always() && hashFiles('artifacts/rosha_daily_staging_summary.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosha-daily-staging-monitor
+          path: |
+            artifacts/rosha_daily_staging_raw.json
+            artifacts/rosha_daily_staging_summary.json
+          if-no-files-found: warn
+          retention-days: 30
