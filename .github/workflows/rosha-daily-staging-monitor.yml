@@ -33,7 +33,7 @@ jobs:
 
       - name: Run isolated ROSHA staging monitor
         env:
-          ROSHA_KEY: \${{ secrets.ROSHA_KEY }}
+          ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
         run: python scripts/monitor_rosha_daily_staging.py
 
       - name: Upload staging results
