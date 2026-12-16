@@ -40,7 +40,10 @@ jobs:
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
         run: python scripts/update_market.py
+      - name: Validate market feed scripts
+        run: python -m py_compile scripts/update_market.py scripts/update_rosha_market.py scripts/audit_rosha_daily_quality.py
       - name: Fetch ROSHA daily market snapshot
+        continue-on-error: true
         env:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
         run: python scripts/update_rosha_market.py
