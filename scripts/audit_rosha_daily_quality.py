@@ -517,7 +517,13 @@ def main():
     }
     summary = {
         "source": "ROSHA Market Data API",
-        "audit_version": "2.1",
+        "audit_version": "2.2",
+        "execution_context": {
+            "github_ref": os.getenv("GITHUB_REF"),
+            "github_sha": os.getenv("GITHUB_SHA"),
+            "github_run_id": os.getenv("GITHUB_RUN_ID"),
+            "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+        },
         "request_policy": {
             "minimum_interval_seconds": MIN_REQUEST_INTERVAL_SECONDS,
             "max_retries": MAX_RETRIES,
@@ -542,6 +548,8 @@ def main():
             "source_unavailable_symbols": [x["symbol"] for x in summaries if x.get("tsetmc_cross_check", {}).get("status") == "source_unavailable"],
         },
         "mapping_review_symbols": [x["symbol"] for x in summaries if x.get("mapping_active") is False],
+        "exactly_1000_row_symbols": [x["symbol"] for x in summaries if x.get("row_count") == 1000],
+        "row_count_1000_interpretation": "Potential response-size ceiling only; not proof of truncation without documented pagination or date-range comparison.",
         "aggregate_quality": aggregate,
         "interpretation_policy": {
             "no_trade_days": "Null open/high/low on a zero-volume and zero-trade day are informational, not errors.",
