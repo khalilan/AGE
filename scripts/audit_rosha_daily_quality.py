@@ -100,6 +100,135 @@ def get_with_retry(session, url, timeout=30):
     return last_response, MAX_RETRIES, waits
 
 
+def fetch_tsetmc_history(session, ins_code):
+    """Fetch an independent TSETMC daily-history series for targeted cross-checks."""
+    url = (
+        "https://cdn.tsetmc.com/api/ClosingPrice/"
+        f"GetClosingPriceDailyList/{quote(str(ins_code), safe='')}/0"
+    )
+    response = session.get(url, timeout=30)
+    response.raise_for_status()
+    payload = response.json()
+    records = payload.get("closingPriceDaily") if isinstance(payload, dict) else None
+    if not isinstance(records, list):
+        raise ValueError("TSETMC response has no closingPriceDaily list")
+    by_date = {}
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        raw_date = str(row.get("dEven") or "")
+        try:
+            day = datetime.strptime(raw_date, "%Y%m%d").strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+        by_date[day] = row
+    return records, by_date
+
+
+def compare_with_tsetmc(symbol, ins_code, rosha_rows, session):
+    """Compare only suspicious ROSHA dates; never replace or normalize ROSHA values."""
+    targets = []
+    for row in rosha_rows:
+        if not isinstance(row, dict):
+            continue
+        day = str(row.get("d") or "")
+        if not day:
+            continue
+        volume, trades = number(row.get("volume")), number(row.get("trades"))
+        traded = (volume or 0) > 0 or (trades or 0) > 0
+        missing_prices = [field for field in PRICE_FIELDS if missing(row.get(field))]
+        low, high = number(row.get("low")), number(row.get("high"))
+        last = number(row.get("last"))
+        last_outside = (
+            low is not None and high is not None and last is not None
+            and not low <= last <= high
+        )
+        if traded and (missing_prices or last_outside):
+            targets.append((day, row, missing_prices, last_outside))
+
+    if not targets:
+        return {
+            "status": "not_needed",
+            "target_dates": 0,
+            "verified_dates": 0,
+            "mismatched_dates": 0,
+            "missing_tsetmc_dates": 0,
+            "comparisons": [],
+        }
+
+    try:
+        records, by_date = fetch_tsetmc_history(session, ins_code)
+    except (requests.RequestException, ValueError, TypeError) as exc:
+        return {
+            "status": "source_unavailable",
+            "error": f"{type(exc).__name__}: {exc}",
+            "target_dates": len(targets),
+            "verified_dates": 0,
+            "mismatched_dates": 0,
+            "missing_tsetmc_dates": 0,
+            "comparisons": [],
+        }
+
+    field_map = {
+        "open": "priceFirst",
+        "high": "priceMax",
+        "low": "priceMin",
+        "close": "pClosing",
+        "last": "pDrCotVal",
+        "prev_close": "priceYesterday",
+        "volume": "qTotTran5J",
+        "value": "qTotCap",
+        "trades": "zTotTran",
+    }
+    comparisons = []
+    for day, rosha, missing_prices, last_outside in targets:
+        tse = by_date.get(day)
+        if tse is None:
+            comparisons.append({
+                "date": day,
+                "status": "date_not_found_in_tsetmc",
+                "rosha_missing_fields": missing_prices,
+                "rosha_last_outside_high_low": last_outside,
+            })
+            continue
+        mismatches, matches = {}, []
+        for rosha_field, tse_field in field_map.items():
+            rv = number(rosha.get(rosha_field))
+            tv = number(tse.get(tse_field))
+            if rv is None and tv is None:
+                continue
+            if rv is not None and tv is not None and rv == tv:
+                matches.append(rosha_field)
+            else:
+                mismatches[rosha_field] = {
+                    "rosha": rv,
+                    "tsetmc": tv,
+                    "tsetmc_field": tse_field,
+                }
+        comparisons.append({
+            "date": day,
+            "status": "matched" if not mismatches else "field_mismatch",
+            "rosha_missing_fields": missing_prices,
+            "rosha_last_outside_high_low": last_outside,
+            "matched_fields": matches,
+            "mismatches": mismatches,
+        })
+
+    verified = sum(x["status"] == "matched" for x in comparisons)
+    mismatched = sum(x["status"] == "field_mismatch" for x in comparisons)
+    missing_dates = sum(x["status"] == "date_not_found_in_tsetmc" for x in comparisons)
+    return {
+        "status": "completed",
+        "tsetmc_record_count": len(records),
+        "target_dates": len(targets),
+        "verified_dates": verified,
+        "mismatched_dates": mismatched,
+        "missing_tsetmc_dates": missing_dates,
+        "comparisons": comparisons,
+        "interpretation": "Cross-source comparison only; ROSHA values are never overwritten.",
+    }
+
+
 def audit_rows(rows):
     """Treat null intraday prices on zero-trade days as informational."""
     q = {
@@ -348,6 +477,17 @@ def main():
                 item["status"] = "request_error"
                 item["error"] = type(exc).__name__
 
+        if isinstance(payload, dict):
+            rosha_rows_for_compare = payload.get("rows")
+        elif isinstance(payload, list):
+            rosha_rows_for_compare = payload
+        else:
+            rosha_rows_for_compare = None
+        if item.get("http_status") == 200 and isinstance(rosha_rows_for_compare, list):
+            item["tsetmc_cross_check"] = compare_with_tsetmc(
+                symbol, code, rosha_rows_for_compare, session
+            )
+
         raw_results.append({"audit": item, "payload": payload})
         summaries.append(item)
         print(json.dumps(item, ensure_ascii=False))
@@ -387,6 +527,14 @@ def main():
         "payload_received_symbols": successful,
         "clean_schema_symbols": sum(x["status"] == "daily_payload_received" for x in summaries),
         "failed_symbols": len(instruments) - successful,
+        "tsetmc_cross_check": {
+            "symbols_checked": sum("tsetmc_cross_check" in x for x in summaries),
+            "target_dates": sum(x.get("tsetmc_cross_check", {}).get("target_dates", 0) for x in summaries),
+            "verified_dates": sum(x.get("tsetmc_cross_check", {}).get("verified_dates", 0) for x in summaries),
+            "mismatched_dates": sum(x.get("tsetmc_cross_check", {}).get("mismatched_dates", 0) for x in summaries),
+            "missing_tsetmc_dates": sum(x.get("tsetmc_cross_check", {}).get("missing_tsetmc_dates", 0) for x in summaries),
+            "source_unavailable_symbols": [x["symbol"] for x in summaries if x.get("tsetmc_cross_check", {}).get("status") == "source_unavailable"],
+        },
         "mapping_review_symbols": [x["symbol"] for x in summaries if x.get("mapping_active") is False],
         "aggregate_quality": aggregate,
         "interpretation_policy": {
