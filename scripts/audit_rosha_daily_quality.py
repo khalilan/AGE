@@ -126,7 +126,7 @@ def fetch_tsetmc_history(tsetmc_session, ins_code):
             if response_format == "legacy":
                 response = tsetmc_session.get(
                     url,
-                    params={"i": encoded_code, "Top": 999999, "A": 0},
+                    params={"i": str(ins_code), "Top": 999999, "A": 0},
                     timeout=15,
                 )
             else:
