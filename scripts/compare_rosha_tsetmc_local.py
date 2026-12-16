@@ -11,7 +11,6 @@ import argparse
 import csv
 import json
 import math
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -244,7 +243,9 @@ def main():
                 for field, values in day.get("mismatches", {}).items():
                     writer.writerow({
                         "symbol": symbol_result.get("symbol"), "date": day.get("date"),
-                        "status": "mismatch", "field": field, **values,
+                        "status": "mismatch", "field": field,
+                        "rosha": values.get("rosha"), "tsetmc": values.get("tsetmc"),
+                        "difference": values.get("difference"),
                     })
                 for values in day.get("missing_values", []):
                     writer.writerow({
