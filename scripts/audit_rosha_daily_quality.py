@@ -17,7 +17,10 @@ RAW_OUT = OUT_DIR / "rosha_daily_quality_raw.json"
 SUMMARY_OUT = OUT_DIR / "rosha_daily_quality_summary.json"
 BASE_URL = "https://poolick.ir/v1"
 API_KEY = os.getenv("ROSHA_KEY", "").strip()
-DELAY_SECONDS = 7
+MIN_REQUEST_INTERVAL_SECONDS = 8.0
+MAX_RETRIES = 3
+RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504}
+_last_request_at = 0.0
 
 REQUIRED_FIELDS = {
     "d", "open", "high", "low", "close", "last",
@@ -40,6 +43,61 @@ def number(value):
     except (TypeError, ValueError):
         return None
     return result if math.isfinite(result) else None
+
+
+def wait_for_request_slot():
+    """Keep all attempts, including retries, below the provider's 10/minute limit."""
+    global _last_request_at
+    now = time.monotonic()
+    remaining = MIN_REQUEST_INTERVAL_SECONDS - (now - _last_request_at)
+    if remaining > 0:
+        time.sleep(remaining)
+    _last_request_at = time.monotonic()
+
+
+def retry_after_seconds(response, fallback):
+    """Honor Retry-After as seconds or an HTTP date; otherwise use backoff."""
+    value = response.headers.get("Retry-After", "").strip()
+    if value:
+        try:
+            return max(0.0, float(value))
+        except ValueError:
+            try:
+                retry_at = datetime.strptime(
+                    value, "%a, %d %b %Y %H:%M:%S GMT"
+                ).replace(tzinfo=timezone.utc)
+                return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except ValueError:
+                pass
+    return fallback
+
+
+def get_with_retry(session, url, timeout=30):
+    """Retry rate-limit and transient server errors without increasing request rate."""
+    waits = []
+    last_response = None
+    for attempt in range(MAX_RETRIES + 1):
+        wait_for_request_slot()
+        try:
+            response = session.get(url, timeout=timeout)
+        except requests.RequestException:
+            if attempt >= MAX_RETRIES:
+                raise
+            delay = 15.0 * (2 ** attempt)
+            waits.append(delay)
+            time.sleep(delay)
+            continue
+
+        last_response = response
+        if response.status_code not in RETRYABLE_HTTP_STATUSES or attempt >= MAX_RETRIES:
+            return response, attempt, waits
+
+        fallback = (60.0 * (2 ** attempt)) if response.status_code == 429 else (15.0 * (2 ** attempt))
+        delay = retry_after_seconds(response, fallback)
+        waits.append(delay)
+        time.sleep(delay)
+
+    return last_response, MAX_RETRIES, waits
 
 
 def audit_rows(rows):
@@ -174,8 +232,6 @@ def main():
     started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     for index, (symbol, instrument) in enumerate(instruments.items()):
-        if index:
-            time.sleep(DELAY_SECONDS)
         code = str(instrument.get("ins_code", "")).strip()
         item = {
             "symbol": symbol,
@@ -197,8 +253,12 @@ def main():
             item["status"] = "missing_instrument_code"
         else:
             try:
-                response = session.get(BASE_URL + item["endpoint"], timeout=30)
+                response, retry_count, retry_waits = get_with_retry(
+                    session, BASE_URL + item["endpoint"], timeout=30
+                )
                 item["http_status"] = response.status_code
+                item["retry_count"] = retry_count
+                item["retry_wait_seconds"] = sum(retry_waits)
                 if response.status_code != 200:
                     item["status"] = "http_error"
                     item["response_excerpt"] = response.text[:500]
@@ -287,7 +347,13 @@ def main():
     }
     summary = {
         "source": "ROSHA Market Data API",
-        "audit_version": "2.0",
+        "audit_version": "2.1",
+        "request_policy": {
+            "minimum_interval_seconds": MIN_REQUEST_INTERVAL_SECONDS,
+            "max_retries": MAX_RETRIES,
+            "retryable_http_statuses": sorted(RETRYABLE_HTTP_STATUSES),
+            "rate_limit": "Retry-After is honored; otherwise HTTP 429 uses 60s, 120s, then 240s backoff.",
+        },
         "started_at": started_at,
         "finished_at": finished_at,
         "requested_symbols": len(instruments),
