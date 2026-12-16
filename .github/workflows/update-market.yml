@@ -49,14 +49,17 @@ jobs:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
         run: python scripts/update_rosha_market.py
       - name: Fetch Codal announcements for portfolio symbols
+        continue-on-error: true
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
         run: python scripts/update_codal.py
       - name: Fetch major shareholders for portfolio symbols
+        continue-on-error: true
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
         run: python scripts/update_shareholders.py
       - name: Fetch ETF issue and redemption NAV data
+        continue-on-error: true
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
         run: python scripts/update_nav.py
