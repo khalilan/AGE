@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Read-only local comparison of ROSHA daily rows against TSETMC history.
+
+Usage:
+  python scripts/compare_rosha_tsetmc_local.py --raw path\\to\\rosha_daily_quality_raw.json
+
+Only the three diagnostic instruments are queried by default. No API keys are used,
+and no repository, portfolio, Supabase, or production data is modified.
+"""
+import argparse
+import csv
+import json
+import math
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_MAP = ROOT / "data" / "rosha_instrument_map.json"
+DEFAULT_OUT = ROOT / "artifacts" / "local_rosha_tsetmc_comparison.json"
+DEFAULT_CSV = ROOT / "artifacts" / "local_rosha_tsetmc_comparison.csv"
+TARGET_SYMBOLS = ("عیار", "فجهان", "تکاردان")
+FIELD_MAP = {
+    "open": "priceFirst",
+    "high": "priceMax",
+    "low": "priceMin",
+    "close": "pClosing",
+    "last": "pDrCotVal",
+    "prev_close": "priceYesterday",
+    "volume": "qTotTran5J",
+    "value": "qTotCap",
+    "trades": "zTotTran",
+}
+
+
+def as_number(value):
+    if value is None or value == "":
+        return None
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    return result if math.isfinite(result) else None
+
+
+def normalize_date(value):
+    raw = str(value or "").strip()
+    for fmt in ("%Y-%m-%d", "%Y%m%d"):
+        try:
+            return datetime.strptime(raw, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    return None
+
+
+def extract_rosha_payloads(document):
+    """Support the audit artifact's results/raw_results list and direct list form."""
+    if isinstance(document, list):
+        items = document
+    elif isinstance(document, dict):
+        items = document.get("results")
+        if not isinstance(items, list):
+            items = document.get("raw_results")
+        if not isinstance(items, list):
+            items = document.get("symbols")
+        if not isinstance(items, list):
+            raise ValueError("Raw JSON has no results/raw_results/symbols list")
+    else:
+        raise ValueError("Unsupported ROSHA raw JSON root")
+
+    found = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        audit = item.get("audit") if isinstance(item.get("audit"), dict) else item
+        symbol = audit.get("symbol")
+        payload = item.get("payload")
+        if payload is None and isinstance(item.get("data"), (dict, list)):
+            payload = item["data"]
+        if isinstance(payload, dict):
+            rows = payload.get("rows")
+        elif isinstance(payload, list):
+            rows = payload
+        else:
+            rows = item.get("rows")
+        if symbol and isinstance(rows, list):
+            found[str(symbol)] = rows
+    return found
+
+
+def fetch_tsetmc(ins_code, timeout):
+    url = (
+        "https://cdn.tsetmc.com/api/ClosingPrice/"
+        f"GetClosingPriceDailyList/{ins_code}/0"
+    )
+    request = Request(url, headers={
+        "Accept": "application/json",
+        "User-Agent": "AGE-Local-ROSHA-TSETMC-Comparison/1.0",
+    })
+    with urlopen(request, timeout=timeout) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status}")
+        payload = json.loads(response.read().decode("utf-8-sig"))
+    rows = payload.get("closingPriceDaily") if isinstance(payload, dict) else None
+    if not isinstance(rows, list):
+        raise ValueError("TSETMC response has no closingPriceDaily list")
+    by_date = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        day = normalize_date(row.get("dEven"))
+        if day:
+            by_date[day] = row
+    return len(rows), by_date, url
+
+
+def compare_symbol(symbol, ins_code, rosha_rows, timeout):
+    rosha_by_date = {}
+    for row in rosha_rows:
+        if isinstance(row, dict):
+            day = normalize_date(row.get("d"))
+            if day:
+                rosha_by_date[day] = row
+
+    try:
+        tsetmc_count, tsetmc_by_date, endpoint = fetch_tsetmc(ins_code, timeout)
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError) as exc:
+        return {
+            "symbol": symbol,
+            "ins_code": ins_code,
+            "status": "tsetmc_unavailable",
+            "error": f"{type(exc).__name__}: {exc}",
+            "rosha_rows_with_valid_dates": len(rosha_by_date),
+            "comparisons": [],
+        }
+
+    common_dates = sorted(set(rosha_by_date) & set(tsetmc_by_date))
+    comparisons = []
+    for day in common_dates:
+        rr, tr = rosha_by_date[day], tsetmc_by_date[day]
+        matched, mismatches, missing = [], {}, []
+        for rf, tf in FIELD_MAP.items():
+            rv, tv = as_number(rr.get(rf)), as_number(tr.get(tf))
+            if rv is None and tv is None:
+                continue
+            if rv is not None and tv is not None and math.isclose(rv, tv, rel_tol=0.0, abs_tol=0.0):
+                matched.append(rf)
+            elif rv is None or tv is None:
+                missing.append({"field": rf, "rosha": rv, "tsetmc": tv, "tsetmc_field": tf})
+            else:
+                mismatches[rf] = {"rosha": rv, "tsetmc": tv, "difference": rv - tv, "tsetmc_field": tf}
+        comparisons.append({
+            "date": day,
+            "status": "matched" if not mismatches and not missing else "field_mismatch_or_missing",
+            "matched_fields": matched,
+            "mismatches": mismatches,
+            "missing_values": missing,
+        })
+
+    mismatch_days = sum(x["status"] != "matched" for x in comparisons)
+    return {
+        "symbol": symbol,
+        "ins_code": ins_code,
+        "status": "completed",
+        "tsetmc_endpoint": endpoint,
+        "tsetmc_row_count": tsetmc_count,
+        "rosha_rows_with_valid_dates": len(rosha_by_date),
+        "overlapping_dates": len(common_dates),
+        "fully_matched_dates": len(comparisons) - mismatch_days,
+        "dates_with_differences_or_missing_values": mismatch_days,
+        "rosha_only_dates": sorted(set(rosha_by_date) - set(tsetmc_by_date)),
+        "tsetmc_only_dates": sorted(set(tsetmc_by_date) - set(rosha_by_date)),
+        "comparisons": comparisons,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--raw", required=True, help="Path to rosha_daily_quality_raw.json from the audit artifact")
+    parser.add_argument("--map", default=str(DEFAULT_MAP), help="Path to data/rosha_instrument_map.json")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="JSON output path")
+    parser.add_argument("--csv", default=str(DEFAULT_CSV), help="CSV output path")
+    parser.add_argument("--timeout", type=int, default=30, help="Per-symbol HTTP timeout in seconds")
+    parser.add_argument("--symbols", nargs="*", default=list(TARGET_SYMBOLS), help="Symbols to compare")
+    args = parser.parse_args()
+
+    raw_path, map_path = Path(args.raw), Path(args.map)
+    if not raw_path.is_file():
+        raise SystemExit(f"ROSHA raw file not found: {raw_path}")
+    if not map_path.is_file():
+        raise SystemExit(f"Instrument map not found: {map_path}")
+
+    raw_document = json.loads(raw_path.read_text(encoding="utf-8-sig"))
+    mapping = json.loads(map_path.read_text(encoding="utf-8-sig"))
+    instruments = mapping.get("instruments", {})
+    rosha_data = extract_rosha_payloads(raw_document)
+
+    results = []
+    for index, symbol in enumerate(args.symbols):
+        instrument = instruments.get(symbol) or {}
+        ins_code = str(instrument.get("ins_code") or "").strip()
+        if not ins_code:
+            results.append({"symbol": symbol, "status": "missing_instrument_code", "comparisons": []})
+            continue
+        rows = rosha_data.get(symbol)
+        if rows is None:
+            results.append({"symbol": symbol, "ins_code": ins_code,
+                            "status": "symbol_missing_from_rosha_raw_artifact", "comparisons": []})
+            continue
+        result = compare_symbol(symbol, ins_code, rows, args.timeout)
+        results.append(result)
+        print(f"{symbol}: {result['status']}; overlapping dates={result.get('overlapping_dates', 0)}")
+        if index < len(args.symbols) - 1:
+            time.sleep(1)
+
+    output = {
+        "report": "Local read-only ROSHA vs TSETMC historical comparison",
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source_note": "ROSHA rows come from the supplied GitHub Actions audit artifact; TSETMC history is fetched live.",
+        "symbols": results,
+        "safety": {
+            "api_keys_used": False,
+            "portfolio_data_modified": False,
+            "supabase_modified": False,
+            "production_price_feed_switched": False,
+            "rosha_values_overwritten": False,
+        },
+    }
+    out_path, csv_path = Path(args.out), Path(args.csv)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    with csv_path.open("w", newline="", encoding="utf-8-sig") as handle:
+        writer = csv.DictWriter(handle, fieldnames=[
+            "symbol", "date", "status", "field", "rosha", "tsetmc", "difference"
+        ])
+        writer.writeheader()
+        for symbol_result in results:
+            for day in symbol_result.get("comparisons", []):
+                for field, values in day.get("mismatches", {}).items():
+                    writer.writerow({
+                        "symbol": symbol_result.get("symbol"), "date": day.get("date"),
+                        "status": "mismatch", "field": field, **values,
+                    })
+                for values in day.get("missing_values", []):
+                    writer.writerow({
+                        "symbol": symbol_result.get("symbol"), "date": day.get("date"),
+                        "status": "missing", "field": values.get("field"),
+                        "rosha": values.get("rosha"), "tsetmc": values.get("tsetmc"),
+                    })
+    print(f"JSON report: {out_path}")
+    print(f"CSV differences: {csv_path}")
+    print("Read-only run complete; portfolio/Supabase/production data were not changed.")
+
+
+if __name__ == "__main__":
+    main()
