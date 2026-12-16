@@ -18,7 +18,7 @@ jobs:
       - name: Checkout AGE
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
