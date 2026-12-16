@@ -101,30 +101,87 @@ def get_with_retry(session, url, timeout=30):
 
 
 def fetch_tsetmc_history(tsetmc_session, ins_code):
-    """Fetch an independent TSETMC daily-history series for targeted cross-checks."""
-    url = (
-        "https://cdn.tsetmc.com/api/ClosingPrice/"
-        f"GetClosingPriceDailyList/{quote(str(ins_code), safe='')}/0"
-    )
-    # Use a separate unauthenticated session: never forward the ROSHA Bearer token
-    # to the independent TSETMC host.
-    response = tsetmc_session.get(url, timeout=30)
-    response.raise_for_status()
-    payload = response.json()
-    records = payload.get("closingPriceDaily") if isinstance(payload, dict) else None
-    if not isinstance(records, list):
-        raise ValueError("TSETMC response has no closingPriceDaily list")
-    by_date = {}
-    for row in records:
-        if not isinstance(row, dict):
-            continue
-        raw_date = str(row.get("dEven") or "")
+    """Fetch TSETMC history with read-only endpoint fallbacks; never send ROSHA auth."""
+    encoded_code = quote(str(ins_code), safe="")
+    candidates = [
+        (
+            "https",
+            f"https://cdn.tsetmc.com/api/ClosingPrice/GetClosingPriceDailyList/{encoded_code}/0",
+            "json",
+        ),
+        (
+            "http",
+            f"http://cdn.tsetmc.com/api/ClosingPrice/GetClosingPriceDailyList/{encoded_code}/0",
+            "json",
+        ),
+        (
+            "legacy",
+            "http://old.tsetmc.com/tsev2/data/InstTradeHistory.aspx",
+            "legacy",
+        ),
+    ]
+    errors = []
+    for endpoint_name, url, response_format in candidates:
         try:
-            day = datetime.strptime(raw_date, "%Y%m%d").strftime("%Y-%m-%d")
-        except ValueError:
-            continue
-        by_date[day] = row
-    return records, by_date
+            if response_format == "legacy":
+                response = tsetmc_session.get(
+                    url,
+                    params={"i": encoded_code, "Top": 999999, "A": 0},
+                    timeout=15,
+                )
+            else:
+                response = tsetmc_session.get(url, timeout=15)
+            response.raise_for_status()
+            if response_format == "json":
+                payload = response.json()
+                records = payload.get("closingPriceDaily") if isinstance(payload, dict) else None
+                if not isinstance(records, list):
+                    raise ValueError("TSETMC response has no closingPriceDaily list")
+            else:
+                records = []
+                for raw_line in response.text.split(";"):
+                    raw_line = raw_line.strip()
+                    if not raw_line:
+                        continue
+                    fields = raw_line.split("@")
+                    if len(fields) != 10:
+                        continue
+                    day, high, low, close, last, open_price, yesterday, value, volume, trades = fields
+                    try:
+                        records.append({
+                            "dEven": int(day),
+                            "priceMax": float(high),
+                            "priceMin": float(low),
+                            "pClosing": float(close),
+                            "pDrCotVal": float(last),
+                            "priceFirst": float(open_price),
+                            "priceYesterday": float(yesterday),
+                            "qTotCap": float(value),
+                            "qTotTran5J": float(volume),
+                            "zTotTran": float(trades),
+                        })
+                    except (TypeError, ValueError):
+                        continue
+                if not records:
+                    raise ValueError("Legacy TSETMC response contained no parseable history rows")
+
+            by_date = {}
+            for row in records:
+                if not isinstance(row, dict):
+                    continue
+                raw_date = str(row.get("dEven") or "")
+                try:
+                    day = datetime.strptime(raw_date, "%Y%m%d").strftime("%Y-%m-%d")
+                except ValueError:
+                    continue
+                by_date[day] = row
+            if not by_date:
+                raise ValueError("TSETMC response contained no valid trading dates")
+            return records, by_date, endpoint_name
+        except (requests.RequestException, ValueError, TypeError) as exc:
+            errors.append(f"{endpoint_name}: {type(exc).__name__}: {exc}")
+
+    raise requests.RequestException("All TSETMC endpoint variants failed: " + " | ".join(errors))
 
 
 def compare_with_tsetmc(symbol, ins_code, rosha_rows, tsetmc_session):
@@ -159,7 +216,7 @@ def compare_with_tsetmc(symbol, ins_code, rosha_rows, tsetmc_session):
         }
 
     try:
-        records, by_date = fetch_tsetmc_history(tsetmc_session, ins_code)
+        records, by_date, endpoint_used = fetch_tsetmc_history(tsetmc_session, ins_code)
     except (requests.RequestException, ValueError, TypeError) as exc:
         return {
             "status": "source_unavailable",
@@ -222,6 +279,7 @@ def compare_with_tsetmc(symbol, ins_code, rosha_rows, tsetmc_session):
     return {
         "status": "completed",
         "tsetmc_record_count": len(records),
+        "tsetmc_endpoint_used": endpoint_used,
         "target_dates": len(targets),
         "verified_dates": verified,
         "mismatched_dates": mismatched,
