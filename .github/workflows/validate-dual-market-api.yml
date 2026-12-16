@@ -44,7 +44,7 @@ jobs:
           for html in ("index.html", "detail.html"):
               source = Path(html).read_text(encoding="utf-8")
               scripts = re.findall(
-                  r'<script\\b(?![^>]*\\bsrc=)[^>]*>(.*?)</script>',
+                  r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>',
                   source,
                   flags=re.IGNORECASE | re.DOTALL,
               )
