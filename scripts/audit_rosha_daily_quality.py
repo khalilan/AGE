@@ -17,8 +17,8 @@ RAW_OUT = OUT_DIR / "rosha_daily_quality_raw.json"
 SUMMARY_OUT = OUT_DIR / "rosha_daily_quality_summary.json"
 BASE_URL = "https://poolick.ir/v1"
 API_KEY = os.getenv("ROSHA_KEY", "").strip()
-MIN_REQUEST_INTERVAL_SECONDS = 8.0
-MAX_RETRIES = 3
+MIN_REQUEST_INTERVAL_SECONDS = max(12.0, float(os.getenv("ROSHA_MIN_REQUEST_INTERVAL_SECONDS", "12")))
+MAX_RETRIES = 4
 RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504}
 _last_request_at = 0.0
 
@@ -92,7 +92,7 @@ def get_with_retry(session, url, timeout=30):
         if response.status_code not in RETRYABLE_HTTP_STATUSES or attempt >= MAX_RETRIES:
             return response, attempt, waits
 
-        fallback = (60.0 * (2 ** attempt)) if response.status_code == 429 else (15.0 * (2 ** attempt))
+        fallback = (90.0 * (2 ** attempt)) if response.status_code == 429 else (20.0 * (2 ** attempt))
         delay = retry_after_seconds(response, fallback)
         waits.append(delay)
         time.sleep(delay)
@@ -100,13 +100,15 @@ def get_with_retry(session, url, timeout=30):
     return last_response, MAX_RETRIES, waits
 
 
-def fetch_tsetmc_history(session, ins_code):
+def fetch_tsetmc_history(tsetmc_session, ins_code):
     """Fetch an independent TSETMC daily-history series for targeted cross-checks."""
     url = (
         "https://cdn.tsetmc.com/api/ClosingPrice/"
         f"GetClosingPriceDailyList/{quote(str(ins_code), safe='')}/0"
     )
-    response = session.get(url, timeout=30)
+    # Use a separate unauthenticated session: never forward the ROSHA Bearer token
+    # to the independent TSETMC host.
+    response = tsetmc_session.get(url, timeout=30)
     response.raise_for_status()
     payload = response.json()
     records = payload.get("closingPriceDaily") if isinstance(payload, dict) else None
@@ -125,7 +127,7 @@ def fetch_tsetmc_history(session, ins_code):
     return records, by_date
 
 
-def compare_with_tsetmc(symbol, ins_code, rosha_rows, session):
+def compare_with_tsetmc(symbol, ins_code, rosha_rows, tsetmc_session):
     """Compare only suspicious ROSHA dates; never replace or normalize ROSHA values."""
     targets = []
     for row in rosha_rows:
@@ -157,7 +159,7 @@ def compare_with_tsetmc(symbol, ins_code, rosha_rows, session):
         }
 
     try:
-        records, by_date = fetch_tsetmc_history(session, ins_code)
+        records, by_date = fetch_tsetmc_history(tsetmc_session, ins_code)
     except (requests.RequestException, ValueError, TypeError) as exc:
         return {
             "status": "source_unavailable",
@@ -374,6 +376,8 @@ def main():
         raise SystemExit("No mapped instruments found")
 
     session = requests.Session()
+    tsetmc_session = requests.Session()  # Deliberately has no ROSHA Authorization header.
+    tsetmc_session.headers.update({"Accept": "application/json", "User-Agent": "AGE-ROSHA-TSETMC-CrossCheck/1.0"})
     session.headers.update({
         "Authorization": f"Bearer {API_KEY}",
         "Accept": "application/json",
@@ -485,7 +489,7 @@ def main():
             rosha_rows_for_compare = None
         if item.get("http_status") == 200 and isinstance(rosha_rows_for_compare, list):
             item["tsetmc_cross_check"] = compare_with_tsetmc(
-                symbol, code, rosha_rows_for_compare, session
+                symbol, code, rosha_rows_for_compare, tsetmc_session
             )
 
         raw_results.append({"audit": item, "payload": payload})
@@ -518,7 +522,7 @@ def main():
             "minimum_interval_seconds": MIN_REQUEST_INTERVAL_SECONDS,
             "max_retries": MAX_RETRIES,
             "retryable_http_statuses": sorted(RETRYABLE_HTTP_STATUSES),
-            "rate_limit": "Retry-After is honored; otherwise HTTP 429 uses 60s, 120s, then 240s backoff.",
+            "rate_limit": "At least 12 seconds between all ROSHA attempts (5 requests/minute maximum); Retry-After is honored; otherwise HTTP 429 uses 90s, 180s, 360s, then 720s backoff.",
         },
         "started_at": started_at,
         "finished_at": finished_at,
@@ -528,7 +532,9 @@ def main():
         "clean_schema_symbols": sum(x["status"] == "daily_payload_received" for x in summaries),
         "failed_symbols": len(instruments) - successful,
         "tsetmc_cross_check": {
-            "symbols_checked": sum(x.get("tsetmc_cross_check", {}).get("target_dates", 0) > 0 for x in summaries),
+            "symbols_with_targets": sum(x.get("tsetmc_cross_check", {}).get("target_dates", 0) > 0 for x in summaries),
+            "symbols_checked": sum(x.get("tsetmc_cross_check", {}).get("status") == "completed" for x in summaries),
+            "symbols_with_source_unavailable": sum(x.get("tsetmc_cross_check", {}).get("status") == "source_unavailable" for x in summaries),
             "target_dates": sum(x.get("tsetmc_cross_check", {}).get("target_dates", 0) for x in summaries),
             "verified_dates": sum(x.get("tsetmc_cross_check", {}).get("verified_dates", 0) for x in summaries),
             "mismatched_dates": sum(x.get("tsetmc_cross_check", {}).get("mismatched_dates", 0) for x in summaries),
