@@ -114,6 +114,9 @@ def audit_rows(rows):
         "invalid_numeric_rows": 0,
         "invalid_high_low_rows": 0,
         "close_outside_high_low_rows": 0,
+        "close_outside_high_low_within_prev_close_vwap_envelope_rows": 0,
+        "close_outside_high_low_outside_prev_close_vwap_envelope_rows": 0,
+        "close_outside_high_low_vwap_envelope_unavailable_rows": 0,
         "last_outside_high_low_rows": 0,
         "invalid_date_rows": 0,
         "duplicate_date_rows": 0,
@@ -122,6 +125,7 @@ def audit_rows(rows):
             "invalid_numeric_values": [],
             "high_below_low": [],
             "close_outside_high_low": [],
+            "close_outside_high_low_outside_prev_close_vwap_envelope": [],
             "last_outside_high_low": [],
         },
     }
@@ -199,6 +203,25 @@ def audit_rows(rows):
                     "row_index": idx, "date": day,
                     "low": low, "high": high, "close": close
                 })
+                # Diagnostic only: an official close can reflect the previous
+                # close/base-volume calculation rather than the raw trade range.
+                # The API does not expose enough inputs here to validate that formula.
+                previous_close = number(row.get("prev_close"))
+                traded_value = number(row.get("value"))
+                traded_volume = number(row.get("volume"))
+                if previous_close is None or traded_value is None or traded_volume is None or traded_volume <= 0:
+                    q["close_outside_high_low_vwap_envelope_unavailable_rows"] += 1
+                else:
+                    vwap = traded_value / traded_volume
+                    if min(previous_close, vwap) <= close <= max(previous_close, vwap):
+                        q["close_outside_high_low_within_prev_close_vwap_envelope_rows"] += 1
+                    else:
+                        q["close_outside_high_low_outside_prev_close_vwap_envelope_rows"] += 1
+                        example("close_outside_high_low_outside_prev_close_vwap_envelope", {
+                            "row_index": idx, "date": day,
+                            "previous_close": previous_close, "vwap": vwap,
+                            "low": low, "high": high, "close": close
+                        })
             if last is not None and not low <= last <= high:
                 q["last_outside_high_low_rows"] += 1
                 example("last_outside_high_low", {
@@ -339,6 +362,9 @@ def main():
         "row_count", "no_trade_rows", "no_trade_rows_with_null_intraday_prices",
         "traded_rows", "traded_rows_with_missing_prices", "critical_missing_value_rows",
         "invalid_numeric_rows", "invalid_high_low_rows", "close_outside_high_low_rows",
+        "close_outside_high_low_within_prev_close_vwap_envelope_rows",
+        "close_outside_high_low_outside_prev_close_vwap_envelope_rows",
+        "close_outside_high_low_vwap_envelope_unavailable_rows",
         "last_outside_high_low_rows", "invalid_date_rows", "duplicate_date_rows",
     )
     aggregate = {
@@ -366,7 +392,7 @@ def main():
         "interpretation_policy": {
             "no_trade_days": "Null open/high/low on a zero-volume and zero-trade day are informational, not errors.",
             "traded_days": "Missing open/high/low/close/last on a day with activity is a quality warning.",
-            "close_and_last_vs_high_low": "Out-of-range close/last is review-only and is not automatically classified as invalid.",
+            "close_and_last_vs_high_low": "Out-of-range close/last is review-only. A close inside the previous-close-to-daily-VWAP envelope is separately counted as a diagnostic pattern only; this does not prove the exchange formula or validate the source fields.",
             "history": "No minimum row-count threshold; short histories are informational and may reflect recent IPO/listing dates.",
             "prices": "Daily unadjusted data remains in source units (rial); close is official closing price and last is last traded price.",
         },
