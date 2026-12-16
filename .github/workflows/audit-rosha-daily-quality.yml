@@ -13,7 +13,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout AGE
         uses: actions/checkout@v4
@@ -27,6 +27,14 @@ jobs:
 
       - name: Install dependency
         run: python -m pip install --upgrade requests
+
+      - name: Verify selected branch and audit version
+        run: |
+          echo "GITHUB_REF=$GITHUB_REF"
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          git rev-parse HEAD
+          grep -n 'audit_version' scripts/audit_rosha_daily_quality.py
+          grep -n 'MIN_REQUEST_INTERVAL_SECONDS' scripts/audit_rosha_daily_quality.py
 
       - name: Run read-only ROSHA quality audit
         env:
