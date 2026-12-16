@@ -9,6 +9,7 @@ on:
       - 'scripts/update_market.py'
       - 'scripts/update_rosha_market.py'
       - 'scripts/audit_rosha_daily_quality.py'
+      - 'data/rosha_instrument_map.json'
       - '.github/workflows/update-market.yml'
       - '.github/workflows/validate-dual-market-api.yml'
 
