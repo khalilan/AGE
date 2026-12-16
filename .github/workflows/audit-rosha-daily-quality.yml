@@ -36,6 +36,18 @@ jobs:
           grep -n 'audit_version' scripts/audit_rosha_daily_quality.py
           grep -n 'MIN_REQUEST_INTERVAL_SECONDS' scripts/audit_rosha_daily_quality.py
 
+      - name: Run anonymous TSETMC connectivity diagnostic
+        run: python scripts/test_tsetmc_connectivity.py
+
+      - name: Upload TSETMC connectivity diagnostic
+        if: always() && hashFiles('artifacts/tsetmc_connectivity.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsetmc-connectivity-diagnostic
+          path: artifacts/tsetmc_connectivity.json
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Run read-only ROSHA quality audit
         env:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
