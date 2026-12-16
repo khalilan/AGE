@@ -281,9 +281,10 @@ result = {
 
 out = ROOT / "data/market.json"
 out.parent.mkdir(parents=True, exist_ok=True)
-tmp = out.with_suffix(".tmp")
-tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-tmp.replace(out)
+for target in (out, ROOT / "data/market_brsapi.json"):
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(target)
 print(
     f"Updated {len(matched)}/{len(SYMBOLS)} symbols; "
     f"missing: {', '.join(missing) if missing else 'none'}"
