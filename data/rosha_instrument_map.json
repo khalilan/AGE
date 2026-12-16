@@ -5,7 +5,7 @@
   "tested_at": "2026-12-15T11:16:12+00:00",
   "portfolio_data_modified": false,
   "production_price_feed_switched": false,
-  "policy": "The two user-confirmed temporarily suspended symbols are retained in the portfolio and historical data but are not treated as active-feed mapping failures. Their current quote is suppressed until reopening.",
+  "policy": "The two user-confirmed temporarily suspended symbols remain in the 35-symbol portfolio and historical records. Current quotes are suppressed in both provider snapshots; mapping/price verification resumes after reopening.",
   "summary": {
     "requested_symbols": 35,
     "mapped_symbols": 35,
@@ -13,10 +13,7 @@
       "غویتا",
       "وسرمایه"
     ],
-    "inactive_selected_symbols": [
-      "فپردیس",
-      "شتبریز"
-    ],
+    "inactive_selected_symbols": [],
     "temporarily_suspended_symbols": [
       "فپردیس",
       "شتبریز"
