@@ -217,7 +217,7 @@ async function loadMarketData(){
    const snapshot=await response.json();
    if(!snapshot.symbols||!Object.keys(snapshot.symbols).length)throw new Error("ساختار یا داده نمادها نامعتبر است");
    const count=Object.keys(snapshot.symbols).length;
-   if(mode==="auto"&&(count!==35||(snapshot.missingSymbols||[]).length))throw new Error("خروجی کامل ۳۵ نماد در دسترس نیست");
+   if(mode==="auto"&&(count!==35||(snapshot.missingSymbols||[]).length||(snapshot.mappingReviewSymbols||[]).length))throw new Error("خروجی ۳۵ نماد بدون نگاشت نیازمند بررسی در دسترس نیست");
    selected=snapshot;selectedSource=source;break;
   }catch(error){lastError=error;if(mode!=="auto")break;}
  }
@@ -234,7 +234,8 @@ async function loadMarketData(){
  const d=selected.updatedAt?new Date(selected.updatedAt).toLocaleString("fa-IR"):"—";
  const label=selectedSource==="rosha"?"ROSHA":"BrsApi";
  const fallback=mode==="auto"&&selectedSource!==preferred?" · پشتیبان خودکار":"";
- el.innerHTML='<span>وضعیت داده بازار: <b>متصل · '+count+' از ۳۵ نماد</b></span><span>منبع فعال: <b>'+label+'</b>'+fallback+'</span><span>آخرین به‌روزرسانی: '+d+'</span><span>نماد نامنطبق: '+(missing||"ندارد")+'</span>';
+ const mappingReview=(selected.mappingReviewSymbols||[]).join("، ");
+ el.innerHTML='<span>وضعیت داده بازار: <b>متصل · '+count+' از ۳۵ نماد</b></span><span>منبع فعال: <b>'+label+'</b>'+fallback+'</span><span>آخرین به‌روزرسانی: '+d+'</span><span>نماد نامنطبق: '+(missing||"ندارد")+'</span><span>نگاشت نیازمند بررسی: '+(mappingReview||"ندارد")+'</span>';
 }
 const DIGITAL_META={USDT:{kind:"رمزارز",icon:"usdt"},XAUT:{kind:"طلا توکنیزه",icon:"xaut"},PAXG:{kind:"طلا توکنیزه",icon:"paxg"},BTC:{kind:"رمزارز",icon:"btc"},LINK:{kind:"رمزارز",icon:"link"},SOL:{kind:"رمزارز",icon:"sol"},ETH:{kind:"رمزارز",icon:"eth"},USOon:{kind:"صندوق نفت توکنیزه",icon:"usoon"},ANT:{kind:"سهام خارجی",icon:"ant"}};
 const ICONS={USDT:"https://assets.coincap.io/assets/icons/usdt@2x.png",BTC:"https://assets.coincap.io/assets/icons/btc@2x.png",ETH:"https://assets.coincap.io/assets/icons/eth@2x.png",SOL:"https://assets.coincap.io/assets/icons/sol@2x.png",LINK:"https://assets.coincap.io/assets/icons/link@2x.png",PAXG:"https://assets.coingecko.com/coins/images/9519/large/paxg.PNG",XAUT:"https://assets.coingecko.com/coins/images/10481/large/Tether_Gold.png",USOon:"https://app.ondo.finance/favicon.ico",ANT:"https://logo.clearbit.com/anthropic.com"};
