@@ -20,6 +20,7 @@ OUT_FILE = ROOT / "data" / "market_rosha.json"
 BASE_URL = "https://poolick.ir/v1"
 API_KEY = os.getenv("ROSHA_KEY", "").strip()
 DELAY_SECONDS = 7
+TEMPORARILY_SUSPENDED = {"فپردیس", "شتبریز"}
 REQUIRED_PRICE_FIELDS = ("close", "last", "prev_close", "volume", "trades")
 
 
@@ -97,20 +98,23 @@ def main():
                 raise ValueError("Latest daily row contains negative numeric values")
             close = values["close"]
             prev_close = values["prev_close"]
+            is_suspended = symbol in TEMPORARILY_SUSPENDED
             daily_pct = ((close / prev_close) - 1) * 100 if prev_close else None
             symbols[symbol] = {
                 "symbol": symbol,
                 "companyName": symbol,
-                "marketPrice": close,
-                "lastPrice": values["last"],
+                "marketPrice": None if is_suspended else close,
+                "lastPrice": None if is_suspended else values["last"],
                 "yesterdayPrice": prev_close,
-                "dailyPct": daily_pct,
-                "firstPrice": number(latest.get("open")),
-                "lowPrice": number(latest.get("low")),
-                "highPrice": number(latest.get("high")),
-                "volume": values["volume"],
-                "tradeValue": number(latest.get("value")),
-                "tradeCount": values["trades"],
+                "dailyPct": None if is_suspended else daily_pct,
+                "firstPrice": None if is_suspended else number(latest.get("open")),
+                "lowPrice": None if is_suspended else number(latest.get("low")),
+                "highPrice": None if is_suspended else number(latest.get("high")),
+                "volume": None if is_suspended else values["volume"],
+                "tradeValue": None if is_suspended else number(latest.get("value")),
+                "tradeCount": None if is_suspended else values["trades"],
+                "tradingStatus": "temporarily_suspended" if is_suspended else "active",
+                "tradingStatusLabel": "بسته / متوقف از معامله" if is_suspended else "فعال",
                 "source": "ROSHA Market Data API",
                 "sourceDate": latest.get("d"),
                 "sourceJDate": latest.get("jdate"),
@@ -127,17 +131,40 @@ def main():
                 },
             }
             diagnostics.append({
-                "symbol": symbol, "status": "ok", "latestDate": latest.get("d"),
+                "symbol": symbol,
+                "status": "temporarily_suspended" if is_suspended else "ok",
+                "latestHistoricalDate": latest.get("d"),
                 "mappingActive": instrument.get("active"),
             })
         except (requests.RequestException, ValueError, TypeError) as exc:
-            diagnostics.append({"symbol": symbol, "status": "failed", "error": str(exc)})
-            print(f"ROSHA market warning for {symbol}: {type(exc).__name__}: {exc}")
+            if symbol in TEMPORARILY_SUSPENDED:
+                symbols[symbol] = {
+                    "symbol": symbol,
+                    "companyName": symbol,
+                    "marketPrice": None,
+                    "lastPrice": None,
+                    "dailyPct": None,
+                    "tradingStatus": "temporarily_suspended",
+                    "tradingStatusLabel": "بسته / متوقف از معامله",
+                    "source": "ROSHA Market Data API",
+                    "sourceDate": None,
+                    "mappingActive": False,
+                    "mappingStatus": "temporarily_suspended",
+                }
+                diagnostics.append({
+                    "symbol": symbol,
+                    "status": "temporarily_suspended",
+                    "reason": "No current trading quote expected while the instrument is suspended",
+                })
+                print(f"ROSHA: {symbol} is temporarily suspended; current quote omitted")
+            else:
+                diagnostics.append({"symbol": symbol, "status": "failed", "error": str(exc)})
+                print(f"ROSHA market warning for {symbol}: {type(exc).__name__}: {exc}")
 
-    failed = [item for item in diagnostics if item["status"] != "ok"]
+    failed = [item for item in diagnostics if item["status"] == "failed"]
     mapping_review_symbols = [
         symbol for symbol, instrument in instruments.items()
-        if instrument.get("active") is False
+        if instrument.get("active") is False and symbol not in TEMPORARILY_SUSPENDED
     ]
     if failed:
         raise SystemExit(
@@ -151,6 +178,8 @@ def main():
         "requestedCount": len(instruments),
         "matchedCount": len(symbols),
         "missingSymbols": [],
+        "temporarilyClosedSymbols": sorted(TEMPORARILY_SUSPENDED),
+        "activeSymbolsCount": len(instruments) - len(TEMPORARILY_SUSPENDED),
         "mappingReviewSymbols": mapping_review_symbols,
         "symbols": symbols,
         "diagnostics": diagnostics,
@@ -163,7 +192,11 @@ def main():
     temp = OUT_FILE.with_suffix(".tmp")
     temp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     temp.replace(OUT_FILE)
-    print(f"Published isolated ROSHA snapshot: {len(symbols)}/35 symbols")
+    print(
+        f"Published isolated ROSHA snapshot: {len(symbols)}/35 portfolio symbols; "
+        f"{len(instruments) - len(TEMPORARILY_SUSPENDED)} active, "
+        f"{len(TEMPORARILY_SUSPENDED)} temporarily suspended"
+    )
 
 
 if __name__ == "__main__":
