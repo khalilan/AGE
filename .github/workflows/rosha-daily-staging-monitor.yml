@@ -3,8 +3,8 @@ name: ROSHA daily staging monitor (read-only)
 on:
   workflow_dispatch:
   schedule:
-    # Sunday to Thursday, after the Tehran market session.
-    - cron: "30 11 * * 0-4"
+    # Saturday to Wednesday, after the Tehran market session (15:00 Tehran time).
+    - cron: "30 11 * * 6,0-3"
 
 permissions:
   contents: read
