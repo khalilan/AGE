@@ -528,7 +528,7 @@ def main():
         "clean_schema_symbols": sum(x["status"] == "daily_payload_received" for x in summaries),
         "failed_symbols": len(instruments) - successful,
         "tsetmc_cross_check": {
-            "symbols_checked": sum("tsetmc_cross_check" in x for x in summaries),
+            "symbols_checked": sum(x.get("tsetmc_cross_check", {}).get("target_dates", 0) > 0 for x in summaries),
             "target_dates": sum(x.get("tsetmc_cross_check", {}).get("target_dates", 0) for x in summaries),
             "verified_dates": sum(x.get("tsetmc_cross_check", {}).get("verified_dates", 0) for x in summaries),
             "mismatched_dates": sum(x.get("tsetmc_cross_check", {}).get("mismatched_dates", 0) for x in summaries),
