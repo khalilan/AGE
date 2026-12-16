@@ -135,6 +135,10 @@ def main():
             print(f"ROSHA market warning for {symbol}: {type(exc).__name__}: {exc}")
 
     failed = [item for item in diagnostics if item["status"] != "ok"]
+    mapping_review_symbols = [
+        symbol for symbol, instrument in instruments.items()
+        if instrument.get("active") is False
+    ]
     if failed:
         raise SystemExit(
             f"ROSHA market snapshot not published: {len(failed)}/35 symbols failed; "
@@ -147,6 +151,7 @@ def main():
         "requestedCount": len(instruments),
         "matchedCount": len(symbols),
         "missingSymbols": [],
+        "mappingReviewSymbols": mapping_review_symbols,
         "symbols": symbols,
         "diagnostics": diagnostics,
         "units": {"prices": "IRR", "volume": "shares"},
