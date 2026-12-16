@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths-ignore:
       - 'data/market.json'
+      - 'data/market_brsapi.json'
+      - 'data/market_rosha.json'
       - 'data/digital_assets.json'
       - 'data/codal.json'
       - 'data/shareholders.json'
@@ -38,6 +40,10 @@ jobs:
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
         run: python scripts/update_market.py
+      - name: Fetch ROSHA daily market snapshot
+        env:
+          ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
+        run: python scripts/update_rosha_market.py
       - name: Fetch Codal announcements for portfolio symbols
         env:
           BRSAPI_KEY: ${{ secrets.BRSAPI_KEY }}
@@ -59,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json data/digital_assets.json data/codal.json data/shareholders.json data/nav.json
+          git add data/market.json data/market_brsapi.json data/market_rosha.json data/digital_assets.json data/codal.json data/shareholders.json data/nav.json
           if git diff --cached --quiet; then
             echo "No market data changes."
           else
