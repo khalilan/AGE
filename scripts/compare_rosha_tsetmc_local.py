@@ -166,8 +166,14 @@ def compare_symbol(symbol, ins_code, rosha_rows, timeout):
             if rv is not None and tv is not None and math.isclose(rv, tv, rel_tol=0.0, abs_tol=0.0):
                 matched.append(rf)
             elif rv is None or tv is None:
-                if rv is None and tv == 0 and no_trade_candidate and rf in ("open", "high", "low"):
-                    classification = "no_trade_candidate"
+                if rv is None and tv == 0 and rf in ("open", "high", "low"):
+                    has_activity = any(value not in (None, 0) for value in tsetmc_activity.values())
+                    if has_activity:
+                        classification = "tsetmc_zero_price_with_activity"
+                    elif no_trade_candidate:
+                        classification = "no_trade_candidate"
+                    else:
+                        classification = "tsetmc_zero_price_anomaly"
                 elif rv is None and tv is None:
                     classification = "both_missing"
                 elif rv is None:
@@ -212,6 +218,12 @@ def compare_symbol(symbol, ins_code, rosha_rows, timeout):
         ),
         "rosha_missing_fields_on_other_dates": sum(
             item["classification"] == "rosha_missing" for item in missing_items
+        ),
+        "tsetmc_zero_price_with_activity_fields": sum(
+            item["classification"] == "tsetmc_zero_price_with_activity" for item in missing_items
+        ),
+        "tsetmc_zero_price_anomaly_fields": sum(
+            item["classification"] == "tsetmc_zero_price_anomaly" for item in missing_items
         ),
         "tsetmc_missing_fields": sum(
             item["classification"] == "tsetmc_missing" for item in missing_items
