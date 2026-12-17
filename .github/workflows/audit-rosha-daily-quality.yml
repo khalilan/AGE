@@ -53,6 +53,20 @@ jobs:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
         run: python scripts/audit_rosha_daily_quality.py
 
+      - name: Diagnose ROSHA daily-history limit for three symbols
+        env:
+          ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
+        run: python scripts/diagnose_rosha_history_limit.py
+
+      - name: Upload ROSHA history-limit diagnostic
+        if: always() && hashFiles('artifacts/rosha_history_limit_diagnostic.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosha-history-limit-diagnostic
+          path: artifacts/rosha_history_limit_diagnostic.json
+          if-no-files-found: warn
+          retention-days: 7
+
 
   tsetmc-windows-connectivity:
     runs-on: windows-latest
