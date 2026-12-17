@@ -468,7 +468,7 @@ def main():
         else:
             try:
                 response, retry_count, retry_waits = get_with_retry(
-                    session, BASE_URL + item["endpoint"], timeout=30
+                    session, BASE_URL + item["endpoint"] + "?limit=5000&adjusted=false", timeout=30
                 )
                 item["http_status"] = response.status_code
                 item["retry_count"] = retry_count
@@ -575,7 +575,7 @@ def main():
     }
     summary = {
         "source": "ROSHA Market Data API",
-        "audit_version": "2.2",
+        "audit_version": "2.3",
         "execution_context": {
             "github_ref": os.getenv("GITHUB_REF"),
             "github_sha": os.getenv("GITHUB_SHA"),
@@ -606,8 +606,9 @@ def main():
             "source_unavailable_symbols": [x["symbol"] for x in summaries if x.get("tsetmc_cross_check", {}).get("status") == "source_unavailable"],
         },
         "mapping_review_symbols": [x["symbol"] for x in summaries if x.get("mapping_active") is False],
-        "exactly_1000_row_symbols": [x["symbol"] for x in summaries if x.get("row_count") == 1000],
-        "row_count_1000_interpretation": "Potential response-size ceiling only; not proof of truncation without documented pagination or date-range comparison.",
+        "exactly_5000_row_symbols": [x["symbol"] for x in summaries if x.get("row_count") == 5000],
+        "history_limit_requested": 5000,
+        "row_count_5000_interpretation": "Potential response-size ceiling only; symbols returning exactly 5000 rows require date-range pagination to determine whether older history exists.",
         "aggregate_quality": aggregate,
         "interpretation_policy": {
             "no_trade_days": "Null open/high/low on a zero-volume and zero-trade day are informational, not errors.",
