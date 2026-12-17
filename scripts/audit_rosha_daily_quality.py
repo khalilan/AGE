@@ -573,9 +573,77 @@ def main():
         key: sum(x.get(key, 0) for x in summaries)
         for key in aggregate_fields
     }
+    temporarily_suspended_symbols = [
+        x["symbol"] for x in summaries
+        if x.get("mapping_status") == "temporarily_suspended"
+    ]
+    mapping_review_statuses = {
+        "mapping_review", "ambiguous", "needs_review", "unresolved",
+        "candidate_review", "selected_active_candidate_needs_review",
+    }
+    mapping_review_symbols = [
+        x["symbol"] for x in summaries
+        if x.get("mapping_status") in mapping_review_statuses
+        or (x.get("mapping_active") is False
+            and x["symbol"] not in temporarily_suspended_symbols)
+    ]
+    active_summaries = [x for x in summaries if x.get("mapping_active") is True]
+    active_payload_ok = [
+        x for x in active_summaries
+        if x.get("http_status") == 200
+        and x.get("status") in {
+            "daily_payload_received", "payload_received_with_quality_warnings"
+        }
+    ]
+    active_mapping_verified = [
+        x for x in active_payload_ok
+        if x.get("ticker_matches_requested") is True
+        and x.get("ins_code_matches_requested") is True
+    ]
+    active_quality_warnings = [
+        x for x in active_payload_ok
+        if x.get("status") == "payload_received_with_quality_warnings"
+    ]
+    missing_price_findings = [
+        {
+            "symbol": x["symbol"],
+            "date": example["date"],
+            "missing_fields": example["missing"],
+        }
+        for x in summaries
+        for example in x.get("review_examples", {}).get(
+            "traded_rows_with_missing_prices", []
+        )
+    ]
+    production_readiness = {
+        "active_symbols_expected": len(active_summaries),
+        "active_symbols_with_usable_payload": len(active_payload_ok),
+        "active_symbols_with_verified_ticker_and_ins_code": len(active_mapping_verified),
+        "active_symbols_with_quality_warnings": [
+            x["symbol"] for x in active_quality_warnings
+        ],
+        "temporarily_suspended_symbols": temporarily_suspended_symbols,
+        "mapping_review_symbols": mapping_review_symbols,
+        "active_coverage_complete": len(active_payload_ok) == len(active_summaries),
+        "active_mapping_verification_complete": (
+            len(active_mapping_verified) == len(active_summaries)
+        ),
+        "quality_clean": len(active_quality_warnings) == 0,
+        "ready_for_production": (
+            len(active_payload_ok) == len(active_summaries)
+            and len(active_mapping_verified) == len(active_summaries)
+            and not active_quality_warnings
+            and not mapping_review_symbols
+        ),
+        "policy": (
+            "Suspended holdings are retained but excluded from active quote coverage. "
+            "A symbol with missing prices on traded days remains a quality warning; "
+            "it is not silently repaired or replaced."
+        ),
+    }
     summary = {
         "source": "ROSHA Market Data API",
-        "audit_version": "2.3",
+        "audit_version": "2.4",
         "execution_context": {
             "github_ref": os.getenv("GITHUB_REF"),
             "github_sha": os.getenv("GITHUB_SHA"),
@@ -605,7 +673,13 @@ def main():
             "missing_tsetmc_dates": sum(x.get("tsetmc_cross_check", {}).get("missing_tsetmc_dates", 0) for x in summaries),
             "source_unavailable_symbols": [x["symbol"] for x in summaries if x.get("tsetmc_cross_check", {}).get("status") == "source_unavailable"],
         },
-        "mapping_review_symbols": [x["symbol"] for x in summaries if x.get("mapping_active") is False],
+        "mapping_review_symbols": mapping_review_symbols,
+        "temporarily_suspended_symbols": temporarily_suspended_symbols,
+        "production_readiness": production_readiness,
+        "traded_day_missing_price_findings": missing_price_findings,
+        "traded_day_missing_price_field_count": sum(
+            len(x["missing_fields"]) for x in missing_price_findings
+        ),
         "exactly_5000_row_symbols": [x["symbol"] for x in summaries if x.get("row_count") == 5000],
         "history_limit_requested": 5000,
         "row_count_5000_interpretation": "Potential response-size ceiling only; symbols returning exactly 5000 rows require date-range pagination to determine whether older history exists.",
@@ -614,7 +688,8 @@ def main():
             "no_trade_days": "Null open/high/low on a zero-volume and zero-trade day are informational, not errors.",
             "traded_days": "Missing open/high/low/close/last on a day with activity is a quality warning.",
             "close_and_last_vs_high_low": "Out-of-range close/last is review-only. A close inside the previous-close-to-daily-VWAP envelope is separately counted as a diagnostic pattern only; this does not prove the exchange formula or validate the source fields.",
-            "history": "No minimum row-count threshold; short histories are informational and may reflect recent IPO/listing dates.",
+            "history": "No minimum row-count threshold; short histories are informational and may reflect recent IPO/listing dates. Exact 5000-row responses are tracked separately and do not block daily quote readiness.",
+            "mapping": "Temporarily suspended symbols are reported separately from unresolved mapping reviews; they remain in the portfolio but are excluded from active quote coverage.",
             "prices": "Daily unadjusted data remains in source units (rial); close is official closing price and last is last traded price.",
         },
         "portfolio_data_modified": False,
