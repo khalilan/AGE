@@ -311,6 +311,7 @@ def audit_rows(rows):
         "duplicate_date_rows": 0,
         "review_examples": {
             "traded_rows_with_missing_prices": [],
+            "traded_rows_with_missing_price_details": [],
             "invalid_numeric_values": [],
             "high_below_low": [],
             "close_outside_high_low": [],
@@ -355,9 +356,11 @@ def audit_rows(rows):
             q["traded_rows"] += 1
             if missing_prices:
                 q["traded_rows_with_missing_prices"] += 1
-                example("traded_rows_with_missing_prices", {
+                detail = {
                     "row_index": idx, "date": day, "missing": missing_prices
-                })
+                }
+                example("traded_rows_with_missing_prices", detail)
+                q["review_examples"]["traded_rows_with_missing_price_details"].append(detail)
 
         if (any(missing(row.get(f)) for f in CORE_PRICE_FIELDS)
                 or missing(row.get("volume")) or missing(row.get("trades"))):
@@ -612,7 +615,7 @@ def main():
         }
         for x in summaries
         for example in x.get("review_examples", {}).get(
-            "traded_rows_with_missing_prices", []
+            "traded_rows_with_missing_price_details", []
         )
     ]
     production_readiness = {
