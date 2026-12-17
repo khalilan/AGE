@@ -300,6 +300,7 @@ def main():
                         "symbol": symbol_result.get("symbol"), "date": day.get("date"),
                         "status": "missing", "field": values.get("field"),
                         "rosha": values.get("rosha"), "tsetmc": values.get("tsetmc"),
+                        "classification": values.get("classification", "unclassified"),
                     })
     print(f"JSON report: {out_path}")
     print(f"CSV differences: {csv_path}")
