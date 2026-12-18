@@ -35,6 +35,41 @@ def number(value):
     return result if math.isfinite(result) else None
 
 
+def get_with_retry(session, url, timeout=30, max_attempts=4):
+    """Retry transient ROSHA throttling and server errors without publishing partial data."""
+    for attempt in range(max_attempts):
+        try:
+            response = session.get(url, timeout=timeout)
+        except requests.RequestException:
+            if attempt == max_attempts - 1:
+                raise
+            delay = 15 * (2 ** attempt)
+            print(f"ROSHA transient connection error; retrying in {delay}s")
+            time.sleep(delay)
+            continue
+
+        if response.status_code == 429 or 500 <= response.status_code < 600:
+            if attempt == max_attempts - 1:
+                response.raise_for_status()
+            retry_after = response.headers.get("Retry-After", "").strip()
+            try:
+                delay = max(1, min(int(float(retry_after)), 180)) if retry_after else 15 * (2 ** attempt)
+            except ValueError:
+                delay = 15 * (2 ** attempt)
+            response.close()
+            print(
+                f"ROSHA temporary HTTP {response.status_code}; "
+                f"retry {attempt + 1}/{max_attempts - 1} in {delay}s"
+            )
+            time.sleep(delay)
+            continue
+
+        response.raise_for_status()
+        return response
+
+    raise RuntimeError("ROSHA request retry loop exhausted")
+
+
 def main():
     if not API_KEY:
         raise SystemExit("Missing ROSHA_KEY repository secret")
@@ -58,8 +93,7 @@ def main():
         code = str(instrument.get("ins_code", "")).strip()
         endpoint = f"/instruments/{quote(code, safe='')}/daily"
         try:
-            response = session.get(BASE_URL + endpoint, timeout=30)
-            response.raise_for_status()
+            response = get_with_retry(session, BASE_URL + endpoint, timeout=30)
             payload = response.json()
             if isinstance(payload, dict):
                 rows = payload.get("rows")

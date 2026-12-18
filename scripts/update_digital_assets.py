@@ -181,8 +181,28 @@ try:
         params={"id":"39250","convert":"USD"}, headers=HEADERS, timeout=25)
     r.raise_for_status()
     root = r.json().get("data", {})
-    item = root.get("39250") or root.get(39250) or {}
-    quote = (item.get("quote") or {}).get("USD", {})
+    # CoinMarketCap may return data as either an ID-keyed object or a list.
+    if isinstance(root, list):
+        item = next(
+            (row for row in root if isinstance(row, dict)
+             and (str(row.get("id")) == "39250" or row.get("symbol") == "USOon")),
+            root[0] if len(root) == 1 and isinstance(root[0], dict) else {},
+        )
+    elif isinstance(root, dict):
+        item = root.get("39250") or root.get(39250) or {}
+    else:
+        item = {}
+    raw_quote = item.get("quote") or {}
+    if isinstance(raw_quote, list):
+        quote = next(
+            (row for row in raw_quote if isinstance(row, dict)
+             and str(row.get("currency") or row.get("symbol") or "").upper() == "USD"),
+            raw_quote[0] if len(raw_quote) == 1 and isinstance(raw_quote[0], dict) else {},
+        )
+    elif isinstance(raw_quote, dict):
+        quote = raw_quote.get("USD") or raw_quote
+    else:
+        quote = {}
     if quote.get("price") is not None:
         result["assets"]["USOon"] = {"symbol":"USOon","name":assets["USOon"]["name"],"kind":"tokenized-etf",
             "price":quote.get("price"),"currency":"USD","change24h":quote.get("percent_change_24h"),
