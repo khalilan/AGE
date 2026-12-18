@@ -63,7 +63,7 @@ jobs:
           PY
 
   # BrsApi is retained as an optional comparison feed; its live endpoint may reject CI traffic.
-  # ROSHA validation and static checks remain blocking for this ROSHA-first rollout.
+  # Static validation is blocking; both live provider checks are optional external-service diagnostics.
   test-brsapi-live:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
