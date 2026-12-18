@@ -33,7 +33,7 @@ jobs:
       - name: Install Python dependency
         run: python -m pip install requests
       - name: Compile market feed scripts
-        run: python -m py_compile scripts/update_market.py scripts/update_rosha_market.py scripts/audit_rosha_daily_quality.py
+        run: python -m py_compile scripts/update_market.py scripts/update_rosha_market.py scripts/audit_rosha_daily_quality.py scripts/update_codal.py scripts/update_shareholders.py scripts/update_nav.py scripts/update_digital_assets.py
       - name: Check inline JavaScript syntax
         run: |
           python - <<'PY'
