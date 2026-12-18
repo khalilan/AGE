@@ -68,6 +68,21 @@
 </tbody></table></div><div class="foot">موجودی‌ها باید توسط کاربر در تنظیمات تغییر کنند. نام و نماد دارایی‌ها پیش از اتصال نهایی با شناسه‌های provider تطبیق داده می‌شوند؛ در این وایرفریم ANT عمداً تأییدنشده نشان داده شده است.</div></div>
 </section>
 
+<section class="page" id="audit">
+<div class="pagehead"><div><h1>سلامت و ممیزی داده</h1><div class="muted">پایش پوشش، تازگی و اختلاف منابع به‌صورت مستقل</div></div><span class="status warn">نیازمند کنترل</span></div>
+<div class="grid"><div class="metric"><small>نمادهای ممیزی‌شده</small><strong>33 / 35</strong><small>نمونه گزارش قبلی</small></div><div class="metric"><small>توافق روزهای واجد مقایسه</small><strong>99.78%</strong><small>توافق عددی؛ نه تضمین صحت</small></div><div class="metric"><small>فیلدهای دارای اختلاف عددی</small><strong>16</strong><small>در گزارش قبلی</small></div><div class="metric"><small>نمادهای با احتمال truncation</small><strong>11</strong><small>سیگنال احتمالی ۱۰۰۰ ردیف</small></div></div>
+<div class="panel"><h2>وضعیت نمادها</h2><div class="tablewrap"><table><thead><tr><th>نماد</th><th>وضعیت</th><th>اختلاف عددی</th><th>فیلد مفقود</th><th>نکته ممیزی</th></tr></thead><tbody>
+<tr><td>عیار</td><td><span class="status review">Review required</span></td><td class="ltr">4</td><td class="ltr">10</td><td>اختلاف و مقادیر مفقود</td></tr>
+<tr><td>تکاردان</td><td><span class="status review">Review required</span></td><td class="ltr">4</td><td class="ltr">1</td><td>اختلاف قیمت/حجم و مقدار مفقود</td></tr>
+<tr><td>تاصیکو</td><td><span class="status warn">Warning</span></td><td class="ltr">4</td><td class="ltr">0</td><td>اختلاف در چند فیلد</td></tr>
+<tr><td>کماسه</td><td><span class="status warn">Warning</span></td><td class="ltr">3</td><td class="ltr">0</td><td>اختلاف حجم، ارزش و تعداد معاملات</td></tr>
+<tr><td>فجهان</td><td><span class="status review">Review required</span></td><td class="ltr">1</td><td class="ltr">1</td><td>اختلاف و مقدار مفقود</td></tr>
+</tbody></table></div>
+<div class="foot">آمار فوق از گزارش مقایسه قبلی ۳۳ نماد است؛ قبل از تصمیم‌گیری باید با artifact تازه دوباره محاسبه شود. ۵٬۰۰۹ مورد نامزد روز بدون معامله، به‌تنهایی خطای منبع محسوب نمی‌شوند.</div></div>
+<div class="row"><div class="panel"><h2>وضعیت منابع</h2><div class="field"><span>ROSHA</span><span class="status neutral">ممیزی مستقل</span></div><div class="field"><span>TSETMC</span><span class="status neutral">ممیزی مستقل</span></div><div class="field"><span>منبع فعال تولید</span><b>بدون تغییر در این مرحله</b></div></div><div class="panel"><h2>قواعد طبقه‌بندی</h2><div class="field"><span>Pass</span><b>بدون اختلاف مؤثر</b></div><div class="field"><span>Warning</span><b>ناهنجاری قابل پیگیری</b></div><div class="field"><span>Review required</span><b>اختلاف یا داده مفقود</b></div><div class="field"><span>Not tested / Suspended</span><b>جدا از خطا</b></div></div></div>
+<div class="notice danger">گزارش ممیزی فقط اختلاف را آشکار می‌کند؛ هیچ منبعی را برنده اعلام نمی‌کند، قیمت را اصلاح نمی‌کند و داده خام را بازنویسی نمی‌کند.</div>
+</section>
+
 <section class="page" id="reports">
 <div class="pagehead"><div><h1>گزارش‌ها</h1><div class="muted">گزارش‌های دوره‌ای و قابل بازبینی</div></div><span class="status neutral">قالب مفهومی</span></div>
 <div class="cards"><div class="tile"><h3>گزارش هفتگی</h3><p class="muted">تغییرات ارزش، وزن‌ها و هشدارهای هفته</p><button class="btn" disabled>پس از اتصال داده</button></div><div class="tile"><h3>گزارش ماهانه</h3><p class="muted">عملکرد، تمرکز و تغییرات پرتفوی</p><button class="btn" disabled>پس از اتصال داده</button></div><div class="tile"><h3>گزارش فصلی</h3><p class="muted">مرور بنیادی، ریسک و کیفیت منابع</p><button class="btn" disabled>پس از اتصال داده</button></div></div>
