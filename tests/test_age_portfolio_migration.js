@@ -97,7 +97,7 @@ test("manual annotations are preserved while official fields replace legacy valu
   const dialog = extractFunction("showOfficialPortfolioMigration");
   assert.match(dialog, /const merged=\{\.\.\.old,\.\.\.official\}/);
   assert.match(dialog, /for\(const key of AGE_PORTFOLIO_PRESERVE_FIELDS\)if\(old\[key\]!==undefined\)merged\[key\]=old\[key\]/);
-  assert.match(dialog, /const AGE_PORTFOLIO_PRESERVE_FIELDS=\["fundamental","technical","alert","event","analysis","profitTrend","debtTrend","salesTrend"\]/);
+  assert.match(source, /const AGE_PORTFOLIO_PRESERVE_FIELDS=\["fundamental","technical","alert","event","analysis","profitTrend","debtTrend","salesTrend"\]/);
   assert.doesNotMatch(dialog, /stockHoldings\s*=/);
 });
 
