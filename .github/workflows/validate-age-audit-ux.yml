@@ -1,0 +1,38 @@
+name: Validate AGE audit classifier and UX artifacts
+
+on:
+  pull_request:
+    paths:
+      - "scripts/classify_rosha_comparison.py"
+      - "tests/test_classify_rosha_comparison.py"
+      - "docs/AGE_INFORMATION_ARCHITECTURE.md"
+      - "docs/age-ui-wireframe.html"
+      - ".github/workflows/validate-age-audit-ux.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile classifier
+        run: python -m py_compile scripts/classify_rosha_comparison.py
+      - name: Run classifier unit tests
+        run: python -m unittest discover -s tests -p "test_classify_rosha_comparison.py" -v
+      - name: Validate wireframe HTML structure
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("docs/age-ui-wireframe.html").read_text(encoding="utf-8")
+          required = ["id=\\"overview\\"", "id=\\"audit\\"", "id=\\"mobile\\"", "dir=\\"rtl\\""]
+          missing = [item for item in required if item not in source]
+          if missing:
+              raise SystemExit(f"Missing wireframe requirements: {missing}")
+          print("Wireframe structural checks passed.")
+          PY
