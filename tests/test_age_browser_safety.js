@@ -38,7 +38,7 @@ const migrationSource = [
   'const AGE_PORTFOLIO_PRESERVE_FIELDS=["fundamental","technical","alert","event","analysis","profitTrend","debtTrend","salesTrend"];',
   extractFunction("buildOfficialPortfolioMigrationPlan"),
   extractFunction("showOfficialPortfolioMigration"),
-.join(String.fromCharCode(10));
+].join(String.fromCharCode(10));
 
 function makeStorage(initial = {}, { failOnKey = null } = {}) {
   const values = new Map(Object.entries(initial));
