@@ -131,39 +131,44 @@ else:
         "message": "Add ARZDIGITAL_API_KEY to GitHub Actions repository secrets."}
 
 # Binance is the sole primary market source for crypto spot quotes.
-# Quotes are denominated in USDT; USDT/USD is treated as a near-parity reference,
-# while the exact quote currency is preserved in quoteCurrency.
-crypto_pairs = {symbol: meta["pair"] for symbol, meta in assets.items()
-                if meta.get("kind") == "crypto" and meta.get("pair") and symbol != "USDT"}
-try:
-    requested_pairs = list(crypto_pairs.values()) + ["USDCUSDT"]
-    r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
-        params={"symbols": json.dumps(requested_pairs, separators=(",", ":"))},
-        headers=HEADERS, timeout=25)
-    r.raise_for_status()
-    rows = {x.get("symbol"): x for x in r.json() if isinstance(x, dict)}
-    for symbol, pair in crypto_pairs.items():
-        q = rows.get(pair)
-        if q and q.get("lastPrice") is not None:
+# Request each pair independently so one unlisted pair cannot invalidate the whole batch.
+# Quotes are denominated in USDT; preserve the quote currency in the snapshot.
+for symbol, meta in assets.items():
+    if meta.get("kind") != "crypto" or not meta.get("pair") or symbol == "USDT":
+        continue
+    try:
+        r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
+            params={"symbol": meta["pair"]}, headers=HEADERS, timeout=20)
+        r.raise_for_status()
+        q = r.json()
+        if q.get("lastPrice") is not None:
             result["assets"][symbol] = {
-                "symbol": symbol, "name": assets[symbol]["name"], "kind": "crypto",
+                "symbol": symbol, "name": meta["name"], "kind": "crypto",
                 "price": float(q["lastPrice"]), "currency": "USDT", "quoteCurrency": "USDT",
                 "change24h": float(q["priceChangePercent"]) if q.get("priceChangePercent") is not None else None,
                 "marketCap": None, "volume24h": float(q["quoteVolume"]) if q.get("quoteVolume") else None,
                 "updatedAt": result["updatedAt"], "source": "Binance Spot API",
                 "sourceUrl": "https://www.binance.com/en/markets/overview"
             }
-    usdc_usdt = rows.get("USDCUSDT")
-    if usdc_usdt and usdc_usdt.get("lastPrice"):
+    except Exception as exc:
+        print(f"Binance {symbol} ({meta['pair']}) warning:", exc)
+
+# USDT/USD proxy from Binance's USDCUSDT market, with explicit quote provenance.
+try:
+    r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
+        params={"symbol": "USDCUSDT"}, headers=HEADERS, timeout=20)
+    r.raise_for_status()
+    q = r.json()
+    if q.get("lastPrice"):
         result["assets"]["USDT"] = {
             "symbol": "USDT", "name": assets["USDT"]["name"], "kind": "crypto",
-            "price": 1 / float(usdc_usdt["lastPrice"]), "currency": "USD",
+            "price": 1 / float(q["lastPrice"]), "currency": "USD",
             "quoteCurrency": "USDC (inverse USDCUSDT)", "change24h": None,
             "marketCap": None, "volume24h": None, "updatedAt": result["updatedAt"],
             "source": "Binance Spot API", "sourceUrl": "https://www.binance.com/en/markets/overview"
         }
 except Exception as exc:
-    print("Binance primary update warning:", exc)
+    print("Binance USDT/USD proxy warning:", exc)
 
 # CoinGecko is a fallback only for crypto assets missing from Binance.
 missing_crypto = [symbol for symbol, meta in assets.items()
