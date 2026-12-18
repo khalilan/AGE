@@ -15,7 +15,7 @@ function extractFunction(name) {
     const ch = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch === "\\") escaped = true;
       else if (ch === quote) quote = null;
       continue;
     }
@@ -42,20 +42,21 @@ const migrationSource = [
 function makeStorage(initial = {}, { failOnKey = null } = {}) {
   const values = new Map(Object.entries(initial));
   const writes = [];
-  for (const [key, value] of values) Object.defineProperty(this, key, { value, writable: true, configurable: true, enumerable: true });
-  return {
+  const storage = {
     values, writes,
     getItem(key) { return values.has(key) ? values.get(key) : null; },
     setItem(key, value) {
       writes.push([key, String(value)]);
       if (key === failOnKey) throw new Error("quota exceeded");
       values.set(key, String(value));
-      Object.defineProperty(this, key, { value: String(value), writable: true, configurable: true, enumerable: true });
+      Object.defineProperty(storage, key, { value: String(value), writable: true, configurable: true, enumerable: true });
     },
-    removeItem(key) { values.delete(key); delete this[key]; },
+    removeItem(key) { values.delete(key); delete storage[key]; },
     key(index) { return [...values.keys()][index] ?? null; },
     get length() { return values.size; },
   };
+  for (const [key, value] of values) Object.defineProperty(storage, key, { value, writable: true, configurable: true, enumerable: true });
+  return storage;
 }
 
 function makeNode(tag) {
