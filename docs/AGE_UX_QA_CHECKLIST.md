@@ -36,6 +36,13 @@ It is not evidence that a browser test has already been performed.
 - [ ] All / Active / Suspended / Review filters produce the expected rows.
 - [ ] Search and filters compose correctly (test each filter with a non-empty query).
 - [ ] Selecting a symbol detail and returning to the market section works.
+- [ ] Symbol detail separates fundamental, technical, portfolio, quote, and event information.
+- [ ] Gold premium formula is explicit and warns about asynchronous NAV/market timestamps.
+- [ ] Global assets are grouped by crypto, tokenized assets, and international equities.
+- [ ] Rial/toman conversion identifies the FX rate source and timestamp.
+- [ ] Audit drill-down shows raw provider values side by side without auto-correction.
+- [ ] Reports identify the valuation snapshot and missing-data coverage.
+- [ ] Alert severity has text labels and never triggers trades.
 - [ ] Light/dark theme toggles repeatedly without losing readable contrast.
 - [ ] Reduced-motion preference suppresses smooth scrolling and transitions.
 
