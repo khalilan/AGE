@@ -118,7 +118,7 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 <div class="card"><div class="section-title"><span>ممیزی کیفیت داده بازار</span><span class="quality-state">پذیرش مشروط · فقط پایش</span></div>
 <p class="section-note">این صفحه وضعیت پوشش ROSHA و شواهد مقایسه با TSETMC را از هم جدا می‌کند. «۳۵ از ۳۵» به معنی پوشش نمادهاست، نه تأیید صحت همه قیمت‌های تاریخی.</p>
 <div class="quality-hero">
-<div class="quality-metric"><small>نمادهای پوشش‌داده‌شده</small><b id="qCoverage">35 / 35</b><small>۳۳ فعال · ۲ متوقف موقت</small></div>
+<div class="quality-metric"><small>نمادهای پوشش‌داده‌شده</small><b id="qCoverage">—</b><small>۳۳ فعال · ۲ متوقف موقت</small></div>
 <div class="quality-metric"><small>ردیف‌های تاریخی معامله‌دار با قیمت مفقود</small><b id="qMissingRows">9</b><small>در ۳ نماد هشداردهنده</small></div>
 <div class="quality-metric"><small>اختلاف عددی در ممیزی مقایسه‌ای</small><b>9</b><small>از مقایسه ROSHA/TSETMC مورخ 2026-12-18</small></div>
 <div class="quality-metric"><small>فیلد اختیاری مفقود در آخرین روز</small><b id="qLatestMissing">0</b><small>نبود فیلد اختیاری با قیمت مفقود تاریخی یکی نیست</small></div>
@@ -286,8 +286,8 @@ function renderAyar(){let g=data.find(x=>x.symbol==="عیار"),m=window.ageMark
 function readAmount(id){return Number(String($(id).value||"").replace(/,/g,""))||0}function formatAmountField(id){const v=readAmount(id);if(v>0)$(id).value=english(v,0)}function calcBubble(){let n=readAmount("nav"),m=readAmount("market");if(n>0&&m>0){let b=(m/n-1)*100;$("bubble").textContent=pct(b);$("bubble").style.color=b>0?"#f0c66d":"#6ed6a5";$("navDiff").textContent=fmt(m-n,0)+" ریال"}else{$("bubble").textContent="ثبت نشده";$("navDiff").textContent="—"}}
 function renderQuality(){
  const snap=window.ageMarketSnapshot||{},q=snap.dataQuality||{};
- const coverage=Object.keys(snap.symbols||{}).length||35;
- $("qCoverage").textContent=coverage+" / 35";
+ const coverage=Object.keys(snap.symbols||{}).length;
+ $("qCoverage").textContent=coverage?coverage+" / 35":"—";
  $("qMissingRows").textContent=String(q.historicalTradedRowsWithMissingPrices??9);
  $("qLatestMissing").textContent=String(q.latestMissingOptionalFieldCount??0);
  const warnings=(q.warningSymbols||["تکاردان","عیار","فجهان"]).join("، ");
