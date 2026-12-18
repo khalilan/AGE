@@ -353,7 +353,35 @@ const loadDigitalAssetsOriginal=loadDigitalAssets;
 loadDigitalAssets=async()=>{await loadDigitalAssetsOriginal();const snapshot=window.ageDigitalData;if(!snapshot)return;const stale=Object.values(snapshot.assets||{}).filter(x=>x.stale);for(const card of document.querySelectorAll(".asset-card")){const symbol=card.querySelector(".sym")?.textContent,asset=snapshot.assets?.[symbol];if(asset?.stale){const badge=document.createElement("span");badge.className="tag warn";badge.textContent="آخرین داده معتبر";card.querySelector(".asset-head")?.append(badge)}}if(stale.length){$("digitalStatus").textContent+=" · داده کهنه برای: "+stale.map(x=>x.symbol+" ("+(x.updatedAt||"—")+")").join("، ")}};
 const importLegacyHandler=$("importFile").onchange;
 $("exportJson").onclick=()=>{const backup={format:"age-local-backup",version:"2.1.0",exportedAt:new Date().toISOString(),localStorage:Object.fromEntries(Object.keys(localStorage).filter(key=>key.startsWith("age")).map(key=>[key,localStorage.getItem(key)]))};download(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),"age-portfolio-backup.json")};
-$("importFile").onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{const backup=JSON.parse(await file.text());if(backup.format==="age-local-backup"&&backup.localStorage&&typeof backup.localStorage==="object"){const entries=Object.entries(backup.localStorage);if(entries.some(([key,value])=>!/^age[A-Za-z0-9]+$/.test(key)||typeof value!=="string"))throw new Error("ساختار پشتیبان معتبر نیست.");for(const [key,value] of entries)localStorage.setItem(key,value);alert("پشتیبان بازیابی شد؛ صفحه برای بارگذاری داده‌ها دوباره باز می‌شود.");location.reload()}else{await importLegacyHandler(event)}}catch(error){alert("بازیابی پشتیبان ناموفق بود: "+error.message)}finally{event.target.value=""}};
+$("importFile").onchange=async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  const backup=JSON.parse(await file.text());
+  if(backup.format==="age-local-backup"&&backup.localStorage&&typeof backup.localStorage==="object"){
+   const entries=Object.entries(backup.localStorage);
+   if(entries.some(([key,value])=>!/^age[A-Za-z0-9]+$/.test(key)||typeof value!=="string"))throw new Error("ساختار پشتیبان معتبر نیست.");
+   const currentKeys=Object.keys(localStorage).filter(key=>key.startsWith("age"));
+   const preview=entries.slice(0,12).map(([key])=>key).join("، ");
+   const more=entries.length>12?" و "+(entries.length-12)+" کلید دیگر":"";
+   const message="پیش‌نمایش بازیابی پشتیبان\n\nکلیدهای موجود در فایل: "+entries.length+"\nکلیدهای فعلی مرورگر: "+currentKeys.length+"\nکلیدهای فایل: "+preview+more+"\n\nبا تأیید، مقادیر کلیدهای موجود در فایل جایگزین می‌شوند؛ کلیدهای فعلی که در فایل نیستند حذف نمی‌شوند. صفحه دوباره بارگذاری خواهد شد.\n\nآیا بازیابی را اجرا می‌کنید؟";
+   if(!confirm(message))return;
+   for(const [key,value] of entries)localStorage.setItem(key,value);
+   alert("پشتیبان بازیابی شد؛ صفحه برای بارگذاری داده‌ها دوباره باز می‌شود.");
+   location.reload();
+  }else{
+   if(Array.isArray(backup.data)&&backup.data.length===35){
+    const symbols=backup.data.map(x=>x?.symbol),unique=new Set(symbols);
+    if(unique.size!==35||BASE.some(x=>!unique.has(x.symbol))||symbols.some(x=>!BASE.some(y=>y.symbol===x)))throw new Error("فهرست نمادهای فایل پشتیبان با ۳۵ نماد رسمی مطابقت ندارد.");
+    const currentBySymbol=new Map(data.map(x=>[x.symbol,x]));
+    const changes=backup.data.filter(x=>{const current=currentBySymbol.get(x.symbol);return !current||["value","profit","profitPct","dailyPct"].some(k=>Number(current[k]??0)!==Number(x[k]??0))}).length;
+    const message="پیش‌نمایش ورود فایل پشتیبان\n\nنمادهای فایل: ۳۵\nنمادهای دارای اختلاف عددی با مرورگر فعلی: "+changes+"\n\nبا تأیید، اطلاعات پرتفوی و فیلدهای موجود در پشتیبان جایگزین می‌شوند. گزارش‌ها، تنظیمات و تعدادها طبق محتوای فایل بازیابی می‌شوند؛ یادداشت‌ها و تحلیل‌های جدیدتر که در فایل نیستند ممکن است از دست بروند.\n\nپیش از تأیید، یک نسخه پشتیبان از وضعیت فعلی تهیه کنید.\n\nآیا ورود فایل را اجرا می‌کنید؟";
+    if(!confirm(message))return;
+   }
+   await importLegacyHandler(event);
+  }
+ }catch(error){alert("بازیابی پشتیبان ناموفق بود: "+error.message)}
+ finally{event.target.value=""}
+};
 const loadDigitalWithStaleNotice=loadDigitalAssets;
 loadDigitalAssets=async()=>{await loadDigitalWithStaleNotice();const snapshot=window.ageDigitalData;if(snapshot?.fx?.stale)$("digitalStatus").textContent+=" · نرخ تبدیل قدیمی است (آخرین به‌روزرسانی: "+(snapshot.fx.updatedAt||"—")+")";if(Object.values(snapshot?.localBenchmarks||{}).some(item=>item.stale))$("digitalStatus").textContent+=" · قیمت مرجع طلا/سکه قدیمی است"};
 window.AGE_AUTH_READY.then(authenticated=>{if(!authenticated)return;render();showOfficialPortfolioMigration();loadMarketData();loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});setInterval(loadMarketData,300000);setInterval(()=>loadDigitalAssets().then(refreshTradeSelect),300000);});
