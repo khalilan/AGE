@@ -1,0 +1,33 @@
+name: Diagnose TSETMC connectivity (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tsetmc-connectivity-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Run anonymous DNS, TCP and HTTP checks
+        run: python scripts/test_tsetmc_connectivity.py
+
+      - name: Upload diagnostic result
+        if: always() && hashFiles('artifacts/tsetmc_connectivity.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsetmc-connectivity-diagnostic
+          path: artifacts/tsetmc_connectivity.json
+          if-no-files-found: warn
+          retention-days: 7

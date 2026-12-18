@@ -2,7 +2,7 @@ name: Build ROSHA market snapshot (staging only)
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: rosha-market-staging-snapshot
   cancel-in-progress: false
@@ -27,6 +27,22 @@ jobs:
         env:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
         run: python scripts/update_rosha_market.py
+      - name: Ensure staging branch only
+        if: github.ref_name != 'feature/dual-market-api-selection'
+        run: |
+          echo "This workflow may publish snapshots only to feature/dual-market-api-selection."
+          exit 1
+      - name: Publish snapshot to staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market_rosha.json
+          if git diff --cached --quiet; then
+            echo "Snapshot is unchanged; no commit is needed."
+          else
+            git commit -m "Update ROSHA staging market snapshot"
+            git push origin "HEAD:refs/heads/feature/dual-market-api-selection"
+          fi
       - name: Upload candidate snapshot for review
         uses: actions/upload-artifact@v4
         with:

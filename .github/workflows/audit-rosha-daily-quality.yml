@@ -13,12 +13,12 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout AGE
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -28,10 +28,46 @@ jobs:
       - name: Install dependency
         run: python -m pip install --upgrade requests
 
+      - name: Verify selected branch and audit version
+        run: |
+          echo "GITHUB_REF=$GITHUB_REF"
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          git rev-parse HEAD
+          grep -n 'audit_version' scripts/audit_rosha_daily_quality.py
+          grep -n 'MIN_REQUEST_INTERVAL_SECONDS' scripts/audit_rosha_daily_quality.py
+
+      - name: Run anonymous TSETMC connectivity diagnostic
+        run: python scripts/test_tsetmc_connectivity.py
+
+      - name: Upload TSETMC connectivity diagnostic
+        if: always() && hashFiles('artifacts/tsetmc_connectivity.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsetmc-connectivity-diagnostic
+          path: artifacts/tsetmc_connectivity.json
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Run read-only ROSHA quality audit
         env:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
         run: python scripts/audit_rosha_daily_quality.py
+
+      - name: Diagnose ROSHA daily-history limit for three symbols
+        env:
+          ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
+        run: python scripts/diagnose_rosha_history_limit.py
+
+      - name: Upload ROSHA history-limit diagnostic
+        if: always() && hashFiles('artifacts/rosha_history_limit_diagnostic.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosha-history-limit-diagnostic
+          path: artifacts/rosha_history_limit_diagnostic.json
+          if-no-files-found: warn
+          retention-days: 7
+
+
 
       - name: Upload raw data and quality summary
         if: always() && hashFiles('artifacts/rosha_daily_quality_summary.json') != ''
@@ -43,3 +79,30 @@ jobs:
             artifacts/rosha_daily_quality_summary.json
           if-no-files-found: warn
           retention-days: 7
+
+  tsetmc-windows-connectivity:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout AGE
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run anonymous TSETMC connectivity diagnostic
+        run: python scripts/test_tsetmc_connectivity.py
+
+      - name: Upload Windows TSETMC diagnostic
+        if: always() && hashFiles('artifacts/tsetmc_connectivity.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsetmc-connectivity-windows
+          path: artifacts/tsetmc_connectivity.json
+          if-no-files-found: warn
+          retention-days: 7
+

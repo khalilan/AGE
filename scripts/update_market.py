@@ -267,13 +267,42 @@ for missing_symbol in missing:
     )
     unmatched_diagnostics[missing_symbol] = candidates[:5]
 
+
+# The user confirmed these two holdings are temporarily suspended.
+# Keep them in the 35-symbol snapshot, but never present stale exchange values as live quotes.
+TEMPORARILY_SUSPENDED = {"فپردیس", "شتبریز"}
+for suspended_symbol in TEMPORARILY_SUSPENDED:
+    if suspended_symbol in matched:
+        quote_record = matched[suspended_symbol]
+        for field in (
+            "marketPrice", "priceChange", "dailyPct", "lastPrice",
+            "lastPriceChange", "lastPricePct", "firstPrice",
+            "lowPrice", "highPrice", "volume", "tradeCount", "tradeValue",
+        ):
+            quote_record[field] = None
+        quote_record["tradingStatus"] = "temporarily_suspended"
+        quote_record["tradingStatusLabel"] = "بسته / متوقف از معامله"
+    else:
+        # Keep the portfolio symbol represented even if the provider omits it while suspended.
+        matched[suspended_symbol] = {
+            "symbol": suspended_symbol,
+            "marketPrice": None,
+            "lastPrice": None,
+            "dailyPct": None,
+            "tradingStatus": "temporarily_suspended",
+            "tradingStatusLabel": "بسته / متوقف از معامله",
+        }
+
+
 result = {
     "source": "BrsApi / TSETMC AllSymbols",
     "typesQueried": [1, 2],
     "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "requestedCount": len(SYMBOLS),
     "matchedCount": len(matched),
-    "missingSymbols": missing,
+    "missingSymbols": [symbol for symbol in missing if symbol not in TEMPORARILY_SUSPENDED],
+    "temporarilyClosedSymbols": sorted(TEMPORARILY_SUSPENDED),
+    "activeSymbolsCount": len(SYMBOLS) - len(TEMPORARILY_SUSPENDED),
     "unmatchedDiagnostics": unmatched_diagnostics,
     "ayarNAV": ayar_nav,
     "symbols": matched,
@@ -281,9 +310,10 @@ result = {
 
 out = ROOT / "data/market.json"
 out.parent.mkdir(parents=True, exist_ok=True)
-tmp = out.with_suffix(".tmp")
-tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-tmp.replace(out)
+for target in (out, ROOT / "data/market_brsapi.json"):
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(target)
 print(
     f"Updated {len(matched)}/{len(SYMBOLS)} symbols; "
     f"missing: {', '.join(missing) if missing else 'none'}"

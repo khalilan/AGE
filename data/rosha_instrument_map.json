@@ -5,7 +5,7 @@
   "tested_at": "2026-12-15T11:16:12+00:00",
   "portfolio_data_modified": false,
   "production_price_feed_switched": false,
-  "policy": "For duplicate exact ticker matches, selected the sole active candidate. Inactive unique matches are retained and flagged for price verification. Quote validation is pending.",
+  "policy": "The two user-confirmed temporarily suspended symbols remain in the 35-symbol portfolio and historical records. Current quotes are suppressed in both provider snapshots; mapping/price verification resumes after reopening.",
   "summary": {
     "requested_symbols": 35,
     "mapped_symbols": 35,
@@ -13,7 +13,8 @@
       "غویتا",
       "وسرمایه"
     ],
-    "inactive_selected_symbols": [
+    "inactive_selected_symbols": [],
+    "temporarily_suspended_symbols": [
       "فپردیس",
       "شتبریز"
     ]
@@ -197,7 +198,9 @@
       "ticker_latin": "PRDT1",
       "active": false,
       "flow": 2,
-      "status": "needs_price_verification"
+      "status": "temporarily_suspended",
+      "trading_status": "temporarily_suspended",
+      "status_note": "تعلیق موقت معاملات طبق اعلام کاربر؛ بررسی نگاشت قیمت پس از بازگشایی"
     },
     "مایکت": {
       "ins_code": "23163370927660164",
@@ -269,7 +272,9 @@
       "ticker_latin": "TBRZ1",
       "active": false,
       "flow": 1,
-      "status": "needs_price_verification"
+      "status": "temporarily_suspended",
+      "trading_status": "temporarily_suspended",
+      "status_note": "تعلیق موقت معاملات طبق اعلام کاربر؛ بررسی نگاشت قیمت پس از بازگشایی"
     },
     "لبن": {
       "ins_code": "39485921411827022",
