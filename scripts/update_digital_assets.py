@@ -14,17 +14,17 @@ if OUT.exists():
     if not isinstance(previous, dict):
         raise SystemExit("Previous digital asset snapshot has an invalid structure; refusing to overwrite it.")
 assets = {
-    "USDT": {"name": "تتر", "kind": "crypto", "provider": "CoinGecko", "id": "tether"},
-    "XAUT": {"name": "تترگلد", "kind": "crypto", "provider": "CoinGecko", "id": "tether-gold"},
-    "PAXG": {"name": "پکس گلد", "kind": "crypto", "provider": "CoinGecko", "id": "pax-gold"},
-    "BTC": {"name": "بیت‌کوین", "kind": "crypto", "provider": "CoinGecko", "id": "bitcoin"},
-    "LINK": {"name": "چین‌لینک", "kind": "crypto", "provider": "CoinGecko", "id": "chainlink"},
-    "SOL": {"name": "سولانا", "kind": "crypto", "provider": "CoinGecko", "id": "solana"},
-    "ETH": {"name": "اتریوم", "kind": "crypto", "provider": "CoinGecko", "id": "ethereum"},
-    "USOon": {"name": "صندوق نفت USO (توکنیزه‌شده)", "kind": "tokenized-etf", "provider": "CoinMarketCap public endpoint", "id": "39250"},
-    "ANT": {"name": "Anthropic", "kind": "us-stock", "provider": "Yahoo Finance chart", "id": "ANT"},
+    "USDT": {"name": "تتر", "kind": "crypto", "provider": "Binance", "pair": "USDCUSDT"},
+    "XAUT": {"name": "تترگلد", "kind": "crypto", "provider": "Binance", "pair": "XAUTUSDT", "fallbackId": "tether-gold"},
+    "PAXG": {"name": "پکس گلد", "kind": "crypto", "provider": "Binance", "pair": "PAXGUSDT", "fallbackId": "pax-gold"},
+    "BTC": {"name": "بیت‌کوین", "kind": "crypto", "provider": "Binance", "pair": "BTCUSDT", "fallbackId": "bitcoin"},
+    "LINK": {"name": "چین‌لینک", "kind": "crypto", "provider": "Binance", "pair": "LINKUSDT", "fallbackId": "chainlink"},
+    "SOL": {"name": "سولانا", "kind": "crypto", "provider": "Binance", "pair": "SOLUSDT", "fallbackId": "solana"},
+    "ETH": {"name": "اتریوم", "kind": "crypto", "provider": "Binance", "pair": "ETHUSDT", "fallbackId": "ethereum"},
+    "USOon": {"name": "صندوق نفت USO (توکنیزه‌شده)", "kind": "tokenized-etf", "provider": "CoinMarketCap", "id": "39250"},
+    "ANT": {"name": "Anthropic (Robinhood)", "kind": "tokenized-stock", "provider": "CoinMarketCap", "id": "42896", "robinhoodSymbol": "ANT"},
 }
-result = {"source": "CoinGecko / CoinMarketCap / Yahoo Finance", "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "assets": {}, "fx": {"usdToIrr": None, "source": "ArzDigital API", "updatedAt": None}}
+result = {"source": "Binance (primary) / CoinGecko (fallback) / CoinMarketCap (tokenized assets)", "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "assets": {}, "fx": {"usdToIrr": None, "source": "ArzDigital API", "updatedAt": None}}
 # ArzDigital: one batched request for USD, 18K gold and Emami coin.
 # The API key is kept in GitHub Actions Secrets; never place it in client-side HTML.
 arz_key = os.getenv("ARZDIGITAL_API_KEY", "").strip()
@@ -130,102 +130,161 @@ else:
     result["arzdigital"] = {"status": "not_configured",
         "message": "Add ARZDIGITAL_API_KEY to GitHub Actions repository secrets."}
 
-ids = ",".join(v["id"] for k,v in assets.items() if v["provider"] == "CoinGecko")
+# Binance is the sole primary market source for crypto spot quotes.
+# Quotes are denominated in USDT; USDT/USD is treated as a near-parity reference,
+# while the exact quote currency is preserved in quoteCurrency.
+crypto_pairs = {symbol: meta["pair"] for symbol, meta in assets.items()
+                if meta.get("kind") == "crypto" and meta.get("pair") and symbol != "USDT"}
 try:
-    headers = dict(HEADERS)
-    if os.getenv("COINGECKO_API_KEY"):
-        headers["x-cg-demo-api-key"] = os.environ["COINGECKO_API_KEY"].strip()
-    r = requests.get("https://api.coingecko.com/api/v3/simple/price",
-        params={"ids": ids, "vs_currencies": "usd", "include_market_cap": "true",
-                "include_24hr_vol": "true", "include_24hr_change": "true", "include_last_updated_at": "true"},
-        headers=headers, timeout=30)
+    requested_pairs = list(crypto_pairs.values()) + ["USDCUSDT"]
+    r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
+        params={"symbols": json.dumps(requested_pairs, separators=(",", ":"))},
+        headers=HEADERS, timeout=25)
     r.raise_for_status()
-    cg = r.json()
-    for symbol, meta in assets.items():
-        if meta["provider"] != "CoinGecko": continue
-        q = cg.get(meta["id"], {})
-        if "usd" in q:
-            result["assets"][symbol] = {"symbol":symbol,"name":meta["name"],"kind":meta["kind"],
-                "price":q.get("usd"),"currency":"USD","change24h":q.get("usd_24h_change"),
-                "marketCap":q.get("usd_market_cap"),"volume24h":q.get("usd_24h_vol"),
-                "updatedAt":datetime.fromtimestamp(q["last_updated_at"],timezone.utc).isoformat() if q.get("last_updated_at") else None,
-                "source":"CoinGecko","sourceUrl":"https://www.coingecko.com/"}
+    rows = {x.get("symbol"): x for x in r.json() if isinstance(x, dict)}
+    for symbol, pair in crypto_pairs.items():
+        q = rows.get(pair)
+        if q and q.get("lastPrice") is not None:
+            result["assets"][symbol] = {
+                "symbol": symbol, "name": assets[symbol]["name"], "kind": "crypto",
+                "price": float(q["lastPrice"]), "currency": "USDT", "quoteCurrency": "USDT",
+                "change24h": float(q["priceChangePercent"]) if q.get("priceChangePercent") is not None else None,
+                "marketCap": None, "volume24h": float(q["quoteVolume"]) if q.get("quoteVolume") else None,
+                "updatedAt": result["updatedAt"], "source": "Binance Spot API",
+                "sourceUrl": "https://www.binance.com/en/markets/overview"
+            }
+    usdc_usdt = rows.get("USDCUSDT")
+    if usdc_usdt and usdc_usdt.get("lastPrice"):
+        result["assets"]["USDT"] = {
+            "symbol": "USDT", "name": assets["USDT"]["name"], "kind": "crypto",
+            "price": 1 / float(usdc_usdt["lastPrice"]), "currency": "USD",
+            "quoteCurrency": "USDC (inverse USDCUSDT)", "change24h": None,
+            "marketCap": None, "volume24h": None, "updatedAt": result["updatedAt"],
+            "source": "Binance Spot API", "sourceUrl": "https://www.binance.com/en/markets/overview"
+        }
 except Exception as exc:
-    print("CoinGecko update warning:", exc)
+    print("Binance primary update warning:", exc)
 
-# If CoinGecko is rate-limited or requires a key, use Binance public spot tickers.
-if not any(result["assets"].get(s, {}).get("price") is not None for s in ("USDT","XAUT","PAXG","BTC","LINK","SOL","ETH")):
-    pairs = {"USDT":"USDTUSDC","XAUT":"XAUTUSDT","PAXG":"PAXGUSDT","BTC":"BTCUSDT",
-             "LINK":"LINKUSDT","SOL":"SOLUSDT","ETH":"ETHUSDT"}
+# CoinGecko is a fallback only for crypto assets missing from Binance.
+missing_crypto = [symbol for symbol, meta in assets.items()
+                  if meta.get("kind") == "crypto"
+                  and result["assets"].get(symbol, {}).get("price") is None
+                  and meta.get("fallbackId")]
+if missing_crypto:
+    ids = ",".join(assets[s]["fallbackId"] for s in missing_crypto)
     try:
-        r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
-            params={"symbols": json.dumps(list(pairs.values()), separators=(",",":"))},
-            headers=HEADERS, timeout=25)
+        headers = dict(HEADERS)
+        if os.getenv("COINGECKO_API_KEY"):
+            headers["x-cg-demo-api-key"] = os.environ["COINGECKO_API_KEY"].strip()
+        r = requests.get("https://api.coingecko.com/api/v3/simple/price",
+            params={"ids": ids, "vs_currencies": "usd", "include_market_cap": "true",
+                    "include_24hr_vol": "true", "include_24hr_change": "true",
+                    "include_last_updated_at": "true"}, headers=headers, timeout=30)
         r.raise_for_status()
-        rows = {x.get("symbol"):x for x in r.json()}
-        for symbol, pair in pairs.items():
-            q = rows.get(pair)
-            if q and q.get("lastPrice") is not None:
-                result["assets"][symbol] = {"symbol":symbol,"name":assets[symbol]["name"],
-                    "kind":"crypto","price":float(q["lastPrice"]),"currency":"USD",
-                    "change24h":float(q["priceChangePercent"]),"marketCap":None,
-                    "volume24h":float(q["quoteVolume"]) if q.get("quoteVolume") else None,
-                    "updatedAt":result["updatedAt"],"source":"Binance Spot API",
-                    "sourceUrl":"https://www.binance.com/en/markets/overview"}
+        cg = r.json()
+        for symbol in missing_crypto:
+            q = cg.get(assets[symbol]["fallbackId"], {})
+            if q.get("usd") is not None:
+                result["assets"][symbol] = {
+                    "symbol": symbol, "name": assets[symbol]["name"], "kind": "crypto",
+                    "price": q.get("usd"), "currency": "USD", "quoteCurrency": "USD",
+                    "change24h": q.get("usd_24h_change"), "marketCap": q.get("usd_market_cap"),
+                    "volume24h": q.get("usd_24h_vol"),
+                    "updatedAt": datetime.fromtimestamp(q["last_updated_at"], timezone.utc).isoformat()
+                        if q.get("last_updated_at") else None,
+                    "source": "CoinGecko (Binance fallback)", "sourceUrl": "https://www.coingecko.com/"
+                }
     except Exception as exc:
-        print("Binance fallback warning:", exc)
+        print("CoinGecko fallback warning:", exc)
 
-# USOon: CoinMarketCap's public/keyless simple-price endpoint (asset ID 39250).
-try:
-    r = requests.get("https://pro-api.coinmarketcap.com/public-api/v2/simple/price",
-        params={"id":"39250","convert":"USD"}, headers=HEADERS, timeout=25)
-    r.raise_for_status()
-    root = r.json().get("data", {})
-    # CoinMarketCap may return data as either an ID-keyed object or a list.
+def fetch_cmc_asset(asset_id):
+    """Read one CoinMarketCap keyless simple-price record without assuming object/list shape."""
+    response = requests.get(
+        "https://pro-api.coinmarketcap.com/public-api/v2/simple/price",
+        params={"id": str(asset_id), "convert": "USD"}, headers=HEADERS, timeout=25)
+    response.raise_for_status()
+    payload = response.json()
+    root = payload.get("data", {}) if isinstance(payload, dict) else {}
     if isinstance(root, list):
-        item = next(
-            (row for row in root if isinstance(row, dict)
-             and (str(row.get("id")) == "39250" or row.get("symbol") == "USOon")),
-            root[0] if len(root) == 1 and isinstance(root[0], dict) else {},
-        )
+        item = next((x for x in root if isinstance(x, dict)
+                     and str(x.get("id")) == str(asset_id)), root[0] if len(root) == 1 else {})
     elif isinstance(root, dict):
-        item = root.get("39250") or root.get(39250) or {}
+        item = root.get(str(asset_id)) or root.get(asset_id) or {}
+        if not item and root.get("id") is not None:
+            item = root
     else:
         item = {}
-    raw_quote = item.get("quote") or {}
-    if isinstance(raw_quote, list):
-        quote = next(
-            (row for row in raw_quote if isinstance(row, dict)
-             and str(row.get("currency") or row.get("symbol") or "").upper() == "USD"),
-            raw_quote[0] if len(raw_quote) == 1 and isinstance(raw_quote[0], dict) else {},
-        )
-    elif isinstance(raw_quote, dict):
-        quote = raw_quote.get("USD") or raw_quote
+    quote = item.get("quote") or {}
+    if isinstance(quote, list):
+        quote = next((x for x in quote if isinstance(x, dict)
+                      and str(x.get("currency") or x.get("symbol") or "").upper() == "USD"),
+                     quote[0] if len(quote) == 1 else {})
+    elif isinstance(quote, dict):
+        quote = quote.get("USD") or quote
     else:
         quote = {}
-    if quote.get("price") is not None:
-        result["assets"]["USOon"] = {"symbol":"USOon","name":assets["USOon"]["name"],"kind":"tokenized-etf",
-            "price":quote.get("price"),"currency":"USD","change24h":quote.get("percent_change_24h"),
-            "marketCap":quote.get("market_cap"),"volume24h":quote.get("volume_24h"),
-            "updatedAt":quote.get("last_updated"),"source":"CoinMarketCap","sourceUrl":"https://app.ondo.finance/assets/usoon"}
-except Exception as exc:
-    print("USOon update warning:", exc)
+    return item, quote
 
-# Anthropic is a Nasdaq-listed share under ANT, not a cryptocurrency.
+# CoinMarketCap supplies tokenized ETF / tokenized stock quotes, including ANT.
+for symbol in ("USOon", "ANT"):
+    meta = assets[symbol]
+    try:
+        item, quote = fetch_cmc_asset(meta["id"])
+        if quote.get("price") is not None:
+            result["assets"][symbol] = {
+                "symbol": symbol, "name": meta["name"], "kind": meta["kind"],
+                "price": float(quote["price"]), "currency": "USD", "quoteCurrency": "USD",
+                "change24h": quote.get("percent_change_24h"),
+                "marketCap": quote.get("market_cap"), "volume24h": quote.get("volume_24h"),
+                "updatedAt": quote.get("last_updated") or item.get("last_updated"),
+                "source": "CoinMarketCap", "sourceUrl": (
+                    "https://coinmarketcap.com/currencies/anthropic-robinhood/" if symbol == "ANT"
+                    else "https://coinmarketcap.com/currencies/ondo-us-dollar-yield/")
+            }
+    except Exception as exc:
+        print(f"CoinMarketCap {symbol} update warning:", exc)
+
+# Robinhood official metadata validation for tokenized stock symbols.
 try:
-    r = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/ANT",
-        params={"range":"5d","interval":"1d"}, headers=HEADERS, timeout=25)
+    r = requests.get("https://api.robinhood.com/rhj/assets", headers=HEADERS, timeout=25)
     r.raise_for_status()
-    chart = r.json()["chart"]["result"][0]
-    meta = chart.get("meta", {})
-    price = meta.get("regularMarketPrice")
-    if price is not None:
-        result["assets"]["ANT"] = {"symbol":"ANT","name":"Anthropic","kind":"us-stock","price":price,
-            "currency":meta.get("currency","USD"),"change24h":None,"marketCap":None,"volume24h":None,
-            "updatedAt":datetime.fromtimestamp(meta["regularMarketTime"],timezone.utc).isoformat() if meta.get("regularMarketTime") else None,
-            "source":"Yahoo Finance","sourceUrl":"https://finance.yahoo.com/quote/ANT/"}
+    payload = r.json()
+    rows = payload if isinstance(payload, list) else (
+        payload.get("assets") or payload.get("results") or payload.get("data") or [])
+    if isinstance(rows, dict):
+        rows = list(rows.values())
+    rh_asset = next((x for x in rows if isinstance(x, dict)
+                     and str(x.get("tokenSymbol") or x.get("symbol") or "").upper() == "ANT"), None)
+    ant = result["assets"].setdefault("ANT", {
+        "symbol": "ANT", "name": assets["ANT"]["name"], "kind": "tokenized-stock",
+        "price": None, "currency": "USD", "change24h": None, "marketCap": None,
+        "volume24h": None, "updatedAt": None, "source": "CoinMarketCap",
+        "sourceUrl": "https://coinmarketcap.com/currencies/anthropic-robinhood/"
+    })
+    if rh_asset:
+        ant["officialValidation"] = {
+            "provider": "Robinhood Chain API", "status": "matched",
+            "tokenSymbol": rh_asset.get("tokenSymbol") or rh_asset.get("symbol"),
+            "tokenName": rh_asset.get("tokenName") or rh_asset.get("name"),
+            "assetId": rh_asset.get("id"),
+            "currentMultiplier": rh_asset.get("currentMultiplier"),
+            "deployments": rh_asset.get("deployments"),
+            "tradingCapabilities": rh_asset.get("tradingCapabilities")
+        }
+    else:
+        ant["officialValidation"] = {
+            "provider": "Robinhood Chain API", "status": "not_found",
+            "message": "ANT was not present in the official Robinhood assets response."
+        }
 except Exception as exc:
-    print("ANT update warning:", exc)
+    print("Robinhood official metadata validation warning:", exc)
+    ant = result["assets"].setdefault("ANT", {
+        "symbol": "ANT", "name": assets["ANT"]["name"], "kind": "tokenized-stock",
+        "price": None, "currency": "USD", "change24h": None, "marketCap": None,
+        "volume24h": None, "updatedAt": None, "source": "CoinMarketCap",
+        "sourceUrl": "https://coinmarketcap.com/currencies/anthropic-robinhood/"
+    })
+    ant["officialValidation"] = {"provider": "Robinhood Chain API", "status": "unavailable"}
 
 for symbol, meta in assets.items():
     result["assets"].setdefault(symbol, {"symbol":symbol,"name":meta["name"],"kind":meta["kind"],
