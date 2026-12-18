@@ -204,7 +204,7 @@ function showOfficialPortfolioMigration(){
   for(const item of samples){const li=document.createElement("li");li.textContent=item.symbol+" — "+item.fields.join("، ");list.append(li)}
   if(plan.differences.length>samples.length){const li=document.createElement("li");li.textContent="و "+(plan.differences.length-samples.length)+" نماد دیگر";list.append(li)}
   if(plan.differences.length)dialog.append(list);
-  const keep=document.createElement("p");keep.textContent="در صورت تأیید: ارزش، سود و زیان و درصدهای رسمی از فایل مبنا جایگزین می‌شوند؛ یادداشت‌ها و تحلیل‌های دستی، تعداد سهام، سهام جایزه، حق تقدم، گزارش‌ها و تنظیمات جداگانه حفظ می‌شوند.";
+  const keep=document.createElement("p");keep.textContent="در صورت تأیید: ارزش، سود و زیان و درصدهای رسمی از فایل مبنا جایگزین می‌شوند؛ یادداشت‌ها و تحلیل‌های دستی، تعداد سهام، سهام جایزه، حق تقدم، گزارش‌ها و تنظیمات جداگانه حفظ می‌شوند. پیش از تغییر، نسخه پشتیبان خودکار از کلیدهای AGE در همین مرورگر ذخیره می‌شود.";
   dialog.append(keep);
   const caution=document.createElement("p");caution.textContent="این عملیات قیمت بازار زنده را به‌روزرسانی نمی‌کند و داده‌های بنیادی، NAV یا رویدادهای ثبت‌نشده را تولید نمی‌کند.";
   dialog.append(caution);
@@ -217,6 +217,12 @@ function showOfficialPortfolioMigration(){
   const latest=buildOfficialPortfolioMigrationPlan();
   if(latest.blocked){alert(latest.reason);apply.disabled=true;return}
   const previous=Array.isArray(data)?data:[];
+  const backupKey="agePortfolioPreMigrationBackup_20261219_v1";
+  if(localStorage.getItem(backupKey)===null){
+   const snapshot=Object.fromEntries(Object.keys(localStorage).filter(key=>key.startsWith("age")&&key!==backupKey).map(key=>[key,localStorage.getItem(key)]));
+   try{localStorage.setItem(backupKey,JSON.stringify({createdAt:new Date().toISOString(),reason:"before official portfolio migration",localStorage:snapshot}))}
+   catch(error){alert("به‌دلیل ناموفق بودن تهیه نسخه پشتیبان، مهاجرت انجام نشد: "+error.message);return}
+  }
   const oldBySymbol=new Map(previous.map(x=>[x.symbol,x]));
   data=BASE.map(official=>{
    const old=oldBySymbol.get(official.symbol)||{};
