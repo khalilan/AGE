@@ -327,10 +327,23 @@ async function loadMarketData(){
  for(const source of order){
   try{
    const file=source==="rosha"?"data/market_rosha.json":"data/market_brsapi.json";
-   let response=await fetch(file+"?t="+Date.now(),{cache:"no-store"});
-   if(!response.ok&&source==="brsapi")response=await fetch("data/market.json?t="+Date.now(),{cache:"no-store"});
-   if(!response.ok)throw new Error("HTTP "+response.status);
-   const snapshot=await response.json();
+   let response=null,snapshot=null;
+   if(source==="rosha"){
+    const compressed=await fetch("data/market_rosha.json.gz?t="+Date.now(),{cache:"no-store"});
+    if(compressed.ok&&"DecompressionStream" in window){
+     const stream=compressed.body.pipeThrough(new DecompressionStream("gzip"));
+     snapshot=await new Response(stream).json();
+    }else{
+     response=await fetch(file+"?t="+Date.now(),{cache:"no-store"});
+     if(!response.ok)throw new Error("HTTP "+response.status);
+     snapshot=await response.json();
+    }
+   }else{
+    response=await fetch(file+"?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok&&source==="brsapi")response=await fetch("data/market.json?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    snapshot=await response.json();
+   }
    if(!snapshot.symbols||!Object.keys(snapshot.symbols).length)throw new Error("ساختار یا داده نمادها نامعتبر است");
    const count=Object.keys(snapshot.symbols).length;
    const suspended=snapshot.temporarilyClosedSymbols||[];
