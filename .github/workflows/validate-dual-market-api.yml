@@ -68,7 +68,8 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     continue-on-error: true
-    timeout-minutes: 30
+    continue-on-error: true
+    timeout-minutes: 20
     steps:
       - name: Checkout pull request only
         uses: actions/checkout@v4
@@ -109,6 +110,10 @@ jobs:
       - name: Fetch isolated ROSHA daily snapshot
         env:
           ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
+          ROSHA_TOTAL_TIMEOUT_SECONDS: "720"
+          ROSHA_REQUEST_TIMEOUT_SECONDS: "20"
+          ROSHA_MAX_ATTEMPTS: "2"
+          ROSHA_RETRY_MAX_DELAY_SECONDS: "10"
         run: python scripts/update_rosha_market.py
       - name: Upload ROSHA test snapshot
         if: always()
