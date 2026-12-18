@@ -113,7 +113,8 @@ jobs:
           ROSHA_TOTAL_TIMEOUT_SECONDS: "720"
           ROSHA_REQUEST_TIMEOUT_SECONDS: "20"
           ROSHA_MAX_ATTEMPTS: "2"
-          ROSHA_RETRY_MAX_DELAY_SECONDS: "10"
+          ROSHA_RETRY_MAX_DELAY_SECONDS: "60"
+          ROSHA_REQUEST_INTERVAL_SECONDS: "7"
         run: python scripts/update_rosha_market.py
       - name: Upload ROSHA test snapshot
         if: always()
