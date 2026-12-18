@@ -35,32 +35,50 @@ def number(value):
     return result if math.isfinite(result) else None
 
 
-def get_with_retry(session, url, timeout=30, max_attempts=4):
-    """Retry transient ROSHA throttling and server errors without publishing partial data."""
+def get_with_retry(session, url, timeout=30, max_attempts=3, budget_seconds=45):
+    """Retry transient failures within a bounded per-instrument time budget."""
+    deadline = time.monotonic() + budget_seconds
     for attempt in range(max_attempts):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise requests.Timeout(f"ROSHA request exceeded {budget_seconds}s budget")
+        request_timeout = (min(10, remaining), min(timeout, remaining))
         try:
-            response = session.get(url, timeout=timeout)
-        except requests.RequestException:
-            if attempt == max_attempts - 1:
+            response = session.get(url, timeout=request_timeout)
+        except requests.RequestException as exc:
+            remaining = deadline - time.monotonic()
+            if attempt == max_attempts - 1 or remaining <= 0:
                 raise
-            delay = 15 * (2 ** attempt)
-            print(f"ROSHA transient connection error; retrying in {delay}s")
+            delay = min(5 * (2 ** attempt), max(0, remaining - 1))
+            print(
+                f"ROSHA transient connection error ({type(exc).__name__}); "
+                f"retry {attempt + 1}/{max_attempts - 1} in {delay:.0f}s",
+                flush=True,
+            )
+            if delay <= 0:
+                raise
             time.sleep(delay)
             continue
 
         if response.status_code == 429 or 500 <= response.status_code < 600:
-            if attempt == max_attempts - 1:
-                response.raise_for_status()
+            status_code = response.status_code
             retry_after = response.headers.get("Retry-After", "").strip()
-            try:
-                delay = max(1, min(int(float(retry_after)), 180)) if retry_after else 15 * (2 ** attempt)
-            except ValueError:
-                delay = 15 * (2 ** attempt)
             response.close()
+            remaining = deadline - time.monotonic()
+            if attempt == max_attempts - 1 or remaining <= 1:
+                raise requests.HTTPError(f"ROSHA temporary HTTP {status_code}; retry budget exhausted")
+            try:
+                requested_delay = max(1, min(int(float(retry_after)), 30)) if retry_after else 5 * (2 ** attempt)
+            except ValueError:
+                requested_delay = 5 * (2 ** attempt)
+            delay = min(requested_delay, max(0, remaining - 1))
             print(
-                f"ROSHA temporary HTTP {response.status_code}; "
-                f"retry {attempt + 1}/{max_attempts - 1} in {delay}s"
+                f"ROSHA temporary HTTP {status_code}; "
+                f"retry {attempt + 1}/{max_attempts - 1} in {delay:.0f}s",
+                flush=True,
             )
+            if delay <= 0:
+                raise requests.HTTPError(f"ROSHA temporary HTTP {status_code}; no retry budget remains")
             time.sleep(delay)
             continue
 
@@ -92,8 +110,10 @@ def main():
             time.sleep(DELAY_SECONDS)
         code = str(instrument.get("ins_code", "")).strip()
         endpoint = f"/instruments/{quote(code, safe='')}/daily"
+        started_at = time.monotonic()
+        print(f"ROSHA request started {index + 1}/35: {symbol}", flush=True)
         try:
-            response = get_with_retry(session, BASE_URL + endpoint, timeout=30)
+            response = get_with_retry(session, BASE_URL + endpoint, timeout=30, max_attempts=3, budget_seconds=45)
             payload = response.json()
             if isinstance(payload, dict):
                 rows = payload.get("rows")
@@ -106,6 +126,11 @@ def main():
                 raise ValueError("Unrecognized ROSHA response structure")
             if not isinstance(rows, list) or not rows:
                 raise ValueError("ROSHA returned no daily rows")
+            print(
+                f"ROSHA response received for {symbol}: {len(rows)} rows "
+                f"in {time.monotonic() - started_at:.1f}s",
+                flush=True,
+            )
             if response_ticker is not None and response_ticker != symbol:
                 raise ValueError("ROSHA ticker does not match requested symbol")
             if response_code is not None and str(response_code) != code:
@@ -178,6 +203,11 @@ def main():
                 "historicalTradedRowsWithMissingPrices": historical_missing_rows,
                 "mappingActive": instrument.get("active"),
             })
+            print(
+                f"ROSHA completed {index + 1}/35: {symbol} "
+                f"({time.monotonic() - started_at:.1f}s)",
+                flush=True,
+            )
         except (requests.RequestException, ValueError, TypeError) as exc:
             if symbol in TEMPORARILY_SUSPENDED:
                 symbols[symbol] = {
@@ -198,10 +228,14 @@ def main():
                     "status": "temporarily_suspended",
                     "reason": "No current trading quote expected while the instrument is suspended",
                 })
-                print(f"ROSHA: {symbol} is temporarily suspended; current quote omitted")
+                print(f"ROSHA: {symbol} is temporarily suspended; current quote omitted", flush=True)
             else:
                 diagnostics.append({"symbol": symbol, "status": "failed", "error": str(exc)})
-                print(f"ROSHA market warning for {symbol}: {type(exc).__name__}: {exc}")
+                print(
+                    f"ROSHA market warning for {symbol} after "
+                    f"{time.monotonic() - started_at:.1f}s: {type(exc).__name__}: {exc}",
+                    flush=True,
+                )
 
     failed = [item for item in diagnostics if item["status"] == "failed"]
     mapping_review_symbols = [
