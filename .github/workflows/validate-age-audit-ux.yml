@@ -5,6 +5,8 @@ on:
     paths:
       - "scripts/classify_rosha_comparison.py"
       - "tests/test_classify_rosha_comparison.py"
+      - "tests/test_age_portfolio_migration.js"
+      - "index.html"
       - "docs/AGE_INFORMATION_ARCHITECTURE.md"
       - "docs/AGE_UX_QA_CHECKLIST.md"
       - "docs/age-ui-wireframe.html"
@@ -19,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,6 +31,8 @@ jobs:
         run: python -m py_compile scripts/classify_rosha_comparison.py
       - name: Run classifier unit tests
         run: python -m unittest discover -s tests -p "test_classify_rosha_comparison.py" -v
+      - name: Run portfolio migration and backup safety tests
+        run: node --test tests/test_age_portfolio_migration.js
       - name: Validate AGE prototype structure, controls, and accessibility hooks
         run: |
           python - <<'PY'
