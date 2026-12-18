@@ -252,39 +252,35 @@ if missing_crypto:
     except Exception as exc:
         print("CoinGecko fallback warning:", exc)
 
-def fetch_cmc_asset(asset_id):
-    """Read one CoinMarketCap keyless simple-price record without assuming object/list shape."""
+from cmc_price import parse_simple_price
+
+
+def fetch_cmc_asset(asset_id, expected_symbol):
+    """Fetch and strictly parse one CoinMarketCap keyless v2 Simple Price record."""
     response = request_with_retry(
         "https://pro-api.coinmarketcap.com/public-api/v2/simple/price",
-        params={"id": str(asset_id), "convert": "USD"}, headers=HEADERS, timeout=25, attempts=4)
+        params={
+            "id": str(asset_id),
+            "convert": "USD",
+            "include_all": "true",
+            "skip_invalid": "true",
+        },
+        headers=HEADERS,
+        timeout=25,
+        attempts=4,
+    )
     response.raise_for_status()
-    payload = response.json()
-    root = payload.get("data", {}) if isinstance(payload, dict) else {}
-    if isinstance(root, list):
-        item = next((x for x in root if isinstance(x, dict)
-                     and str(x.get("id")) == str(asset_id)), root[0] if len(root) == 1 else {})
-    elif isinstance(root, dict):
-        item = root.get(str(asset_id)) or root.get(asset_id) or {}
-        if not item and root.get("id") is not None:
-            item = root
-    else:
-        item = {}
-    quote = item.get("quote") or {}
-    if isinstance(quote, list):
-        quote = next((x for x in quote if isinstance(x, dict)
-                      and str(x.get("currency") or x.get("symbol") or "").upper() == "USD"),
-                     quote[0] if len(quote) == 1 else {})
-    elif isinstance(quote, dict):
-        quote = quote.get("USD") or quote
-    else:
-        quote = {}
-    return item, quote
+    return parse_simple_price(response.json(), asset_id, expected_symbol)
 
 # CoinMarketCap supplies tokenized ETF / tokenized stock quotes, including ANT.
 for symbol in ("USOon", "ANT"):
     meta = assets[symbol]
+    source_url = (
+        "https://coinmarketcap.com/currencies/anthropic-robinhood/" if symbol == "ANT"
+        else "https://app.ondo.finance/assets/usoon"
+    )
     try:
-        item, quote = fetch_cmc_asset(meta["id"])
+        item, quote = fetch_cmc_asset(meta["id"], symbol)
         if quote.get("price") is not None:
             result["assets"][symbol] = {
                 "symbol": symbol, "name": meta["name"], "kind": meta["kind"],
@@ -292,12 +288,27 @@ for symbol in ("USOon", "ANT"):
                 "change24h": quote.get("percent_change_24h"),
                 "marketCap": quote.get("market_cap"), "volume24h": quote.get("volume_24h"),
                 "updatedAt": quote.get("last_updated") or item.get("last_updated"),
-                "source": "CoinMarketCap", "sourceUrl": (
-                    "https://coinmarketcap.com/currencies/anthropic-robinhood/" if symbol == "ANT"
-                    else "https://app.ondo.finance/assets/usoon")
+                "source": "CoinMarketCap", "sourceUrl": source_url
+            }
+        else:
+            print(f"CoinMarketCap {symbol}: response contained no USD price; item keys:",
+                  sorted(item.keys()) if isinstance(item, dict) else type(item).__name__)
+            result["assets"][symbol] = {
+                "symbol": symbol, "name": meta["name"], "kind": meta["kind"],
+                "price": None, "currency": "USD", "quoteCurrency": "USD",
+                "change24h": None, "marketCap": None, "volume24h": None,
+                "updatedAt": None, "source": "CoinMarketCap", "sourceUrl": source_url,
+                "status": "قیمت از منبع مجاز دریافت نشد؛ داده قدیمی منبع دیگر جایگزین نمی‌شود."
             }
     except Exception as exc:
         print(f"CoinMarketCap {symbol} update warning:", exc)
+        result["assets"][symbol] = {
+            "symbol": symbol, "name": meta["name"], "kind": meta["kind"],
+            "price": None, "currency": "USD", "quoteCurrency": "USD",
+            "change24h": None, "marketCap": None, "volume24h": None,
+            "updatedAt": None, "source": "CoinMarketCap", "sourceUrl": source_url,
+            "status": "خطا در دریافت قیمت از CoinMarketCap؛ داده قدیمی منبع دیگر نمایش داده نمی‌شود."
+        }
 
 # Robinhood official metadata validation for tokenized stock symbols.
 try:
@@ -348,12 +359,25 @@ for symbol, meta in assets.items():
 
 for symbol, current in result["assets"].items():
     old = previous.get("assets", {}).get(symbol, {})
-    if current.get("price") is None and old.get("price") is not None:
+    meta = assets.get(symbol, {})
+    # Never carry a quote across providers for tokenized securities. ANT and USOon
+    # are CoinMarketCap-only by policy; a stale Yahoo/other-provider quote is not valid.
+    provider_matches = (
+        meta.get("provider") != "CoinMarketCap"
+        or old.get("source") == "CoinMarketCap"
+    )
+    if current.get("price") is None and old.get("price") is not None and provider_matches:
         result["assets"][symbol] = {
             **old,
             "stale": True,
-            "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود.",
+            "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر از همان منبع نمایش داده می‌شود.",
         }
+    elif current.get("price") is None and meta.get("provider") == "CoinMarketCap":
+        result["assets"][symbol].update({
+            "source": "CoinMarketCap",
+            "stale": False,
+            "status": current.get("status") or "قیمت از CoinMarketCap دریافت نشد؛ داده قدیمی منبع دیگر نمایش داده نمی‌شود."
+        })
 
 old_fx = previous.get("fx", {})
 if result["fx"].get("usdToIrr") is None and old_fx.get("usdToIrr") is not None:
