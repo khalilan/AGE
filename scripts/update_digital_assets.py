@@ -283,6 +283,10 @@ def fetch_cmc_asset(asset_id):
 # CoinMarketCap supplies tokenized ETF / tokenized stock quotes, including ANT.
 for symbol in ("USOon", "ANT"):
     meta = assets[symbol]
+    source_url = (
+        "https://coinmarketcap.com/currencies/anthropic-robinhood/" if symbol == "ANT"
+        else "https://app.ondo.finance/assets/usoon"
+    )
     try:
         item, quote = fetch_cmc_asset(meta["id"])
         if quote.get("price") is not None:
@@ -292,12 +296,27 @@ for symbol in ("USOon", "ANT"):
                 "change24h": quote.get("percent_change_24h"),
                 "marketCap": quote.get("market_cap"), "volume24h": quote.get("volume_24h"),
                 "updatedAt": quote.get("last_updated") or item.get("last_updated"),
-                "source": "CoinMarketCap", "sourceUrl": (
-                    "https://coinmarketcap.com/currencies/anthropic-robinhood/" if symbol == "ANT"
-                    else "https://app.ondo.finance/assets/usoon")
+                "source": "CoinMarketCap", "sourceUrl": source_url
+            }
+        else:
+            print(f"CoinMarketCap {symbol}: response contained no USD price; item keys:",
+                  sorted(item.keys()) if isinstance(item, dict) else type(item).__name__)
+            result["assets"][symbol] = {
+                "symbol": symbol, "name": meta["name"], "kind": meta["kind"],
+                "price": None, "currency": "USD", "quoteCurrency": "USD",
+                "change24h": None, "marketCap": None, "volume24h": None,
+                "updatedAt": None, "source": "CoinMarketCap", "sourceUrl": source_url,
+                "status": "قیمت از منبع مجاز دریافت نشد؛ داده قدیمی منبع دیگر جایگزین نمی‌شود."
             }
     except Exception as exc:
         print(f"CoinMarketCap {symbol} update warning:", exc)
+        result["assets"][symbol] = {
+            "symbol": symbol, "name": meta["name"], "kind": meta["kind"],
+            "price": None, "currency": "USD", "quoteCurrency": "USD",
+            "change24h": None, "marketCap": None, "volume24h": None,
+            "updatedAt": None, "source": "CoinMarketCap", "sourceUrl": source_url,
+            "status": "خطا در دریافت قیمت از CoinMarketCap؛ داده قدیمی منبع دیگر نمایش داده نمی‌شود."
+        }
 
 # Robinhood official metadata validation for tokenized stock symbols.
 try:
@@ -348,12 +367,25 @@ for symbol, meta in assets.items():
 
 for symbol, current in result["assets"].items():
     old = previous.get("assets", {}).get(symbol, {})
-    if current.get("price") is None and old.get("price") is not None:
+    meta = assets.get(symbol, {})
+    # Never carry a quote across providers for tokenized securities. ANT and USOon
+    # are CoinMarketCap-only by policy; a stale Yahoo/other-provider quote is not valid.
+    provider_matches = (
+        meta.get("provider") != "CoinMarketCap"
+        or old.get("source") == "CoinMarketCap"
+    )
+    if current.get("price") is None and old.get("price") is not None and provider_matches:
         result["assets"][symbol] = {
             **old,
             "stale": True,
-            "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود.",
+            "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر از همان منبع نمایش داده می‌شود.",
         }
+    elif current.get("price") is None and meta.get("provider") == "CoinMarketCap":
+        result["assets"][symbol].update({
+            "source": "CoinMarketCap",
+            "stale": False,
+            "status": current.get("status") or "قیمت از CoinMarketCap دریافت نشد؛ داده قدیمی منبع دیگر نمایش داده نمی‌شود."
+        })
 
 old_fx = previous.get("fx", {})
 if result["fx"].get("usdToIrr") is None and old_fx.get("usdToIrr") is not None:
