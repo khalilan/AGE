@@ -129,7 +129,11 @@ def main():
         code = str(instrument.get("ins_code", "")).strip()
         endpoint = f"/instruments/{quote(code, safe='')}/daily"
         try:
-            response = get_with_retry(\n                session, BASE_URL + endpoint, timeout=REQUEST_TIMEOUT_SECONDS,\n                max_attempts=MAX_ATTEMPTS, deadline=run_deadline,\n                max_retry_delay=MAX_RETRY_DELAY_SECONDS,\n            )
+            response = get_with_retry(
+                session, BASE_URL + endpoint, timeout=REQUEST_TIMEOUT_SECONDS,
+                max_attempts=MAX_ATTEMPTS, deadline=run_deadline,
+                max_retry_delay=MAX_RETRY_DELAY_SECONDS,
+            )
             payload = response.json()
             if isinstance(payload, dict):
                 rows = payload.get("rows")
