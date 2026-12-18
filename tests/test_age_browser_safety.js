@@ -42,6 +42,7 @@ const migrationSource = [
 function makeStorage(initial = {}, { failOnKey = null } = {}) {
   const values = new Map(Object.entries(initial));
   const writes = [];
+  for (const [key, value] of values) Object.defineProperty(this, key, { value, writable: true, configurable: true, enumerable: true });
   return {
     values, writes,
     getItem(key) { return values.has(key) ? values.get(key) : null; },
@@ -49,8 +50,9 @@ function makeStorage(initial = {}, { failOnKey = null } = {}) {
       writes.push([key, String(value)]);
       if (key === failOnKey) throw new Error("quota exceeded");
       values.set(key, String(value));
+      Object.defineProperty(this, key, { value: String(value), writable: true, configurable: true, enumerable: true });
     },
-    removeItem(key) { values.delete(key); },
+    removeItem(key) { values.delete(key); delete this[key]; },
     key(index) { return [...values.keys()][index] ?? null; },
     get length() { return values.size; },
   };
@@ -188,7 +190,12 @@ function restoreHarness({ initial = { agePortfolioData: "current", ageKeep: "yes
   const localStorage = makeStorage(initial, { failOnKey });
   const alerts = [], confirms = [], reloads = [], delegated = [];
   const importElement = { onchange: (event) => { delegated.push(event); } };
-  const $ = (id) => { assert.equal(id, "importFile"); return importElement; };
+  const exportElement = {};
+  const $ = (id) => {
+    if (id === "importFile") return importElement;
+    if (id === "exportJson") return exportElement;
+    throw new Error("Unexpected selector: " + id);
+  };
   const start = source.indexOf('const importLegacyHandler=$("importFile").onchange;');
   const end = source.indexOf("const loadDigitalWithStaleNotice=", start);
   assert.ok(start >= 0 && end > start, "backup import wrapper must exist");
