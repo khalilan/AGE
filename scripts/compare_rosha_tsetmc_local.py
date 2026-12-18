@@ -4,8 +4,10 @@
 Usage:
   python scripts/compare_rosha_tsetmc_local.py --raw path\\to\\rosha_daily_quality_raw.json
 
-Only the three diagnostic instruments are queried by default. No API keys are used,
-and no repository, portfolio, Supabase, or production data is modified.
+All active instruments in the ROSHA instrument map are queried by default. Use
+--symbols to limit the run to a selected subset. Temporarily suspended instruments
+are excluded by default. No API keys are used, and no portfolio, Supabase, or
+production data is modified.
 """
 import argparse
 import csv
@@ -21,7 +23,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MAP = ROOT / "data" / "rosha_instrument_map.json"
 DEFAULT_OUT = ROOT / "artifacts" / "local_rosha_tsetmc_comparison.json"
 DEFAULT_CSV = ROOT / "artifacts" / "local_rosha_tsetmc_comparison.csv"
-TARGET_SYMBOLS = ("عیار", "فجهان", "تکاردان")
 FIELD_MAP = {
     "open": "priceFirst",
     "high": "priceMax",
@@ -209,6 +210,11 @@ def compare_symbol(symbol, ins_code, rosha_rows, timeout):
         "tsetmc_endpoint": endpoint,
         "tsetmc_row_count": tsetmc_count,
         "rosha_rows_with_valid_dates": len(rosha_by_date),
+        "rosha_first_date": min(rosha_by_date) if rosha_by_date else None,
+        "rosha_last_date": max(rosha_by_date) if rosha_by_date else None,
+        "tsetmc_first_date": min(tsetmc_by_date) if tsetmc_by_date else None,
+        "tsetmc_last_date": max(tsetmc_by_date) if tsetmc_by_date else None,
+        "rosha_1000_row_limit_suspected": len(rosha_by_date) >= 1000,
         "overlapping_dates": len(common_dates),
         "fully_matched_dates": len(comparisons) - mismatch_days,
         "dates_with_differences_or_missing_values": mismatch_days,
@@ -242,7 +248,10 @@ def main():
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="JSON output path")
     parser.add_argument("--csv", default=str(DEFAULT_CSV), help="CSV output path")
     parser.add_argument("--timeout", type=int, default=30, help="Per-symbol HTTP timeout in seconds")
-    parser.add_argument("--symbols", nargs="*", default=list(TARGET_SYMBOLS), help="Symbols to compare")
+    parser.add_argument(
+        "--symbols", nargs="*", default=None,
+        help="Optional symbol subset; by default compare every active mapped symbol",
+    )
     args = parser.parse_args()
 
     raw_path, map_path = Path(args.raw), Path(args.map)
@@ -255,9 +264,17 @@ def main():
     mapping = json.loads(map_path.read_text(encoding="utf-8-sig"))
     instruments = mapping.get("instruments", {})
     rosha_data = extract_rosha_payloads(raw_document)
+    suspended_symbols = [
+        symbol for symbol, instrument in instruments.items()
+        if instrument.get("status") == "temporarily_suspended"
+    ]
+    selected_symbols = args.symbols if args.symbols is not None else [
+        symbol for symbol, instrument in instruments.items()
+        if instrument.get("active", True)
+    ]
 
     results = []
-    for index, symbol in enumerate(args.symbols):
+    for index, symbol in enumerate(selected_symbols):
         instrument = instruments.get(symbol) or {}
         ins_code = str(instrument.get("ins_code") or "").strip()
         if not ins_code:
@@ -271,11 +288,27 @@ def main():
         result = compare_symbol(symbol, ins_code, rows, args.timeout)
         results.append(result)
         print(f"{symbol}: {result['status']}; overlapping dates={result.get('overlapping_dates', 0)}")
-        if index < len(args.symbols) - 1:
+        if index < len(selected_symbols) - 1:
             time.sleep(1)
 
     output = {
         "report": "Local read-only ROSHA vs TSETMC historical comparison",
+        "coverage": {
+            "comparison_scope": "explicit_subset" if args.symbols is not None else "all_active_mapped_symbols",
+            "selected_symbol_count": len(selected_symbols),
+            "raw_symbols_available": len(rosha_data),
+            "selected_symbols_missing_from_raw": [
+                result["symbol"] for result in results
+                if result.get("status") == "symbol_missing_from_rosha_raw_artifact"
+            ],
+            "selected_symbols_missing_in_map": [
+                result["symbol"] for result in results
+                if result.get("status") == "missing_instrument_code"
+            ],
+            "temporarily_suspended_symbols_excluded_by_default": (
+                suspended_symbols if args.symbols is None else []
+            ),
+        },
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source_note": "ROSHA rows come from the supplied GitHub Actions audit artifact; TSETMC history is fetched live.",
         "symbols": results,
