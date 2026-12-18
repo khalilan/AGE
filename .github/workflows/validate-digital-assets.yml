@@ -1,0 +1,46 @@
+name: Validate digital asset updater
+
+on:
+  pull_request:
+    paths:
+      - "scripts/update_digital_assets.py"
+      - ".github/workflows/validate-digital-assets.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip requests
+      - name: Compile updater
+        run: python -m py_compile scripts/update_digital_assets.py
+      - name: Validate provider fallback structure
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          path = Path("scripts/update_digital_assets.py")
+          source = path.read_text(encoding="utf-8")
+          tree = ast.parse(source, filename=str(path))
+          functions = {
+              node.name for node in tree.body
+              if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+          }
+          required = {"request_with_retry", "binance_get", "fetch_cmc_asset"}
+          missing = required - functions
+          assert not missing, f"Missing provider functions: {sorted(missing)}"
+          assert "https://data-api.binance.vision/api/v3/ticker/24hr" in source
+          assert "https://pro-api.coinmarketcap.com/public-api/v2/simple/price" in source
+          assert "Retry-After" in source
+          print("Provider fallback and retry structure checks passed.")
+          PY
