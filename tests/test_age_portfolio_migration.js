@@ -60,9 +60,9 @@ test("legacy 35-symbol portfolio reports numeric differences accurately", () => 
   assert.equal(result.blocked, false);
   assert.equal(result.changedSymbols, 2);
   assert.equal(result.changedFields, 2);
-  assert.deepEqual(
-    result.differences.map((item) => [item.symbol, item.fields]),
-    [[symbols[0], ["value"]], [symbols[1], ["profit"]]],
+  assert.equal(
+    JSON.stringify(result.differences.map((item) => [item.symbol, item.fields])),
+    JSON.stringify([[symbols[0], ["value"]], [symbols[1], ["profit"]]]),
   );
 });
 
