@@ -25,14 +25,38 @@ jobs:
         run: python -m py_compile scripts/classify_rosha_comparison.py
       - name: Run classifier unit tests
         run: python -m unittest discover -s tests -p "test_classify_rosha_comparison.py" -v
-      - name: Validate wireframe HTML structure
+      - name: Validate AGE prototype structure and navigation
         run: |
           python - <<'PY'
           from pathlib import Path
+          import re
+
           source = Path("docs/age-ui-wireframe.html").read_text(encoding="utf-8")
-          required = ["id=\\"overview\\"", "id=\\"audit\\"", "id=\\"mobile\\"", "dir=\\"rtl\\""]
-          missing = [item for item in required if item not in source]
-          if missing:
-              raise SystemExit(f"Missing wireframe requirements: {missing}")
-          print("Wireframe structural checks passed.")
+          page_ids = re.findall(r'<section class="page(?: active)?" id="([^"]+)"', source)
+          nav_block = re.search(r'const pages=(\[[\s\S]*?\]);', source)
+          if not nav_block:
+              raise SystemExit("Navigation page registry was not found.")
+          nav_ids = re.findall(r'\["([^"]+)"', nav_block.group(1))
+          required_ids = {"overview", "iran", "symbol", "gold", "global", "audit", "reports", "alerts", "settings"}
+          missing_pages = required_ids - set(page_ids)
+          missing_targets = set(nav_ids) - set(page_ids)
+          duplicate_ids = sorted({item for item in page_ids if page_ids.count(item) > 1})
+          required_features = {
+              "symbol search": 'id="symbolSearch"',
+              "filter controls": 'class="pill filter-btn"',
+              "theme control": 'id="themeToggle"',
+              "mobile layout": "@media(max-width:650px)",
+              "tablet layout": "@media(max-width:1050px)",
+              "keyboard focus": ":focus-visible",
+              "reduced motion": "prefers-reduced-motion",
+              "RTL direction": 'dir="rtl"',
+              "no live integration disclaimer": "بدون اتصال زنده به API یا Supabase",
+          }
+          missing_features = [name for name, token in required_features.items() if token not in source]
+          if missing_pages or missing_targets or duplicate_ids or missing_features:
+              raise SystemExit(
+                  f"Missing pages={sorted(missing_pages)}, missing nav targets={sorted(missing_targets)}, "
+                  f"duplicate IDs={duplicate_ids}, missing features={missing_features}"
+              )
+          print(f"AGE prototype checks passed: {len(page_ids)} pages, {len(nav_ids)} navigation targets.")
           PY
