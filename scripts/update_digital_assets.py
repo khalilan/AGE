@@ -14,7 +14,7 @@ if OUT.exists():
     if not isinstance(previous, dict):
         raise SystemExit("Previous digital asset snapshot has an invalid structure; refusing to overwrite it.")
 assets = {
-    "USDT": {"name": "تتر", "kind": "crypto", "provider": "Binance", "pair": "USDCUSDT"},
+    "USDT": {"name": "تتر", "kind": "crypto", "provider": "Binance", "pair": "USDCUSDT", "fallbackId": "tether"},
     "XAUT": {"name": "تترگلد", "kind": "crypto", "provider": "Binance", "pair": "XAUTUSDT", "fallbackId": "tether-gold"},
     "PAXG": {"name": "پکس گلد", "kind": "crypto", "provider": "Binance", "pair": "PAXGUSDT", "fallbackId": "pax-gold"},
     "BTC": {"name": "بیت‌کوین", "kind": "crypto", "provider": "Binance", "pair": "BTCUSDT", "fallbackId": "bitcoin"},
@@ -239,7 +239,7 @@ for symbol in ("USOon", "ANT"):
                 "updatedAt": quote.get("last_updated") or item.get("last_updated"),
                 "source": "CoinMarketCap", "sourceUrl": (
                     "https://coinmarketcap.com/currencies/anthropic-robinhood/" if symbol == "ANT"
-                    else "https://coinmarketcap.com/currencies/ondo-us-dollar-yield/")
+                    else "https://app.ondo.finance/assets/usoon")
             }
     except Exception as exc:
         print(f"CoinMarketCap {symbol} update warning:", exc)
