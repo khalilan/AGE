@@ -252,33 +252,25 @@ if missing_crypto:
     except Exception as exc:
         print("CoinGecko fallback warning:", exc)
 
-def fetch_cmc_asset(asset_id):
-    """Read one CoinMarketCap keyless simple-price record without assuming object/list shape."""
+from cmc_price import parse_simple_price
+
+
+def fetch_cmc_asset(asset_id, expected_symbol):
+    """Fetch and strictly parse one CoinMarketCap keyless v2 Simple Price record."""
     response = request_with_retry(
         "https://pro-api.coinmarketcap.com/public-api/v2/simple/price",
-        params={"id": str(asset_id), "convert": "USD"}, headers=HEADERS, timeout=25, attempts=4)
+        params={
+            "id": str(asset_id),
+            "convert": "USD",
+            "include_all": "true",
+            "skip_invalid": "true",
+        },
+        headers=HEADERS,
+        timeout=25,
+        attempts=4,
+    )
     response.raise_for_status()
-    payload = response.json()
-    root = payload.get("data", {}) if isinstance(payload, dict) else {}
-    if isinstance(root, list):
-        item = next((x for x in root if isinstance(x, dict)
-                     and str(x.get("id")) == str(asset_id)), root[0] if len(root) == 1 else {})
-    elif isinstance(root, dict):
-        item = root.get(str(asset_id)) or root.get(asset_id) or {}
-        if not item and root.get("id") is not None:
-            item = root
-    else:
-        item = {}
-    quote = item.get("quote") or {}
-    if isinstance(quote, list):
-        quote = next((x for x in quote if isinstance(x, dict)
-                      and str(x.get("currency") or x.get("symbol") or "").upper() == "USD"),
-                     quote[0] if len(quote) == 1 else {})
-    elif isinstance(quote, dict):
-        quote = quote.get("USD") or quote
-    else:
-        quote = {}
-    return item, quote
+    return parse_simple_price(response.json(), asset_id, expected_symbol)
 
 # CoinMarketCap supplies tokenized ETF / tokenized stock quotes, including ANT.
 for symbol in ("USOon", "ANT"):
@@ -288,7 +280,7 @@ for symbol in ("USOon", "ANT"):
         else "https://app.ondo.finance/assets/usoon"
     )
     try:
-        item, quote = fetch_cmc_asset(meta["id"])
+        item, quote = fetch_cmc_asset(meta["id"], symbol)
         if quote.get("price") is not None:
             result["assets"][symbol] = {
                 "symbol": symbol, "name": meta["name"], "kind": meta["kind"],
