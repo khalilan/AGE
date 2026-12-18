@@ -86,3 +86,16 @@ It is not evidence that a browser test has already been performed.
 - Static CI: record the GitHub Actions run URL and result.
 - Browser QA: record browser/version, viewport, tester, date, and any defects.
 - Production readiness: requires a separate data-integrity, security, and integration review.
+
+
+## Visual design system acceptance
+- [ ] Dark and light themes preserve semantic contrast for surfaces, text, borders, and status labels.
+- [ ] KPI cards share consistent spacing, hierarchy, numeric typography, and sample-data disclosure.
+- [ ] Persian labels and English financial figures remain aligned and legible at all supported widths.
+- [ ] Table header, row hover, numeric alignment, and contained horizontal overflow are consistent.
+- [ ] Navigation active state includes a non-color cue and `aria-current="page"`.
+- [ ] Status markers are paired with text; color is never the only status signal.
+- [ ] Focus rings remain visible on buttons, inputs, links, and navigation in both themes.
+- [ ] Hover styling does not hide content or provide the only way to discover an action.
+- [ ] Reduced-motion mode disables nonessential transitions and smooth scrolling.
+- [ ] The selected production icon family, if introduced, is consistent and never replaces accessible text labels.
