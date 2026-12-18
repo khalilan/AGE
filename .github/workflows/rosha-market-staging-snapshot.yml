@@ -1,0 +1,36 @@
+name: Build ROSHA market snapshot (staging only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rosha-market-staging-snapshot
+  cancel-in-progress: false
+jobs:
+  build-staging-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout selected staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install requests
+      - name: Validate updater scripts
+        run: python -m py_compile scripts/update_rosha_market.py scripts/audit_rosha_daily_quality.py
+      - name: Build isolated ROSHA snapshot
+        env:
+          ROSHA_KEY: ${{ secrets.ROSHA_KEY }}
+        run: python scripts/update_rosha_market.py
+      - name: Upload candidate snapshot for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosha-market-staging-snapshot
+          path: data/market_rosha.json
+          if-no-files-found: error
+          retention-days: 7
