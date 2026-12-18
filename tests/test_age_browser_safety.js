@@ -27,7 +27,8 @@ function extractFunction(name) {
 }
 
 const baseStart = source.indexOf("const BASE=");
-const baseEnd = source.indexOf(";\\nconst TOTAL", baseStart);
+const totalStart = source.indexOf("const TOTAL=", baseStart);
+const baseEnd = source.lastIndexOf(";", totalStart);
 assert.ok(baseStart >= 0 && baseEnd > baseStart, "Official BASE declaration must exist");
 const BASE = vm.runInNewContext(source.slice(baseStart + "const BASE=".length, baseEnd));
 const MIGRATION_VERSION = "2026-12-19-v1";
@@ -37,7 +38,7 @@ const migrationSource = [
   'const AGE_PORTFOLIO_PRESERVE_FIELDS=["fundamental","technical","alert","event","analysis","profitTrend","debtTrend","salesTrend"];',
   extractFunction("buildOfficialPortfolioMigrationPlan"),
   extractFunction("showOfficialPortfolioMigration"),
-].join("\\n");
+.join(String.fromCharCode(10));
 
 function makeStorage(initial = {}, { failOnKey = null } = {}) {
   const values = new Map(Object.entries(initial));
