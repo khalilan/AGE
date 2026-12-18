@@ -278,6 +278,29 @@ def fetch_cmc_asset(asset_id):
         quote = quote.get("USD") or quote
     else:
         quote = {}
+    if not quote.get("price"):
+        # Some CMC responses wrap records under an additional data/result key.
+        # Search nested records by ID before treating the response as a valid empty quote.
+        def walk(node):
+            if isinstance(node, dict):
+                yield node
+                for value in node.values():
+                    yield from walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    yield from walk(value)
+        candidates = list(walk(payload))
+        matched = next((x for x in candidates
+                        if str(x.get("id", "")) == str(asset_id) and isinstance(x.get("quote"), (dict, list))), None)
+        if matched:
+            item = matched
+            quote = item.get("quote") or {}
+            if isinstance(quote, list):
+                quote = next((x for x in quote if isinstance(x, dict)
+                              and str(x.get("currency") or x.get("symbol") or "").upper() == "USD"),
+                             quote[0] if len(quote) == 1 else {})
+            elif isinstance(quote, dict):
+                quote = quote.get("USD") or quote
     return item, quote
 
 # CoinMarketCap supplies tokenized ETF / tokenized stock quotes, including ANT.
@@ -296,6 +319,8 @@ for symbol in ("USOon", "ANT"):
                     "https://coinmarketcap.com/currencies/anthropic-robinhood/" if symbol == "ANT"
                     else "https://app.ondo.finance/assets/usoon")
             }
+        else:
+            print(f"CoinMarketCap {symbol}: response had no numeric USD quote; record keys={list(item.keys()) if isinstance(item, dict) else type(item).__name__}, quote keys={list(quote.keys()) if isinstance(quote, dict) else type(quote).__name__}.")
     except Exception as exc:
         print(f"CoinMarketCap {symbol} update warning:", exc)
 
@@ -346,14 +371,29 @@ for symbol, meta in assets.items():
         "price":None,"currency":"USD","change24h":None,"marketCap":None,"volume24h":None,
         "updatedAt":None,"source":meta["provider"],"sourceUrl":None,"status":"داده در دسترس نیست"})
 
-for symbol, current in result["assets"].items():
+for symbol, current in list(result["assets"].items()):
     old = previous.get("assets", {}).get(symbol, {})
     if current.get("price") is None and old.get("price") is not None:
-        result["assets"][symbol] = {
-            **old,
-            "stale": True,
-            "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود.",
-        }
+        # Never carry a quote across asset classes or providers. In particular,
+        # legacy ANT Yahoo Finance data is not a valid quote for Robinhood's tokenized ANT.
+        same_kind = old.get("kind") == current.get("kind")
+        old_source = str(old.get("source") or "")
+        if current.get("kind") == "crypto":
+            source_compatible = old_source in ("Binance Spot API", "CoinGecko (Binance fallback)")
+        else:
+            source_compatible = old_source == "CoinMarketCap"
+        if same_kind and source_compatible:
+            result["assets"][symbol] = {
+                **old,
+                "symbol": symbol,
+                "name": current.get("name") or old.get("name"),
+                "kind": current.get("kind"),
+                "stale": True,
+                "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر همان منبع نمایش داده می‌شود.",
+            }
+        else:
+            current["stale"] = False
+            current["status"] = "قیمت تازه دریافت نشد؛ داده منبع قبلی به دلیل تفاوت نوع دارایی یا منبع نمایش داده نمی‌شود."
 
 old_fx = previous.get("fx", {})
 if result["fx"].get("usdToIrr") is None and old_fx.get("usdToIrr") is not None:
