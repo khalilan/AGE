@@ -8,6 +8,58 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/digital_assets.json"
 HEADERS = {"User-Agent": "AGE-Portfolio-Monitor/2.0 (+https://khalilan.github.io/AGE/)", "Accept": "application/json"}
+
+def request_with_retry(url, *, params=None, headers=None, timeout=25, attempts=4):
+    """Retry rate limits and transient provider failures without hiding final errors."""
+    import time
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            response = requests.get(url, params=params, headers=headers or HEADERS, timeout=timeout)
+            if response.status_code == 429 or 500 <= response.status_code <= 599:
+                retry_after = response.headers.get("Retry-After")
+                try:
+                    delay = min(60, max(1, int(float(retry_after)))) if retry_after else min(30, 2 ** attempt * 5)
+                except (TypeError, ValueError):
+                    delay = min(30, 2 ** attempt * 5)
+                if attempt + 1 < attempts:
+                    print(f"HTTP {response.status_code} from {url}; retrying in {delay}s (attempt {attempt + 1}/{attempts}).")
+                    time.sleep(delay)
+                    continue
+            response.raise_for_status()
+            return response
+        except requests.RequestException as exc:
+            last_error = exc
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            if status == 429 or (isinstance(status, int) and 500 <= status <= 599):
+                if attempt + 1 < attempts:
+                    time.sleep(min(30, 2 ** attempt * 5))
+                    continue
+            raise
+    if last_error:
+        raise last_error
+    raise RuntimeError(f"Request failed after {attempts} attempts: {url}")
+
+
+def binance_get(params, timeout=20):
+    """Use Binance's public market-data mirror if the primary API is geo-blocked."""
+    urls = (
+        "https://api.binance.com/api/v3/ticker/24hr",
+        "https://data-api.binance.vision/api/v3/ticker/24hr",
+    )
+    errors = []
+    for url in urls:
+        try:
+            response = request_with_retry(url, params=params, headers=HEADERS, timeout=timeout)
+            if url != urls[0]:
+                print("Binance public market-data mirror succeeded.")
+            return response
+        except requests.RequestException as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            errors.append(f"{url}: HTTP {status or 'request error'}")
+            if status not in (403, 451, 429, 500, 502, 503, 504):
+                raise
+    raise RuntimeError("Binance endpoints unavailable: " + "; ".join(errors))
 previous = {}
 if OUT.exists():
     previous = json.loads(OUT.read_text(encoding="utf-8"))
@@ -137,8 +189,7 @@ for symbol, meta in assets.items():
     if meta.get("kind") != "crypto" or not meta.get("pair") or symbol == "USDT":
         continue
     try:
-        r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
-            params={"symbol": meta["pair"]}, headers=HEADERS, timeout=20)
+        r = binance_get({"symbol": meta["pair"]}, timeout=20)
         r.raise_for_status()
         q = r.json()
         if q.get("lastPrice") is not None:
@@ -155,8 +206,7 @@ for symbol, meta in assets.items():
 
 # USDT/USD proxy from Binance's USDCUSDT market, with explicit quote provenance.
 try:
-    r = requests.get("https://api.binance.com/api/v3/ticker/24hr",
-        params={"symbol": "USDCUSDT"}, headers=HEADERS, timeout=20)
+    r = binance_get({"symbol": "USDCUSDT"}, timeout=20)
     r.raise_for_status()
     q = r.json()
     if q.get("lastPrice"):
@@ -204,9 +254,9 @@ if missing_crypto:
 
 def fetch_cmc_asset(asset_id):
     """Read one CoinMarketCap keyless simple-price record without assuming object/list shape."""
-    response = requests.get(
+    response = request_with_retry(
         "https://pro-api.coinmarketcap.com/public-api/v2/simple/price",
-        params={"id": str(asset_id), "convert": "USD"}, headers=HEADERS, timeout=25)
+        params={"id": str(asset_id), "convert": "USD"}, headers=HEADERS, timeout=25, attempts=4)
     response.raise_for_status()
     payload = response.json()
     root = payload.get("data", {}) if isinstance(payload, dict) else {}
