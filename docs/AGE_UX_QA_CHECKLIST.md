@@ -1,0 +1,67 @@
+# AGE — Manual UX and Accessibility QA Checklist
+
+This checklist is for the standalone wireframe at `docs/age-ui-wireframe.html`.
+It is not evidence that a browser test has already been performed.
+
+## Scope and safety
+- [ ] Confirm the page identifies itself as a conceptual prototype with illustrative values.
+- [ ] Confirm no live API, Supabase, portfolio write, or market-source switch is active.
+- [ ] Confirm the 35-symbol count is described as portfolio scope, not as a complete live table in this wireframe.
+- [ ] Confirm no sample chart, bar, percentage, or quote is mistaken for live data.
+
+## Desktop (minimum 1280 px wide)
+- [ ] Sidebar navigation remains visible and does not overlap the page content.
+- [ ] Each of the nine navigation destinations opens the matching section.
+- [ ] Active navigation state and `aria-current="page"` follow the selected section.
+- [ ] Tables remain readable; horizontal scrolling is confined to table containers.
+- [ ] Long Persian labels, English tickers, and numeric values do not collide.
+
+## Tablet (651–1050 px)
+- [ ] Summary cards use a two-column layout without clipping.
+- [ ] Navigation and content remain usable at both ends of the breakpoint.
+- [ ] Tables scroll within their own containers rather than widening the whole page.
+
+## Mobile (≤650 px)
+- [ ] Sidebar is replaced by the horizontal mobile navigation.
+- [ ] All nine destinations can be reached by touch and keyboard.
+- [ ] Cards stack cleanly; no page-level horizontal overflow occurs.
+- [ ] Table scrolling is local to the table region.
+- [ ] Header controls remain visible and do not overlap the prototype disclaimer.
+
+## Interactions
+- [ ] Search matches Persian symbols and does not throw console errors.
+- [ ] All / Active / Suspended / Review filters produce the expected rows.
+- [ ] Search and filters compose correctly (test each filter with a non-empty query).
+- [ ] Selecting a symbol detail and returning to the market section works.
+- [ ] Light/dark theme toggles repeatedly without losing readable contrast.
+- [ ] Reduced-motion preference suppresses smooth scrolling and transitions.
+
+## Keyboard and accessibility
+- [ ] Tab order follows the visual reading order.
+- [ ] Every interactive control has a visible focus indicator.
+- [ ] Buttons have meaningful accessible names.
+- [ ] Navigation landmarks and the main content landmark are announced correctly.
+- [ ] Filter buttons expose the correct `aria-pressed` state.
+- [ ] Current page exposes `aria-current="page"`.
+- [ ] Text and status labels remain understandable without color alone.
+- [ ] At 200% zoom, primary controls remain reachable.
+
+## Browser and visual regression
+- [ ] Test current Chrome/Edge and Firefox.
+- [ ] Check browser console for errors and failed asset requests.
+- [ ] Check font fallback if Google Fonts is unavailable.
+- [ ] Verify layout at 390 px, 650 px, 768 px, 1024 px, and 1440 px.
+- [ ] Capture desktop and mobile screenshots for review.
+
+## Known limitations before production design sign-off
+- The prototype contains representative rows, not the complete 35-symbol dataset.
+- Sample bars and charts are decorative, not calculated from portfolio history.
+- Search currently matches the first symbol/name cell only.
+- Detail navigation opens a representative Ayar detail view rather than a dynamic symbol-specific page.
+- Settings, backup/restore, security, alerts, and reports are visual concepts only.
+- Browser/device checks require a real browser session and must be recorded separately from CI static checks.
+
+## Sign-off
+- Static CI: record the GitHub Actions run URL and result.
+- Browser QA: record browser/version, viewport, tester, date, and any defects.
+- Production readiness: requires a separate data-integrity, security, and integration review.
