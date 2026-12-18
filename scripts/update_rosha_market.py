@@ -133,6 +133,7 @@ def main():
                     "lastOutsideHighLowRows": quality.get("last_outside_high_low_rows"),
                     "historicalTradedRowsWithMissingPrices": historical_missing_rows,
                     "latestMissingOptionalFields": latest_optional_missing,
+                    "historicalMissingPriceDetails": quality.get("review_examples", {}).get("traded_rows_with_missing_price_details", []),
                 },
             }
             diagnostics.append({
