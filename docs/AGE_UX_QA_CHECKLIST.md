@@ -56,6 +56,18 @@ It is not evidence that a browser test has already been performed.
 - [ ] Text and status labels remain understandable without color alone.
 - [ ] At 200% zoom, primary controls remain reachable.
 
+
+## Data-state and page-specific acceptance
+- [ ] Loading, fresh, stale, partial, unavailable, and not-tested states are visually distinct.
+- [ ] Missing values are not rendered as zero.
+- [ ] Portfolio metrics are calculated only from a complete, identified snapshot.
+- [ ] Official close and last trade remain separate fields with source and timestamp.
+- [ ] Ayar premium/discount is suppressed when market price and NAV are not time-aligned.
+- [ ] Tokenized asset identity and network/contract are resolved before valuation.
+- [ ] Unverified asset candidates are excluded from totals.
+- [ ] Backup/restore preview and explicit confirmation are required before data changes.
+- [ ] No alert or page control submits a buy/sell instruction.
+
 ## Browser and visual regression
 - [ ] Test current Chrome/Edge and Firefox.
 - [ ] Check browser console for errors and failed asset requests.
@@ -66,8 +78,7 @@ It is not evidence that a browser test has already been performed.
 ## Known limitations before production design sign-off
 - The prototype contains representative rows, not the complete 35-symbol dataset.
 - Sample bars and charts are decorative, not calculated from portfolio history.
-- Search currently matches the first symbol/name cell only.
-- Detail navigation opens a representative Ayar detail view rather than a dynamic symbol-specific page.
+- Detail navigation currently opens a representative Ayar detail view; dynamic per-symbol routing remains future implementation work.
 - Settings, backup/restore, security, alerts, and reports are visual concepts only.
 - Browser/device checks require a real browser session and must be recorded separately from CI static checks.
 
