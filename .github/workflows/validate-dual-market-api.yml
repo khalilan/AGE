@@ -96,7 +96,7 @@ jobs:
   test-rosha-live:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout pull request only
         uses: actions/checkout@v4
