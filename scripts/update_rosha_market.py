@@ -19,11 +19,11 @@ MAP_FILE = ROOT / "data" / "rosha_instrument_map.json"
 OUT_FILE = ROOT / "data" / "market_rosha.json"
 BASE_URL = "https://poolick.ir/v1"
 API_KEY = os.getenv("ROSHA_KEY", "").strip()
-DELAY_SECONDS = 2
+DELAY_SECONDS = max(5, int(os.getenv("ROSHA_REQUEST_INTERVAL_SECONDS", "7")))
 TOTAL_TIMEOUT_SECONDS = max(60, int(os.getenv("ROSHA_TOTAL_TIMEOUT_SECONDS", "720")))
 REQUEST_TIMEOUT_SECONDS = max(5, int(os.getenv("ROSHA_REQUEST_TIMEOUT_SECONDS", "20")))
 MAX_ATTEMPTS = max(1, int(os.getenv("ROSHA_MAX_ATTEMPTS", "2")))
-MAX_RETRY_DELAY_SECONDS = max(1, int(os.getenv("ROSHA_RETRY_MAX_DELAY_SECONDS", "10")))
+MAX_RETRY_DELAY_SECONDS = max(5, int(os.getenv("ROSHA_RETRY_MAX_DELAY_SECONDS", "60")))
 TEMPORARILY_SUSPENDED = {"فپردیس", "شتبریز"}
 REQUIRED_PRICE_FIELDS = ("close", "last", "prev_close", "volume", "trades")
 OPTIONAL_PRICE_FIELDS = ("open", "high", "low", "value")
@@ -64,18 +64,26 @@ def get_with_retry(session, url, timeout=20, max_attempts=2, deadline=None, max_
                 response.raise_for_status()
             retry_after = response.headers.get("Retry-After", "").strip()
             try:
-                requested_delay = max(1, float(retry_after)) if retry_after else 5 * (2 ** attempt)
+                # Retry-After is the provider's minimum wait instruction; never cap it
+                # downward. Use bounded exponential backoff only when the header is absent.
+                requested_delay = max(1, float(retry_after)) if retry_after else min(
+                    max_retry_delay, 30 * (2 ** attempt)
+                )
             except ValueError:
-                requested_delay = 5 * (2 ** attempt)
-            remaining = (deadline - time.monotonic()) if deadline is not None else max_retry_delay
-            if remaining <= 0:
+                requested_delay = min(max_retry_delay, 30 * (2 ** attempt))
+            remaining = (deadline - time.monotonic()) if deadline is not None else requested_delay
+            if remaining <= 0 or requested_delay > remaining:
                 response.raise_for_status()
-            delay = min(requested_delay, max_retry_delay, remaining)
+            delay = requested_delay
             status = response.status_code
+            rate_remaining = response.headers.get("X-RateLimit-Remaining")
+            rate_reset = response.headers.get("X-RateLimit-Reset")
             response.close()
             print(
                 f"ROSHA temporary HTTP {status}; "
-                f"retry {attempt + 1}/{max_attempts - 1} in {delay:.1f}s"
+                f"retry {attempt + 1}/{max_attempts - 1} in {delay:.1f}s; "
+                f"rate_remaining={rate_remaining or 'unknown'}; "
+                f"rate_reset={rate_reset or 'unknown'}"
             )
             time.sleep(delay)
             continue
