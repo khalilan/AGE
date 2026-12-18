@@ -10,6 +10,8 @@ on:
       - 'scripts/update_rosha_market.py'
       - 'scripts/audit_rosha_daily_quality.py'
       - 'scripts/update_digital_assets.py'
+      - 'scripts/cmc_price.py'
+      - 'scripts/test_cmc_price_parser.py'
       - 'data/rosha_instrument_map.json'
       - '.github/workflows/update-market.yml'
       - '.github/workflows/validate-dual-market-api.yml'
@@ -34,7 +36,8 @@ jobs:
       - name: Install Python dependency
         run: python -m pip install requests
       - name: Compile market feed scripts
-        run: python -m py_compile scripts/update_market.py scripts/update_rosha_market.py scripts/audit_rosha_daily_quality.py scripts/update_codal.py scripts/update_shareholders.py scripts/update_nav.py scripts/update_digital_assets.py
+        run: python -m py_compile scripts/update_market.py scripts/update_rosha_market.py scripts/audit_rosha_daily_quality.py scripts/update_codal.py scripts/update_shareholders.py scripts/update_nav.py scripts/update_digital_assets.py scripts/cmc_price.py scripts/test_cmc_price_parser.py
+          python scripts/test_cmc_price_parser.py
       - name: Check inline JavaScript syntax
         run: |
           python - <<'PY'
