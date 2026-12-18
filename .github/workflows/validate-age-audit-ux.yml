@@ -96,6 +96,10 @@ jobs:
           ]
           required_features = {
               "symbol search": 'id="symbolSearch"',
+              "skip navigation": 'class="skip-link"',
+              "empty search state": 'id="symbolEmptyState"',
+              "live search feedback": 'aria-live="polite"',
+              "full-row search logic": "row.textContent.toLocaleLowerCase",
               "filter controls": 'class="pill filter-btn"',
               "theme control": 'id="themeToggle"',
               "mobile layout": "@media(max-width:650px)",
