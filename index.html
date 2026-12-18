@@ -45,6 +45,11 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 .market-status{margin:20px 0 12px}
 @media(max-width:850px){.site-nav{gap:14px}}
 @media(max-width:560px){.site-header{margin:-14px -14px 14px;padding:10px 14px 2px}.header-main{align-items:flex-start;flex-direction:column;gap:8px}.site-header .head-actions{width:100%;align-items:center}.site-nav{margin-top:5px;gap:14px}.site-nav .tab{padding:9px 1px;font-size:12px}.site-nav svg{width:16px;height:16px}.settings-page .formgrid{grid-template-columns:1fr}}
+
+/* AGE 2.3.0 — audit-first layout */
+.quality-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.quality-metric{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.quality-metric b{display:block;font:700 22px OpenMono,monospace;margin:8px 0}.quality-metric small{color:var(--muted);line-height:1.8}.quality-state{display:inline-flex;align-items:center;gap:7px;border:1px solid #80652f;background:#3a301d;color:#f2d58f;border-radius:20px;padding:5px 10px;font-size:11px}.quality-state:before{content:"";width:7px;height:7px;border-radius:50%;background:#e5b85c}.quality-table{min-width:720px}.quality-table td{white-space:normal;line-height:1.8}.quality-note{border-inline-start:3px solid var(--gold);padding:10px 13px;background:#3a301d33;border-radius:8px;color:var(--muted);line-height:1.9;margin:12px 0}.quality-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.site-nav .tab:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:850px){.quality-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-columns{grid-template-columns:1fr}}
+@media(max-width:480px){.quality-hero{grid-template-columns:1fr 1fr}.quality-metric{padding:11px}.quality-metric b{font-size:18px}}
 </style></head>
 <body><div class="wrap">
 <header class="site-header"><div class="header-main"><div class="brand"><div class="logo"><img src="./assets/age-logo.svg" alt="لوگوی AGE با حرف G طلایی" style="width:100%;height:100%;object-fit:contain"></div><div><h1>پایش بازارهای مالی</h1><p>حفظ تمرکز روی طلا · پوشش تورم · پایش منضبط و بدون فروش عجولانه · <span class="version">v2.0.3</span></p></div></div>
@@ -54,6 +59,7 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 <button class="tab" data-tab="holdings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 16v-5m5 5V7m5 9v-8"/></svg><span>بورس ایران</span></button>
 <button class="tab" data-tab="digital"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><path d="M13 8h4a4 4 0 0 1 0 8h-4M8 9v6m-2-4h4"/></svg><span>رمزارزها و سهام جهانی</span></button>
 <button class="tab" data-tab="ayar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="M8 14l2.5-3 2 2 3.5-4"/></svg><span>پایش ویژه عیار</span></button>
+<button class="tab" data-tab="quality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h4m-4 3h8"/></svg><span>کیفیت داده</span></button>
 <button class="tab" id="settingsTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.4-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.4-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(.96)"/></svg><span>تنظیمات</span></button>
 <button class="tab" data-tab="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span>هشدار و اعلان</span></button>
 <button class="tab" data-tab="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7m-7 4h7"/></svg><span>گزارش‌ها</span></button>
@@ -108,6 +114,30 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 </div>
 <div class="card" style="margin-top:14px"><h3 class="section-title">قاعده پایش عیار</h3><p class="muted" style="line-height:2">وزن عیار، تغییرات قیمت و فاصله از NAV را رصد کن. افزایش حباب به‌تنهایی سیگنال فروش نیست؛ آن را در کنار روند طلای جهانی، نرخ ارز، جریان ورود و خروج صندوق و افق حفظ ارزش دارایی تفسیر کن. در این نسخه NAV و قیمت روز به‌صورت دستی ثبت می‌شود و داده زنده ادعا نمی‌شود.</p></div>
 </section>
+<section id="quality" class="hidden">
+<div class="card"><div class="section-title"><span>ممیزی کیفیت داده بازار</span><span class="quality-state">پذیرش مشروط · فقط پایش</span></div>
+<p class="section-note">این صفحه وضعیت پوشش ROSHA و شواهد مقایسه با TSETMC را از هم جدا می‌کند. «۳۵ از ۳۵» به معنی پوشش نمادهاست، نه تأیید صحت همه قیمت‌های تاریخی.</p>
+<div class="quality-hero">
+<div class="quality-metric"><small>نمادهای پوشش‌داده‌شده</small><b id="qCoverage">35 / 35</b><small>۳۳ فعال · ۲ متوقف موقت</small></div>
+<div class="quality-metric"><small>ردیف‌های تاریخی معامله‌دار با قیمت مفقود</small><b id="qMissingRows">9</b><small>در ۳ نماد هشداردهنده</small></div>
+<div class="quality-metric"><small>اختلاف عددی در ممیزی مقایسه‌ای</small><b>9</b><small>از مقایسه ROSHA/TSETMC مورخ 2026-12-18</small></div>
+<div class="quality-metric"><small>فیلد اختیاری مفقود در آخرین روز</small><b id="qLatestMissing">0</b><small>نبود فیلد اختیاری با قیمت مفقود تاریخی یکی نیست</small></div>
+</div>
+<div class="quality-columns">
+<div class="settings-section"><h3>وضعیت snapshot منتشرشده در سایت</h3><div id="qPublished" class="section-note">در انتظار دریافت snapshot…</div></div>
+<div class="settings-section"><h3>آخرین snapshot بررسی‌شده</h3><div class="section-note">زمان artifact ممیزی: <b class="mono">2026-12-18 22:42:55 UTC</b><br>تاریخ آخرین داده بازار: <b class="mono">2026-12-16</b><br>تعداد درخواست‌شده / منطبق: <b class="mono">35 / 35</b><br>وضعیت پذیرش: <b>CONDITIONAL</b> · مجوز فعال‌سازی تولید: <b>ندارد</b></div></div>
+</div>
+<div class="settings-section"><h3>نمادهای نیازمند بررسی</h3>
+<div class="tablewrap"><table class="quality-table"><thead><tr><th>نماد</th><th>شواهد در snapshot ROSHA</th><th>مقایسه تاریخی ROSHA / TSETMC</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td class="sym">عیار</td><td>۷ ردیف تاریخی معامله‌دار با قیمت مفقود</td><td>۴ اختلاف عددی · ۱۰ مقدار ROSHA مفقود · ۵۷ مورد no-trade candidate</td><td><span class="tag warn">نیازمند بررسی</span></td></tr>
+<tr><td class="sym">فجهان</td><td>۱ ردیف تاریخی معامله‌دار با قیمت مفقود</td><td>۱ اختلاف عددی · ۱ مقدار ROSHA مفقود · ۳۹۶ مورد no-trade candidate</td><td><span class="tag warn">نیازمند بررسی</span></td></tr>
+<tr><td class="sym">تکاردان</td><td>۱ ردیف تاریخی معامله‌دار با قیمت مفقود</td><td>۴ اختلاف عددی · ۱ مقدار ROSHA مفقود · ۴۰۸ مورد no-trade candidate · ۲ ناهنجاری قیمت صفر در TSETMC</td><td><span class="tag warn">نیازمند بررسی</span></td></tr>
+<tr><td>فپردیس، شتبریز</td><td>متوقف موقت؛ در پوشش فعال قیمت قرار نمی‌گیرند</td><td>نباید به‌عنوان خطای قیمت فعال شمرده شوند</td><td><span class="tag">متوقف موقت</span></td></tr>
+</tbody></table></div>
+<div class="quality-note">مقایسه عددی فوق از فایل ممیزی مورخ <b>2026-12-18 17:06 UTC</b> است و مقایسه هم‌زمان تازه محسوب نمی‌شود. دسترسی مستقیم TSETMC در اجرای اخیر برقرار نشد؛ بنابراین وضعیت cross-provider همچنان «بررسی‌نشده» است.</div>
+</div>
+<div class="settings-section"><h3>قاعده پذیرش داده</h3><ul class="section-note"><li>اختلاف عددی یا قیمت مفقود در روز معامله: بررسی انسانی؛ بدون انتخاب برنده بین منابع.</li><li>no-trade candidate: اطلاع‌رسانی، نه خطای بحرانی.</li><li>قیمت صفر TSETMC همراه با فعالیت: ناهنجاری جداگانه و نیازمند بررسی.</li><li>نماد متوقف: پوشش فعال ندارد، اما از پرتفوی حذف نمی‌شود.</li><li>هیچ اصلاح خودکار قیمت، ادغام دو منبع یا تغییر feed تولید مجاز نیست.</li></ul></div>
+</div></section>
 <section id="alerts" class="hidden">
 <div class="card"><h3 class="section-title">مرکز هشدارها <small>هشدار برای بررسی؛ نه دستور معامله</small></h3><div id="alertList" class="reportlist"></div></div>
 <div class="card" style="margin-top:14px"><h3 class="section-title">تنظیم آستانه‌های نظارتی</h3><div class="formgrid">
@@ -254,12 +284,23 @@ function renderTable(){let q=$("search").value.trim().toLowerCase(),f=$("filter"
  $("holdingsBody").innerHTML=arr.map(x=>{let a=rowAlert(x),m=x.marketData||{};return `<tr class="clickable" tabindex="0" role="link" aria-label="جزئیات ${x.symbol}" onclick="location.href='detail.html?symbol='+encodeURIComponent('${x.symbol}')" onkeydown="if(event.key==='Enter')location.href='detail.html?symbol='+encodeURIComponent('${x.symbol}')"><td><span class="sym">${x.symbol}</span><br><span class="muted">${x.company}</span></td><td class="mono">${stockHoldings[x.symbol]==null?"—":english(stockHoldings[x.symbol],4)}</td><td>${money(x.value)}</td><td class="mono">${m.tradingStatus==="temporarily_suspended"?"متوقف":(m.marketPrice!=null?fmt(m.marketPrice,0):"—")}</td><td class="${m.dailyPct>0?"green":m.dailyPct<0?"red":""}">${m.tradingStatus==="temporarily_suspended"?"بسته":(m.dailyPct!=null?pct(m.dailyPct):"—")}</td><td>${pct(weight(x))}</td><td class="${x.profit>=0?"green":"red"}">${money(x.profit)}</td><td><span class="tag ${a.length?"warn":"good"}">${a.join("، ")||"عادی"}</span></td><td><button class="btn" onclick="event.stopPropagation();editRow('${x.symbol}')">ویرایش</button></td></tr>`}).join("")}
 function renderAyar(){let g=data.find(x=>x.symbol==="عیار"),m=window.ageMarketSnapshot||{},q=m.symbols?.["عیار"]||{},n=m.ayarNAV||{};$("ayarValue").textContent=money(g.value);$("ayarWeight").textContent=pct(weight(g));$("ayarPrice").textContent=q.marketPrice!=null?fmt(q.marketPrice,0):"—";$("ayarProfit").textContent=money(g.profit);$("nav").value=(n.navRedemption??ayar.nav)!=null?english(n.navRedemption??ayar.nav,0):"";$("market").value=(q.marketPrice??ayar.market)!=null?english(q.marketPrice??ayar.market,0):"";$("ayarDate").value=n.date?String(n.date).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1/$2/$3")+(n.time?" "+String(n.time).padStart(6,"0").replace(/^(\d{2})(\d{2})(\d{2})$/,"$1:$2:$3"):""):n.updatedAt?new Date(n.updatedAt).toLocaleString("fa-IR"):m.updatedAt?new Date(m.updatedAt).toLocaleString("fa-IR"):"";$("ayarSourceStatus").textContent=n.navRedemption!=null?"NAV ابطال از TSETMC دریافت شد · زمان پاسخ NAV: "+(n.updatedAt?new Date(n.updatedAt).toLocaleString("fa-IR"):"ثبت نشده"):"داده NAV از API دریافت نشد؛ مقدار NAV به‌صورت ثبت‌نشده نمایش داده می‌شود.";calcBubble()}
 function readAmount(id){return Number(String($(id).value||"").replace(/,/g,""))||0}function formatAmountField(id){const v=readAmount(id);if(v>0)$(id).value=english(v,0)}function calcBubble(){let n=readAmount("nav"),m=readAmount("market");if(n>0&&m>0){let b=(m/n-1)*100;$("bubble").textContent=pct(b);$("bubble").style.color=b>0?"#f0c66d":"#6ed6a5";$("navDiff").textContent=fmt(m-n,0)+" ریال"}else{$("bubble").textContent="ثبت نشده";$("navDiff").textContent="—"}}
+function renderQuality(){
+ const snap=window.ageMarketSnapshot||{},q=snap.dataQuality||{};
+ const coverage=Object.keys(snap.symbols||{}).length||35;
+ $("qCoverage").textContent=coverage+" / 35";
+ $("qMissingRows").textContent=String(q.historicalTradedRowsWithMissingPrices??9);
+ $("qLatestMissing").textContent=String(q.latestMissingOptionalFieldCount??0);
+ const warnings=(q.warningSymbols||["تکاردان","عیار","فجهان"]).join("، ");
+ const suspended=(snap.temporarilyClosedSymbols||["فپردیس","شتبریز"]).join("، ");
+ const published=snap.updatedAt?new Date(snap.updatedAt).toLocaleString("en-GB",{timeZone:"UTC",hour12:false})+" UTC":"snapshot هنوز از سایت دریافت نشده";
+ $("qPublished").innerHTML="آخرین به‌روزرسانی فایل سایت: <b class='mono'>"+published+"</b><br>تاریخ داده: <b class='mono'>"+(snap.asOfDate||"—")+"</b><br>نمادهای فعال: <b>"+(snap.activeSymbolsCount??33)+"</b> · متوقف موقت: <b>"+suspended+"</b><br>هشدارهای کیفیت: <b>"+warnings+"</b><br>تأیید مستقل TSETMC: <b>بررسی‌نشده</b>";
+}
 function renderAlerts(){let all=data.flatMap(x=>rowAlert(x).map(a=>({symbol:x.symbol,a})));let ay=readAmount("nav")>0&&readAmount("market")>0?((readAmount("market")/readAmount("nav"))-1)*100:null;if(ay!==null&&ay>5)all.push({symbol:"عیار",a:"حباب بالاتر از ۵٪؛ بررسی"});$("alertList").innerHTML=all.length?all.map(x=>`<div class="report"><div><b class="sym">${x.symbol}</b><div class="muted">${x.a}</div></div><span class="tag warn">نیازمند بررسی</span></div>`).join(""):`<div class="report"><span class="green">هشدار خودکار فعالی بر اساس آستانه‌های فعلی شناسایی نشد.</span><span class="tag good">آرام</span></div>`}
 function renderReports(){$("reportList").innerHTML=reports.length?reports.slice().reverse().map((r,i)=>`<div class="report"><div><b>${r.type} · ${r.date||"بدون تاریخ"}</b><div class="muted">${r.note||"بدون یادداشت"} · ارزش سبد: ${money(r.total)} تومان · وزن عیار: ${pct(r.goldWeight)}</div></div><button class="btn" onclick="deleteReport(${reports.length-1-i})">حذف</button></div>`).join(""):"<div class='muted'>هنوز snapshot ثبت نشده است.</div>"}
-function render(){renderOverview();renderTable();renderAyar();renderAlerts();renderReports()}
+function render(){renderOverview();renderTable();renderAyar();renderAlerts();renderReports();renderQuality()}
 window.editRow=s=>{editing=data.find(x=>x.symbol===s);$("editTitle").textContent="ویرایش "+s;$("fundamental").value=editing.fundamental;$("technical").value=editing.technical;$("manualAlert").value=editing.alert;$("eventNote").value=editing.event;$("analysisNote").value=editing.analysis;$("profitTrend").value=editing.profitTrend||"ثبت‌نشده";$("debtTrend").value=editing.debtTrend||"ثبت‌نشده";$("salesTrend").value=editing.salesTrend||"ثبت‌نشده";$("editDialog").showModal()};
 window.deleteReport=i=>{reports.splice(i,1);localStorage.setItem("agePortfolioReports",JSON.stringify(reports));renderReports()};
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","holdings","digital","ayar","alerts","reports","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="overview")setTimeout(()=>renderOverview(),30);if(b.dataset.tab==="digital"){loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});}});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","holdings","digital","ayar","quality","alerts","reports","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="overview")setTimeout(()=>renderOverview(),30);if(b.dataset.tab==="digital"){loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});}});
 $("search").oninput=renderTable;$("filter").onchange=renderTable;
 $("closeEdit").onclick=$("cancelEdit").onclick=()=> $("editDialog").close();
 $("saveEdit").onclick=()=>{Object.assign(editing,{fundamental:$("fundamental").value,technical:$("technical").value,alert:$("manualAlert").value,event:$("eventNote").value,analysis:$("analysisNote").value,profitTrend:$("profitTrend").value,debtTrend:$("debtTrend").value,salesTrend:$("salesTrend").value});persist();$("editDialog").close();render()};
@@ -352,9 +393,9 @@ if(localStorage.getItem("ageBasisNoticeDismissed")==="1")$("basisNotice").classL
 const renderTableOriginal=renderTable;
 renderTable=()=>{renderTableOriginal();const body=$("holdingsBody"),table=body?.closest("table");if(!body||!table)return;table.querySelector("thead tr").innerHTML="<th>نماد و نام شرکت</th><th>تعداد دارایی</th><th>قیمت پایانی (ریال)</th><th>ارزش روز (تومان)</th><th>بهای تمام‌شده (تومان)</th><th>سود و زیان (تومان)</th><th>بازدهی</th>";for(const row of body.rows){const cells=[...row.cells],symbol=cells[0]?.querySelector(".sym")?.textContent,item=data.find(x=>x.symbol===symbol);if(!item)continue;const edit=cells[8]?.querySelector("button");if(edit){edit.textContent="ویرایش";cells[0].append(document.createElement("br"),edit)}const cost=document.createElement("td"),ret=document.createElement("td");cost.textContent=money(Number(item.value||0)-Number(item.profit||0));cost.className="mono";ret.textContent=item.profitPct==null?"—":pct(item.profitPct);ret.className="mono "+(item.profitPct>0?"green":item.profitPct<0?"red":"");row.replaceChildren(cells[0],cells[1],cells[3],cells[2],cost,cells[6],ret)}};
 $("settingsTab").onclick=()=>openSettings();
-document.title="AGE | پایش بازارهای مالی · نسخه 2.2.0";
-document.querySelector(".version")?.replaceChildren(document.createTextNode("v2.2.0"));
-document.querySelector(".foot")?.replaceChildren(document.createTextNode("© Hamidreza Dalvand · حمیدرضا دالوند · AGE Portfolio Monitor · نسخه 2.2.0 · تمام حقوق محفوظ است · داده‌های شخصی در مرورگر ذخیره می‌شوند."));
+document.title="AGE | پایش بازارهای مالی · نسخه 2.3.0";
+document.querySelector(".version")?.replaceChildren(document.createTextNode("v2.3.0"));
+document.querySelector(".foot")?.replaceChildren(document.createTextNode("© Hamidreza Dalvand · حمیدرضا دالوند · AGE Portfolio Monitor · نسخه 2.3.0 · تمام حقوق محفوظ است · داده‌های شخصی در مرورگر ذخیره می‌شوند."));
 const loadDigitalAssetsOriginal=loadDigitalAssets;
 loadDigitalAssets=async()=>{await loadDigitalAssetsOriginal();const snapshot=window.ageDigitalData;if(!snapshot)return;const stale=Object.values(snapshot.assets||{}).filter(x=>x.stale);for(const card of document.querySelectorAll(".asset-card")){const symbol=card.querySelector(".sym")?.textContent,asset=snapshot.assets?.[symbol];if(asset?.stale){const badge=document.createElement("span");badge.className="tag warn";badge.textContent="آخرین داده معتبر";card.querySelector(".asset-head")?.append(badge)}}if(stale.length){$("digitalStatus").textContent+=" · داده کهنه برای: "+stale.map(x=>x.symbol+" ("+(x.updatedAt||"—")+")").join("، ")}};
 const importLegacyHandler=$("importFile").onchange;
