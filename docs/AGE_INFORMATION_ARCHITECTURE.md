@@ -120,3 +120,10 @@
 - **Unavailable:** provider or request failed; do not substitute another provider's fields.
 - **Not tested / suspended:** not part of active quote coverage; not counted as a failed price comparison.
 - **Review required:** material unresolved mismatch or missing value requires human review.
+
+
+## Visual design system implementation
+- The canonical token and component specification is documented in `docs/AGE_VISUAL_DESIGN_SYSTEM.md`.
+- The wireframe applies shared spacing, radius, surface, typography, numeric alignment, hover/focus, status-marker, table, and reduced-motion rules.
+- Dark and light themes share semantic roles; green/gold are not overloaded to represent provider quality.
+- The HTML prototype uses CSS navigation/status markers; a production icon family remains a separately reviewable choice.
