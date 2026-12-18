@@ -22,6 +22,7 @@ API_KEY = os.getenv("ROSHA_KEY", "").strip()
 DELAY_SECONDS = 7
 TEMPORARILY_SUSPENDED = {"فپردیس", "شتبریز"}
 REQUIRED_PRICE_FIELDS = ("close", "last", "prev_close", "volume", "trades")
+OPTIONAL_PRICE_FIELDS = ("open", "high", "low", "value")
 
 
 def number(value):
@@ -96,6 +97,8 @@ def main():
                 raise ValueError("Latest daily row missing required fields: " + ", ".join(missing))
             if any(values[field] < 0 for field in REQUIRED_PRICE_FIELDS):
                 raise ValueError("Latest daily row contains negative numeric values")
+            latest_optional_missing = [field for field in OPTIONAL_PRICE_FIELDS if number(latest.get(field)) is None]
+            historical_missing_rows = int(quality.get("traded_rows_with_missing_prices") or 0)
             close = values["close"]
             prev_close = values["prev_close"]
             is_suspended = symbol in TEMPORARILY_SUSPENDED
@@ -128,12 +131,16 @@ def main():
                     "invalidNumericRows": quality.get("invalid_numeric_rows"),
                     "closeOutsideHighLowRows": quality.get("close_outside_high_low_rows"),
                     "lastOutsideHighLowRows": quality.get("last_outside_high_low_rows"),
+                    "historicalTradedRowsWithMissingPrices": historical_missing_rows,
+                    "latestMissingOptionalFields": latest_optional_missing,
                 },
             }
             diagnostics.append({
                 "symbol": symbol,
                 "status": "temporarily_suspended" if is_suspended else "ok",
                 "latestHistoricalDate": latest.get("d"),
+                "latestMissingOptionalFields": latest_optional_missing,
+                "historicalTradedRowsWithMissingPrices": historical_missing_rows,
                 "mappingActive": instrument.get("active"),
             })
         except (requests.RequestException, ValueError, TypeError) as exc:
@@ -171,16 +178,47 @@ def main():
             f"ROSHA market snapshot not published: {len(failed)}/35 symbols failed; "
             "previous snapshot preserved"
         )
+    active_symbols = [symbol for symbol in symbols if symbol not in TEMPORARILY_SUSPENDED]
+    warning_symbols = sorted(
+        symbol for symbol in active_symbols
+        if (symbols[symbol].get("quality", {}).get("historicalTradedRowsWithMissingPrices", 0) > 0
+            or symbols[symbol].get("quality", {}).get("latestMissingOptionalFields"))
+    )
+    historical_warning_rows = sum(
+        symbols[symbol].get("quality", {}).get("historicalTradedRowsWithMissingPrices", 0)
+        for symbol in active_symbols
+    )
+    latest_optional_warning_fields = sum(
+        len(symbols[symbol].get("quality", {}).get("latestMissingOptionalFields", []))
+        for symbol in active_symbols
+    )
+    as_of_dates = [symbols[symbol].get("sourceDate") for symbol in active_symbols if symbols[symbol].get("sourceDate")]
     result = {
         "source": "ROSHA Market Data API",
         "sourceKey": "rosha",
         "updatedAt": updated_at,
+        "asOfDate": max(as_of_dates) if as_of_dates else None,
         "requestedCount": len(instruments),
         "matchedCount": len(symbols),
         "missingSymbols": [],
         "temporarilyClosedSymbols": sorted(TEMPORARILY_SUSPENDED),
         "activeSymbolsCount": len(instruments) - len(TEMPORARILY_SUSPENDED),
         "mappingReviewSymbols": mapping_review_symbols,
+        "dataQuality": {
+            "status": "warning" if warning_symbols else "no_historical_warnings_detected",
+            "scope": "ROSHA daily rows returned by the current request (API default limit)",
+            "warningSymbols": warning_symbols,
+            "historicalTradedRowsWithMissingPrices": historical_warning_rows,
+            "latestMissingOptionalFieldCount": latest_optional_warning_fields,
+            "latestMissingOptionalFieldsAreNull": True,
+            "crossProviderVerification": "unavailable_not_checked_by_market_updater",
+        },
+        "snapshotReadiness": {
+            "status": "CONDITIONAL",
+            "hardBlockers": [],
+            "productionActivationAuthorized": False,
+            "note": "Staged candidate only; production activation requires separate approval.",
+        },
         "symbols": symbols,
         "diagnostics": diagnostics,
         "units": {"prices": "IRR", "volume": "shares"},
