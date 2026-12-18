@@ -29,6 +29,9 @@ It is not evidence that a browser test has already been performed.
 - [ ] Header controls remain visible and do not overlap the prototype disclaimer.
 
 ## Interactions
+- [ ] Search matches Persian names and ticker text across the row, not only the first cell.
+- [ ] No-result feedback appears and is announced when no row matches.
+- [ ] Skip-to-content link is reachable on keyboard focus and moves to the main content.
 - [ ] Search matches Persian symbols and does not throw console errors.
 - [ ] All / Active / Suspended / Review filters produce the expected rows.
 - [ ] Search and filters compose correctly (test each filter with a non-empty query).
