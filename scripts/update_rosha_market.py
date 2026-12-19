@@ -39,6 +39,14 @@ def number(value):
     return result if math.isfinite(result) else None
 
 
+def is_rate_limit_error(exc):
+    """Return whether a failed request was explicitly rate-limited by ROSHA."""
+    return (
+        isinstance(exc, requests.HTTPError)
+        and getattr(getattr(exc, "response", None), "status_code", None) == 429
+    )
+
+
 def get_with_retry(session, url, timeout=20, max_attempts=2, deadline=None, max_retry_delay=10):
     """Retry transient failures only while the shared run deadline permits."""
     for attempt in range(max_attempts):
@@ -113,6 +121,7 @@ def main():
     updated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     run_deadline = time.monotonic() + TOTAL_TIMEOUT_SECONDS
     instrument_items = list(instruments.items())
+    consecutive_rate_limits = 0
     for index, (symbol, instrument) in enumerate(instrument_items):
         if time.monotonic() >= run_deadline:
             for pending_symbol, _ in instrument_items[index:]:
@@ -142,6 +151,7 @@ def main():
                 max_attempts=MAX_ATTEMPTS, deadline=run_deadline,
                 max_retry_delay=MAX_RETRY_DELAY_SECONDS,
             )
+            consecutive_rate_limits = 0
             payload = response.json()
             if isinstance(payload, dict):
                 rows = payload.get("rows")
@@ -250,6 +260,20 @@ def main():
             else:
                 diagnostics.append({"symbol": symbol, "status": "failed", "error": str(exc)})
                 print(f"ROSHA market warning for {symbol}: {type(exc).__name__}: {exc}")
+                if is_rate_limit_error(exc):
+                    consecutive_rate_limits += 1
+                else:
+                    consecutive_rate_limits = 0
+                if consecutive_rate_limits >= 2:
+                    print("ROSHA rate-limit circuit breaker opened after two consecutive HTTP 429 symbol failures")
+                    for pending_symbol, _ in instrument_items[index + 1:]:
+                        diagnostics.append({
+                            "symbol": pending_symbol,
+                            "status": "failed",
+                            "error": "Skipped after provider-wide HTTP 429 rate-limit circuit breaker",
+                        })
+                        print(f"ROSHA rate-limit circuit breaker skipped {pending_symbol}")
+                    break
 
     failed = [item for item in diagnostics if item["status"] == "failed"]
     mapping_review_symbols = [
