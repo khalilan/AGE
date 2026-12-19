@@ -20,6 +20,9 @@ on:
       - "schemas/ayar-nav.schema.json"
       - "schemas/issuer-fundamentals.schema.json"
       - "tests/test_fundamental_schemas.py"
+      - "scripts/fetch_ayar_nav.py"
+      - "tests/test_ayar_nav_adapter.py"
+      - "docs/AYAR_NAV_ADAPTER_README.md"
       - ".github/workflows/validate-age-audit-ux.yml"
   workflow_dispatch:
 
@@ -41,6 +44,10 @@ jobs:
         run: python -m pip install jsonschema
       - name: Validate fundamental data contracts
         run: python -m unittest discover -s tests -p "test_fundamental_schemas.py" -v
+      - name: Compile read-only Ayar NAV adapter
+        run: python -m py_compile scripts/fetch_ayar_nav.py
+      - name: Test read-only Ayar NAV adapter with synthetic fixtures
+        run: python -m unittest discover -s tests -p "test_ayar_nav_adapter.py" -v
       - name: Compile classifier
         run: python -m py_compile scripts/classify_rosha_comparison.py
       - name: Run classifier unit tests
