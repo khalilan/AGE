@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khalilan.github.io/AGE/schemas/issuer-fundamentals.schema.json",
+  "title": "AGE issuer fundamentals filing",
+  "description": "Normalized, versioned issuer filing data. Unreported values are null, never inferred as zero.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "symbol", "issuer", "filing", "source", "sourceStatus", "quality", "financials", "monthlyActivity", "derived"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "symbol": { "type": "string", "minLength": 1 },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issuerId", "name"],
+      "properties": {
+        "issuerId": { "type": ["string", "null"] },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "filing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reportId", "reportType", "consolidation", "periodStart", "periodEnd", "publishedAt", "version"],
+      "properties": {
+        "reportId": { "type": ["string", "null"] },
+        "reportType": { "enum": ["monthly_activity", "quarterly", "six_month", "annual", "other"] },
+        "consolidation": { "enum": ["consolidated", "non_consolidated", "not_applicable", "unknown"] },
+        "periodStart": { "type": "string", "format": "date" },
+        "periodEnd": { "type": "string", "format": "date" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "version": { "type": "integer", "minimum": 1 },
+        "supersedesReportId": { "type": ["string", "null"] },
+        "restated": { "type": "boolean" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "retrievedAt"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "recordId": { "type": ["string", "null"] }
+      }
+    },
+    "sourceStatus": { "enum": ["available", "partial", "unavailable", "stale", "error", "not_checked"] },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "checks", "issues"],
+      "properties": {
+        "status": { "enum": ["pass", "warning", "fail", "not_checked"] },
+        "checks": { "type": "array", "items": { "type": "string" } },
+        "issues": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "financials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "unitScale", "incomeStatement", "balanceSheet", "cashFlow"],
+      "properties": {
+        "currency": { "enum": ["IRR", "IRT", "other", "unknown"] },
+        "unitScale": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Multiplier to convert reported amount to base currency unit; null if unknown." },
+        "incomeStatement": { "$ref": "#/$defs/incomeStatement" },
+        "balanceSheet": { "$ref": "#/$defs/balanceSheet" },
+        "cashFlow": { "$ref": "#/$defs/cashFlow" }
+      }
+    },
+    "monthlyActivity": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["month", "productOrService", "quantity", "quantityUnit", "salesAmount", "currency", "unitScale", "unitPrice"],
+        "properties": {
+          "month": { "type": "string", "format": "date" },
+          "productOrService": { "type": ["string", "null"] },
+          "quantity": { "type": ["number", "null"] },
+          "quantityUnit": { "type": ["string", "null"] },
+          "salesAmount": { "type": ["number", "null"] },
+          "currency": { "enum": ["IRR", "IRT", "other", "unknown"] },
+          "unitScale": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+          "unitPrice": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eps", "pe"],
+      "properties": {
+        "eps": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["value", "currency", "basis", "periodEnd", "source"],
+          "properties": {
+            "value": { "type": ["number", "null"] },
+            "currency": { "const": "IRR" },
+            "basis": { "enum": ["reported_annual", "reported_interim", "ttm", "forecast", "unknown"] },
+            "periodEnd": { "type": ["string", "null"], "format": "date" },
+            "source": { "type": ["string", "null"] }
+          }
+        },
+        "pe": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["value", "price", "priceAsOf", "epsBasis", "calculatedAt", "status"],
+          "properties": {
+            "value": { "type": ["number", "null"] },
+            "price": { "type": ["number", "null"], "minimum": 0 },
+            "priceAsOf": { "type": ["string", "null"], "format": "date-time" },
+            "epsBasis": { "enum": ["reported_annual", "reported_interim", "ttm", "forecast", "unknown"] },
+            "calculatedAt": { "type": ["string", "null"], "format": "date-time" },
+            "status": { "enum": ["valid", "rejected_missing_input", "rejected_non_positive_eps", "rejected_stale_price", "not_calculated"] }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "amount": { "type": ["number", "null"], "description": "Raw reported amount in financials.currency and financials.unitScale." },
+    "incomeStatement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operatingRevenue", "costOfRevenue", "grossProfit", "operatingProfit", "netProfit", "reportedEPS"],
+      "properties": {
+        "operatingRevenue": { "$ref": "#/$defs/amount" },
+        "costOfRevenue": { "$ref": "#/$defs/amount" },
+        "grossProfit": { "$ref": "#/$defs/amount" },
+        "operatingProfit": { "$ref": "#/$defs/amount" },
+        "netProfit": { "$ref": "#/$defs/amount" },
+        "reportedEPS": { "type": ["number", "null"] }
+      }
+    },
+    "balanceSheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currentAssets", "nonCurrentAssets", "currentLiabilities", "nonCurrentLiabilities", "equity", "cashAndCashEquivalents"],
+      "properties": {
+        "currentAssets": { "$ref": "#/$defs/amount" },
+        "nonCurrentAssets": { "$ref": "#/$defs/amount" },
+        "currentLiabilities": { "$ref": "#/$defs/amount" },
+        "nonCurrentLiabilities": { "$ref": "#/$defs/amount" },
+        "equity": { "$ref": "#/$defs/amount" },
+        "cashAndCashEquivalents": { "$ref": "#/$defs/amount" }
+      }
+    },
+    "cashFlow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operating", "investing", "financing"],
+      "properties": {
+        "operating": { "$ref": "#/$defs/amount" },
+        "investing": { "$ref": "#/$defs/amount" },
+        "financing": { "$ref": "#/$defs/amount" }
+      }
+    }
+  }
+}

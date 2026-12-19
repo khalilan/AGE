@@ -19,7 +19,11 @@ MAP_FILE = ROOT / "data" / "rosha_instrument_map.json"
 OUT_FILE = ROOT / "data" / "market_rosha.json"
 BASE_URL = "https://poolick.ir/v1"
 API_KEY = os.getenv("ROSHA_KEY", "").strip()
-DELAY_SECONDS = 7
+DELAY_SECONDS = max(5, int(os.getenv("ROSHA_REQUEST_INTERVAL_SECONDS", "7")))
+TOTAL_TIMEOUT_SECONDS = max(60, int(os.getenv("ROSHA_TOTAL_TIMEOUT_SECONDS", "720")))
+REQUEST_TIMEOUT_SECONDS = max(5, int(os.getenv("ROSHA_REQUEST_TIMEOUT_SECONDS", "20")))
+MAX_ATTEMPTS = max(1, int(os.getenv("ROSHA_MAX_ATTEMPTS", "2")))
+MAX_RETRY_DELAY_SECONDS = max(5, int(os.getenv("ROSHA_RETRY_MAX_DELAY_SECONDS", "60")))
 TEMPORARILY_SUSPENDED = {"فپردیس", "شتبریز"}
 REQUIRED_PRICE_FIELDS = ("close", "last", "prev_close", "volume", "trades")
 OPTIONAL_PRICE_FIELDS = ("open", "high", "low", "value")
@@ -35,16 +39,31 @@ def number(value):
     return result if math.isfinite(result) else None
 
 
-def get_with_retry(session, url, timeout=30, max_attempts=4):
-    """Retry transient ROSHA throttling and server errors without publishing partial data."""
+def is_rate_limit_error(exc):
+    """Return whether a failed request was explicitly rate-limited by ROSHA."""
+    return (
+        isinstance(exc, requests.HTTPError)
+        and getattr(getattr(exc, "response", None), "status_code", None) == 429
+    )
+
+
+def get_with_retry(session, url, timeout=20, max_attempts=2, deadline=None, max_retry_delay=10):
+    """Retry transient failures only while the shared run deadline permits."""
     for attempt in range(max_attempts):
+        remaining = (deadline - time.monotonic()) if deadline is not None else timeout
+        if remaining <= 0:
+            raise TimeoutError("ROSHA total run deadline reached")
+        request_timeout = max(1, min(timeout, remaining))
         try:
-            response = session.get(url, timeout=timeout)
+            response = session.get(url, timeout=request_timeout)
         except requests.RequestException:
             if attempt == max_attempts - 1:
                 raise
-            delay = 15 * (2 ** attempt)
-            print(f"ROSHA transient connection error; retrying in {delay}s")
+            remaining = (deadline - time.monotonic()) if deadline is not None else max_retry_delay
+            if remaining <= 0:
+                raise TimeoutError("ROSHA total run deadline reached during retry")
+            delay = min(5 * (2 ** attempt), max_retry_delay, remaining)
+            print(f"ROSHA transient connection error; retrying in {delay:.1f}s")
             time.sleep(delay)
             continue
 
@@ -53,13 +72,35 @@ def get_with_retry(session, url, timeout=30, max_attempts=4):
                 response.raise_for_status()
             retry_after = response.headers.get("Retry-After", "").strip()
             try:
-                delay = max(1, min(int(float(retry_after)), 180)) if retry_after else 15 * (2 ** attempt)
+                # Retry-After is the provider's minimum wait instruction; never cap it
+                # downward. Use bounded exponential backoff only when the header is absent.
+                requested_delay = max(1, float(retry_after)) if retry_after else min(
+                    max_retry_delay, 30 * (2 ** attempt)
+                )
             except ValueError:
-                delay = 15 * (2 ** attempt)
+                requested_delay = min(max_retry_delay, 30 * (2 ** attempt))
+            remaining = (deadline - time.monotonic()) if deadline is not None else requested_delay
+            if remaining <= 0 or requested_delay > remaining:
+                status = response.status_code
+                rate_remaining = response.headers.get("X-RateLimit-Remaining")
+                rate_reset = response.headers.get("X-RateLimit-Reset")
+                print(
+                    f"ROSHA HTTP {status}; provider Retry-After/backoff requires "
+                    f"{requested_delay:.1f}s but only {max(0, remaining):.1f}s remain; "
+                    f"rate_remaining={rate_remaining or 'unknown'}; "
+                    f"rate_reset={rate_reset or 'unknown'}; retry skipped"
+                )
+                response.raise_for_status()
+            delay = requested_delay
+            status = response.status_code
+            rate_remaining = response.headers.get("X-RateLimit-Remaining")
+            rate_reset = response.headers.get("X-RateLimit-Reset")
             response.close()
             print(
-                f"ROSHA temporary HTTP {response.status_code}; "
-                f"retry {attempt + 1}/{max_attempts - 1} in {delay}s"
+                f"ROSHA temporary HTTP {status}; "
+                f"retry {attempt + 1}/{max_attempts - 1} in {delay:.1f}s; "
+                f"rate_remaining={rate_remaining or 'unknown'}; "
+                f"rate_reset={rate_reset or 'unknown'}"
             )
             time.sleep(delay)
             continue
@@ -87,13 +128,39 @@ def main():
 
     symbols, diagnostics = {}, []
     updated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    for index, (symbol, instrument) in enumerate(instruments.items()):
+    run_deadline = time.monotonic() + TOTAL_TIMEOUT_SECONDS
+    instrument_items = list(instruments.items())
+    consecutive_rate_limits = 0
+    for index, (symbol, instrument) in enumerate(instrument_items):
+        if time.monotonic() >= run_deadline:
+            for pending_symbol, _ in instrument_items[index:]:
+                diagnostics.append({
+                    "symbol": pending_symbol,
+                    "status": "failed",
+                    "error": "ROSHA total run deadline reached before request",
+                })
+                print(f"ROSHA deadline reached; skipped remaining symbol {pending_symbol}")
+            break
         if index:
-            time.sleep(DELAY_SECONDS)
+            time.sleep(min(DELAY_SECONDS, max(0, run_deadline - time.monotonic())))
+        if time.monotonic() >= run_deadline:
+            for pending_symbol, _ in instrument_items[index:]:
+                diagnostics.append({
+                    "symbol": pending_symbol,
+                    "status": "failed",
+                    "error": "ROSHA total run deadline reached before request",
+                })
+                print(f"ROSHA deadline reached; skipped remaining symbol {pending_symbol}")
+            break
         code = str(instrument.get("ins_code", "")).strip()
         endpoint = f"/instruments/{quote(code, safe='')}/daily"
         try:
-            response = get_with_retry(session, BASE_URL + endpoint, timeout=30)
+            response = get_with_retry(
+                session, BASE_URL + endpoint, timeout=REQUEST_TIMEOUT_SECONDS,
+                max_attempts=MAX_ATTEMPTS, deadline=run_deadline,
+                max_retry_delay=MAX_RETRY_DELAY_SECONDS,
+            )
+            consecutive_rate_limits = 0
             payload = response.json()
             if isinstance(payload, dict):
                 rows = payload.get("rows")
@@ -178,7 +245,7 @@ def main():
                 "historicalTradedRowsWithMissingPrices": historical_missing_rows,
                 "mappingActive": instrument.get("active"),
             })
-        except (requests.RequestException, ValueError, TypeError) as exc:
+        except (requests.RequestException, ValueError, TypeError, TimeoutError, RuntimeError) as exc:
             if symbol in TEMPORARILY_SUSPENDED:
                 symbols[symbol] = {
                     "symbol": symbol,
@@ -202,6 +269,20 @@ def main():
             else:
                 diagnostics.append({"symbol": symbol, "status": "failed", "error": str(exc)})
                 print(f"ROSHA market warning for {symbol}: {type(exc).__name__}: {exc}")
+                if is_rate_limit_error(exc):
+                    consecutive_rate_limits += 1
+                else:
+                    consecutive_rate_limits = 0
+                if consecutive_rate_limits >= 2:
+                    print("ROSHA rate-limit circuit breaker opened after two consecutive HTTP 429 symbol failures")
+                    for pending_symbol, _ in instrument_items[index + 1:]:
+                        diagnostics.append({
+                            "symbol": pending_symbol,
+                            "status": "failed",
+                            "error": "Skipped after provider-wide HTTP 429 rate-limit circuit breaker",
+                        })
+                        print(f"ROSHA rate-limit circuit breaker skipped {pending_symbol}")
+                    break
 
     failed = [item for item in diagnostics if item["status"] == "failed"]
     mapping_review_symbols = [

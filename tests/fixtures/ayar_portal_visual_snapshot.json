@@ -1,0 +1,32 @@
+{
+  "evidenceType": "manual_visual_observation",
+  "sourceUrl": "https://ayar.mofidfund.com/",
+  "capturedAt": "2026-12-19",
+  "currency": "IRR",
+  "unit": "per_unit",
+  "final": {
+    "date": "1405/09/27",
+    "time": null,
+    "issue": 685998,
+    "redemption": 682881,
+    "statistical": 682881,
+    "investmentUnits": 5388238182,
+    "remainingUnits": 506761818,
+    "totalNetAssets": 3679523942883597
+  },
+  "instant": {
+    "date": "1405/09/28",
+    "time": "17:58:03",
+    "issue": 670468,
+    "redemption": 667423,
+    "statistical": 667423,
+    "investmentUnits": 5387004182,
+    "remainingUnits": 507995818,
+    "totalNetAssets": 3595409091005909
+  },
+  "limitations": [
+    "Values transcribed from user-provided screenshot; not an API response.",
+    "Do not publish as live/current data or use as an API contract fixture.",
+    "Provider response field names for final NAV, units and total assets remain unverified."
+  ]
+}
