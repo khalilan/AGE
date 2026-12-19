@@ -219,7 +219,7 @@ def main():
         return 2
     output = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:
-        Path(args.out).write_text(output + "\\n", encoding="utf-8")
+        Path(args.out).write_text(output + "\n", encoding="utf-8")
     else:
         print(output)
     return 0
