@@ -5,71 +5,304 @@
   "description": "Timestamped NAV and market-price observations. Missing source data must remain null.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "fundSymbol", "asOf", "navRedemptionPerUnit", "marketPrice", "premiumDiscountPct", "source", "sourceStatus", "quality"],
+  "required": [
+    "schemaVersion",
+    "fundSymbol",
+    "asOf",
+    "navRedemptionPerUnit",
+    "marketPrice",
+    "premiumDiscountPct",
+    "source",
+    "sourceStatus",
+    "quality"
+  ],
   "properties": {
-    "schemaVersion": { "const": "1.0.0" },
-    "fundSymbol": { "const": "عیار" },
-    "asOf": { "type": "string", "format": "date-time" },
-    "navRedemptionPerUnit": { "$ref": "#/$defs/moneyObservation" },
-    "marketPrice": { "$ref": "#/$defs/moneyObservation" },
-    "premiumDiscountPct": { "type": ["number", "null"], "description": "Derived percentage: ((marketPrice / navRedemptionPerUnit) - 1) * 100." },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "fundSymbol": {
+      "const": "عیار"
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "navRedemptionPerUnit": {
+      "$ref": "#/$defs/moneyObservation"
+    },
+    "marketPrice": {
+      "$ref": "#/$defs/moneyObservation"
+    },
+    "premiumDiscountPct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Derived percentage: ((marketPrice / navRedemptionPerUnit) - 1) * 100."
+    },
     "calculation": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["formula", "calculatedAt", "inputTimestamps", "maxObservationSkewSeconds", "status"],
+      "required": [
+        "formula",
+        "calculatedAt",
+        "inputTimestamps",
+        "maxObservationSkewSeconds",
+        "status"
+      ],
       "properties": {
-        "formula": { "const": "((marketPrice / navRedemptionPerUnit) - 1) * 100" },
-        "calculatedAt": { "type": "string", "format": "date-time" },
+        "formula": {
+          "const": "((marketPrice / navRedemptionPerUnit) - 1) * 100"
+        },
+        "calculatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
         "inputTimestamps": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["nav", "marketPrice"],
+          "required": [
+            "nav",
+            "marketPrice"
+          ],
           "properties": {
-            "nav": { "type": ["string", "null"], "format": "date-time" },
-            "marketPrice": { "type": ["string", "null"], "format": "date-time" }
+            "nav": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "marketPrice": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
           }
         },
-        "maxObservationSkewSeconds": { "type": "integer", "minimum": 0 },
-        "status": { "enum": ["valid", "rejected_missing_input", "rejected_invalid_input", "rejected_time_skew", "not_calculated"] }
+        "maxObservationSkewSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "valid",
+            "rejected_missing_input",
+            "rejected_invalid_input",
+            "rejected_time_skew",
+            "not_calculated"
+          ]
+        }
       }
     },
-    "source": { "$ref": "#/$defs/source" },
-    "sourceStatus": { "enum": ["available", "partial", "unavailable", "stale", "error", "not_checked"] },
-    "quality": { "$ref": "#/$defs/quality" }
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "sourceStatus": {
+      "enum": [
+        "available",
+        "partial",
+        "unavailable",
+        "stale",
+        "error",
+        "not_checked"
+      ]
+    },
+    "quality": {
+      "$ref": "#/$defs/quality"
+    },
+    "navFinal": {
+      "$ref": "#/$defs/portalNavSnapshot"
+    },
+    "navInstant": {
+      "$ref": "#/$defs/portalNavSnapshot"
+    }
   },
   "$defs": {
     "moneyObservation": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["value", "currency", "unit", "asOf", "source"],
+      "required": [
+        "value",
+        "currency",
+        "unit",
+        "asOf",
+        "source"
+      ],
       "properties": {
-        "value": { "type": ["number", "null"], "minimum": 0 },
-        "currency": { "const": "IRR" },
-        "unit": { "const": "per_unit" },
-        "asOf": { "type": ["string", "null"], "format": "date-time" },
-        "source": { "$ref": "#/$defs/source" }
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "const": "IRR"
+        },
+        "unit": {
+          "const": "per_unit"
+        },
+        "asOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
       }
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "retrievedAt"],
+      "required": [
+        "id",
+        "name",
+        "retrievedAt"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "url": { "type": ["string", "null"], "format": "uri" },
-        "retrievedAt": { "type": "string", "format": "date-time" },
-        "recordId": { "type": ["string", "null"] }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "quality": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "checks", "issues"],
+      "required": [
+        "status",
+        "checks",
+        "issues"
+      ],
       "properties": {
-        "status": { "enum": ["pass", "warning", "fail", "not_checked"] },
-        "checks": { "type": "array", "items": { "type": "string" } },
-        "issues": { "type": "array", "items": { "type": "string" } }
+        "status": {
+          "enum": [
+            "pass",
+            "warning",
+            "fail",
+            "not_checked"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "portalNavSnapshot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "time",
+        "issue",
+        "redemption",
+        "statistical",
+        "investmentUnits",
+        "remainingUnits",
+        "totalNetAssets",
+        "source"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 8
+        },
+        "time": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "issue": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "redemption": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "statistical": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "investmentUnits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "remainingUnits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "totalNetAssets": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
       }
     }
   }
