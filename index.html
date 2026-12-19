@@ -45,6 +45,11 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 .market-status{margin:20px 0 12px}
 @media(max-width:850px){.site-nav{gap:14px}}
 @media(max-width:560px){.site-header{margin:-14px -14px 14px;padding:10px 14px 2px}.header-main{align-items:flex-start;flex-direction:column;gap:8px}.site-header .head-actions{width:100%;align-items:center}.site-nav{margin-top:5px;gap:14px}.site-nav .tab{padding:9px 1px;font-size:12px}.site-nav svg{width:16px;height:16px}.settings-page .formgrid{grid-template-columns:1fr}}
+
+/* AGE 2.3.0 — audit-first layout */
+.quality-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.quality-metric{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.quality-metric b{display:block;font:700 22px OpenMono,monospace;margin:8px 0}.quality-metric small{color:var(--muted);line-height:1.8}.quality-state{display:inline-flex;align-items:center;gap:7px;border:1px solid #80652f;background:#3a301d;color:#f2d58f;border-radius:20px;padding:5px 10px;font-size:11px}.quality-state:before{content:"";width:7px;height:7px;border-radius:50%;background:#e5b85c}.quality-table{min-width:720px}.quality-table td{white-space:normal;line-height:1.8}.quality-note{border-inline-start:3px solid var(--gold);padding:10px 13px;background:#3a301d33;border-radius:8px;color:var(--muted);line-height:1.9;margin:12px 0}.quality-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.site-nav .tab:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:850px){.quality-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-columns{grid-template-columns:1fr}}
+@media(max-width:480px){.quality-hero{grid-template-columns:1fr 1fr}.quality-metric{padding:11px}.quality-metric b{font-size:18px}}
 </style></head>
 <body><div class="wrap">
 <header class="site-header"><div class="header-main"><div class="brand"><div class="logo"><img src="./assets/age-logo.svg" alt="لوگوی AGE با حرف G طلایی" style="width:100%;height:100%;object-fit:contain"></div><div><h1>پایش بازارهای مالی</h1><p>حفظ تمرکز روی طلا · پوشش تورم · پایش منضبط و بدون فروش عجولانه · <span class="version">v2.0.3</span></p></div></div>
@@ -54,11 +59,12 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 <button class="tab" data-tab="holdings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 16v-5m5 5V7m5 9v-8"/></svg><span>بورس ایران</span></button>
 <button class="tab" data-tab="digital"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><path d="M13 8h4a4 4 0 0 1 0 8h-4M8 9v6m-2-4h4"/></svg><span>رمزارزها و سهام جهانی</span></button>
 <button class="tab" data-tab="ayar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="M8 14l2.5-3 2 2 3.5-4"/></svg><span>پایش ویژه عیار</span></button>
+<button class="tab" data-tab="quality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h4m-4 3h8"/></svg><span>کیفیت داده</span></button>
 <button class="tab" id="settingsTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.4-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.4-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(.96)"/></svg><span>تنظیمات</span></button>
 <button class="tab" data-tab="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span>هشدار و اعلان</span></button>
 <button class="tab" data-tab="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7m-7 4h7"/></svg><span>گزارش‌ها</span></button>
 </nav><div class="account-row" id="accountRow"></div></header>
-<div class="notice" id="basisNotice"><div>مبنای ارزش‌ها: فایل <b>Portfolio-export.xlsx</b>؛ ۳۵ نماد، واحد مبالغ فایل ریال. مجموع محاسبه‌شده از ردیف‌ها: <b>۸٬۸۰۰٬۴۶۹٬۵۹۹ ریال</b> (حدود ۸۸۰٫۰۵ میلیون تومان). داده بنیادی، NAV و رویدادهای جاری در فایل موجود نبوده و در این داشبورد به‌صورت «ثبت‌نشده» نمایش داده می‌شوند؛ برای دریافت قیمت زنده یا خبر، اتصال منبع داده لازم است.</div><button type="button" class="notice-close" id="dismissNotice" aria-label="حذف پیام">×</button></div>
+<div class="notice" id="basisNotice"><div>مبنای رسمی ارزش‌ها و تعدادها: فایل <b>Portfolio-export (1).xlsx</b>؛ ۳۵ نماد، واحد مبالغ فایل ریال. مجموع دقیق ردیف‌ها: <b>8,843,956,034.8111 ریال</b> (حدود 884.40 میلیون تومان)؛ سود و زیان فعلی ثبت‌شده: <b>5,963,386,907.7701 ریال</b>؛ سود نقدی کل مجامع: <b>201,164,957 ریال</b>. تعداد دارایی‌ها جدا از سهام جایزه و حق تقدم ثبت می‌شود. داده بنیادی، NAV و رویدادهای جاری در فایل موجود نبوده و در این داشبورد به‌صورت «ثبت‌نشده» نمایش داده می‌شوند؛ برای دریافت قیمت زنده یا خبر، اتصال منبع داده لازم است.</div><button type="button" class="notice-close" id="dismissNotice" aria-label="حذف پیام">×</button></div>
 <section id="overview">
 <div class="kpis">
 <div class="card"><div class="klabel">ارزش کل سبد</div><div class="kvalue" id="totalVal">—</div><div class="ksub">معادل تومان · بر اساس فایل پرتفوی</div></div>
@@ -108,6 +114,30 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 </div>
 <div class="card" style="margin-top:14px"><h3 class="section-title">قاعده پایش عیار</h3><p class="muted" style="line-height:2">وزن عیار، تغییرات قیمت و فاصله از NAV را رصد کن. افزایش حباب به‌تنهایی سیگنال فروش نیست؛ آن را در کنار روند طلای جهانی، نرخ ارز، جریان ورود و خروج صندوق و افق حفظ ارزش دارایی تفسیر کن. در این نسخه NAV و قیمت روز به‌صورت دستی ثبت می‌شود و داده زنده ادعا نمی‌شود.</p></div>
 </section>
+<section id="quality" class="hidden">
+<div class="card"><div class="section-title"><span>ممیزی کیفیت داده بازار</span><span class="quality-state">پذیرش مشروط · فقط پایش</span></div>
+<p class="section-note">این صفحه وضعیت پوشش ROSHA و شواهد مقایسه با TSETMC را از هم جدا می‌کند. «۳۵ از ۳۵» به معنی پوشش نمادهاست، نه تأیید صحت همه قیمت‌های تاریخی.</p>
+<div class="quality-hero">
+<div class="quality-metric"><small>نمادهای پوشش‌داده‌شده</small><b id="qCoverage">—</b><small>۳۳ فعال · ۲ متوقف موقت</small></div>
+<div class="quality-metric"><small>ردیف‌های تاریخی معامله‌دار با قیمت مفقود</small><b id="qMissingRows">9</b><small>در ۳ نماد هشداردهنده</small></div>
+<div class="quality-metric"><small>اختلاف عددی در ممیزی مقایسه‌ای</small><b>9</b><small>از مقایسه ROSHA/TSETMC مورخ 2026-12-18</small></div>
+<div class="quality-metric"><small>فیلد اختیاری مفقود در آخرین روز</small><b id="qLatestMissing">0</b><small>نبود فیلد اختیاری با قیمت مفقود تاریخی یکی نیست</small></div>
+</div>
+<div class="quality-columns">
+<div class="settings-section"><h3>وضعیت snapshot منتشرشده در سایت</h3><div id="qPublished" class="section-note">در انتظار دریافت snapshot…</div></div>
+<div class="settings-section"><h3>آخرین snapshot بررسی‌شده</h3><div class="section-note">زمان artifact ممیزی: <b class="mono">2026-12-18 22:42:55 UTC</b><br>تاریخ آخرین داده بازار: <b class="mono">2026-12-16</b><br>تعداد درخواست‌شده / منطبق: <b class="mono">35 / 35</b><br>وضعیت پذیرش: <b>CONDITIONAL</b> · مجوز فعال‌سازی تولید: <b>ندارد</b></div></div>
+</div>
+<div class="settings-section"><h3>نمادهای نیازمند بررسی</h3>
+<div class="tablewrap"><table class="quality-table"><thead><tr><th>نماد</th><th>شواهد در snapshot ROSHA</th><th>مقایسه تاریخی ROSHA / TSETMC</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td class="sym">عیار</td><td>۷ ردیف تاریخی معامله‌دار با قیمت مفقود</td><td>۴ اختلاف عددی · ۱۰ مقدار ROSHA مفقود · ۵۷ مورد no-trade candidate</td><td><span class="tag warn">نیازمند بررسی</span></td></tr>
+<tr><td class="sym">فجهان</td><td>۱ ردیف تاریخی معامله‌دار با قیمت مفقود</td><td>۱ اختلاف عددی · ۱ مقدار ROSHA مفقود · ۳۹۶ مورد no-trade candidate</td><td><span class="tag warn">نیازمند بررسی</span></td></tr>
+<tr><td class="sym">تکاردان</td><td>۱ ردیف تاریخی معامله‌دار با قیمت مفقود</td><td>۴ اختلاف عددی · ۱ مقدار ROSHA مفقود · ۴۰۸ مورد no-trade candidate · ۲ ناهنجاری قیمت صفر در TSETMC</td><td><span class="tag warn">نیازمند بررسی</span></td></tr>
+<tr><td>فپردیس، شتبریز</td><td>متوقف موقت؛ در پوشش فعال قیمت قرار نمی‌گیرند</td><td>نباید به‌عنوان خطای قیمت فعال شمرده شوند</td><td><span class="tag">متوقف موقت</span></td></tr>
+</tbody></table></div>
+<div class="quality-note">مقایسه عددی فوق از فایل ممیزی مورخ <b>2026-12-18 17:06 UTC</b> است و مقایسه هم‌زمان تازه محسوب نمی‌شود. دسترسی مستقیم TSETMC در اجرای اخیر برقرار نشد؛ بنابراین وضعیت cross-provider همچنان «بررسی‌نشده» است.</div>
+</div>
+<div class="settings-section"><h3>قاعده پذیرش داده</h3><ul class="section-note"><li>اختلاف عددی یا قیمت مفقود در روز معامله: بررسی انسانی؛ بدون انتخاب برنده بین منابع.</li><li>no-trade candidate: اطلاع‌رسانی، نه خطای بحرانی.</li><li>قیمت صفر TSETMC همراه با فعالیت: ناهنجاری جداگانه و نیازمند بررسی.</li><li>نماد متوقف: پوشش فعال ندارد، اما از پرتفوی حذف نمی‌شود.</li><li>هیچ اصلاح خودکار قیمت، ادغام دو منبع یا تغییر feed تولید مجاز نیست.</li></ul></div>
+</div></section>
 <section id="alerts" class="hidden">
 <div class="card"><h3 class="section-title">مرکز هشدارها <small>هشدار برای بررسی؛ نه دستور معامله</small></h3><div id="alertList" class="reportlist"></div></div>
 <div class="card" style="margin-top:14px"><h3 class="section-title">تنظیم آستانه‌های نظارتی</h3><div class="formgrid">
@@ -144,16 +174,18 @@ dialog{border:1px solid var(--line);border-radius:16px;background:#14271f;color:
 <div class="security-note">ورود سامانه با Supabase Auth انجام می‌شود. داده‌های پرتفوی در Local Storage مرورگر ذخیره می‌شوند و فایل‌های قیمت عمومی هستند.</div></div></dialog>
 <script src="./auth-config.js"></script><script src="./auth.js"></script>
 <script>
-const BASE=[
-["خساپا",206578854.5856,147635015.1776,250,2.88,"سایپا"],["وبملت",251343548.9208,222976878.5478,786,2.90,"بانک ملت"],["سمگا",3274290.432,2441745.504,293,2.96,"گروه سرمایه گذاری میراث فرهنگی"],["شپنا",864009999.048,863952310.048,1497603,-0.59,"پالایش نفت اصفهان"],["فملی",588236560.8,575429053,4493,2.69,"ملی صنایع مس ایران"],["کماسه",886862888.184,484516988.897,120,2.91,"تامین ماسه ریخته‌گری"],["تاصیکو",88208473.92,-2484131.096,-2.73,-0.64,"سرمایه گذاری صدرتامین"],["غویتا",64888908,-3461108.364,-5.06,2.88,"ویتانا"],["عیار",5359293908.6544,3582698553.3924,202,0.61,"صندوق طلای عیار مفید - طلا"],["آلومینا",25446582,21965434.575,631,0.91,"آلومینای ایران"],["فجهان",22955299.92,15895389.056,225,1.19,"جهان فولاد سیرجان"],["سیسکو",36082851.84,24917806.08,223,2.89,"فولاد سیرجان ایرانیان"],["تکاردان",5724477.36,4266198.424,293,-2.88,"تامین سرمایه کاردان"],["داتام",365752.8,358017.85,4629,2.93,"گروه مالی داتام"],["زهلال",2996853.552,1854440.247,162,2.99,"کشت و صنعت هلال"],["خودران",5759969.5296,3186991.4136,124,3,"صندوق صنعت خودرو مفید"],["وسرمایه",4324149.648,1896558.664,78.12,0,"سرمایه گذاری دنیای سرمایه"],["جوانه کوچک",274280931.5664,74097871.7784,37.01,3,"صندوق سرمایه‌گذاری جوانه کوچک گندم"],["سیمکات",3040743.888,1246492.884,69.47,2.42,"سیم و کابل تبریز"],["فپردیس",8517579.84,4034942.826,90.01,0,"صنعت تجارت پردیس آذربایجان"],["مایکت",6128490.48,2777719.488,82.89,2.97,"هوشمند گستر هوتن پارس"],["ختوسعه",1305598.728,57676.647,4.62,2.88,"توسعه صنعتی تراکتورسازی ایران"],["رانیز",5930072.064,1472439.504,33.03,2.98,"کارخانجات رینگ اسپرت نورنی ریز"],["آب",9383165.064,2678274.45,39.94,2.91,"مهندسی توسعه آب آسیا"],["ذرت",4370151.24,2241242.85,105,1.75,"زرین ذرت شاهرود"],["فکور",15228400.32,8012769.64,111,0,"مهندسی فکورصنعت تهران"],["خگلپا",1029817.152,615959.202,149,2.97,"فنرسازی زر گلپایگان"],["شتبریز",20407222.08,11730135.032,135,2.99,"پتروشیمی تبریز"],["لبن",7215678.288,3170036.818,78.35,0.49,"صنایع دامپروری و لبنی رضوی"],["شکیمیا",6112542.072,2946259.836,93.05,2.94,"کیمیا پلی استر قم"],["فنقره",5857645.08,2984191.164,104,0.25,"ذوب گران رنگین فلز"],["داروند",4177471.872,2728543.916,188,2.98,"زیست اروند فارمد"],["زشک",4849941.6,2751844.62,131,2.96,"تولیدی حسنانو"],["فساپ",2872537.248,2006496.26,232,2.94,"سازه پوشش ماموت"],["کاوان",3408241.2,1190041.19,53.64,3,"مس کاوان"]
-].map(a=>({symbol:a[0],value:a[1],profit:a[2],profitPct:a[3],dailyPct:a[4],company:a[5],fundamental:"ثبت‌نشده",technical:"ثبت‌نشده",alert:"عادی",event:"",analysis:"",profitTrend:"ثبت‌نشده",debtTrend:"ثبت‌نشده",salesTrend:"ثبت‌نشده"}));
+const BASE=[["خساپا",211646793.77519998,152702954.3672,259,2.8,"سایپا"],["وبملت",251605774.84559998,223239104.47259998,787,-0.16,"بانک ملت"],["سمگا",3368315.664,2535770.7359999996,305,2.87,"گروه سرمایه گذاری میراث فرهنگی"],["شپنا",884595280.296,884537591.296,1533286,2.53,"پالایش نفت اصفهان"],["فملی",570196225.1999999,557388717.4,4352,-1.97,"ملی‌ صنایع‌ مس‌ ایران‌"],["کماسه",913315627.392,510969728.10499996,127,2.98,"تامین‌ ماسه‌ ریخته‌گری‌"],["تاصیکو",174146396.088,-5008135.663999975,-2.79,-2.77,"سرمایه گذاری صدرتامین"],["غویتا",133671150.47999999,-1105546.7340000272,-0.82,2.8,"ویتانا"],["عیار",5210515978.668,3433920623.406,193,-2.38,"صندوق طلای عیار مفید - طلا"],["آلومینا",24978240,21497092.575,618,-2.4,"آلومینای ایران"],["فجهان",22640227.176,15580316.311999999,221,-2.51,"جهان فولاد سیرجان"],["سیسکو",37097840.64,25932794.880000003,232,2.39,"فولاد سیرجان ایرانیان"],["تکاردان",5936495.04,4478216.104,307,2.21,"تامین سرمایه کاردان"],["داتام",376160.39999999997,368425.44999999995,4763,2.98,"گروه مالی داتام"],["زهلال",2900687.3279999997,1758274.0229999998,154,-1.64,"کشت و صنعت هلال"],["خودران",5932532.7193,3359554.6033,131,3,"صندوق صنعت خودرو مفید - بخشی"],["وسرمایه",4285017.072,1857426.0879999995,76.51,-0.61,"سرمایه گذاری دنیای سرمایه"],["جوانه کوچک",276505720.755,76322660.96699998,38.12,1.23,"صندوق س.جوانه کوچک گندم-سهام"],["سیمکات",2961497.448,1167246.444,65.05,-1.13,"سیم و کابل تبریز"],["فپردیس",8517579.84,4034942.8260000004,90.01,0,"صنعت تجارت پردیس آذربایجان"],["مایکت",6312159.84,2961388.8479999998,88.37,3,"هوشمند گستر هوتن پارس"],["ختوسعه",1344315,96392.919,7.72,2.97,"توسعه صنعتی تراکتورسازی ایران"],["رانیز",6107853.6959999995,1650221.136,37.02,3,"کارخانجات رینگ اسپرت نورنی ریز"],["آب",9656944.416,2952053.801999999,44.02,2.92,"مهندسی توسعه آب آسیا"],["ذرت",4275233.928,2146325.5380000006,101,-2.87,"زرین ذرت شاهرود"],["فکور",15080909.76,7865279.08,109,-2.22,"مهندسی فکورصنعت تهران"],["خگلپا",999010.656,585152.706,141,-1.28,"فنرسازی زر گلپایگان"],["شتبریز",20407222.08,11730135.031999998,135,0,"پتروشیمی تبریز"],["لبن",7031671.92,2986030.45,73.8,-2.18,"صنایع دامپروری و لبنی رضوی"],["شکیمیا",6123108.2639999995,2956826.0279999995,93.38,2.75,"کیمیا پلی استر قم"],["فنقره",5685414.168,2811960.252,97.85,-2.66,"ذوب گران رنگین فلز"],["داروند",4301332.223999999,2852404.267999999,197,2.63,"زیست اروند فارمد"],["زشک",4968588.24,2870491.2600000002,137,2.67,"تولیدی حسنانو"],["فساپ",2958692.352,2092651.364,242,3,"سازه پوشش ماموت"],["کاوان",3510037.44,1291837.4299999997,58.23,2.99,"مس کاوان نماد"]].map(a=>({symbol:a[0],value:a[1],profit:a[2],profitPct:a[3],dailyPct:a[4],company:a[5],fundamental:"ثبت‌نشده",technical:"ثبت‌نشده",alert:"عادی",event:"",analysis:"",profitTrend:"ثبت‌نشده",debtTrend:"ثبت‌نشده",salesTrend:"ثبت‌نشده"}));
 const TOTAL=BASE.reduce((s,x)=>s+x.value,0), GOLD=BASE.find(x=>x.symbol==="عیار");
+const OFFICIAL_STOCK_HOLDINGS={"خساپا":243473,"وبملت":132277,"سمگا":558,"شپنا":57689,"فملی":20450,"کماسه":140461,"تاصیکو":4567,"غویتا":26186,"عیار":7839,"آلومینا":75,"فجهان":4541,"سیسکو":5120,"تکاردان":1426,"داتام":50,"زهلال":33,"خودران":257,"وسرمایه":658,"جوانه کوچک":5322,"سیمکات":39,"فپردیس":62,"مایکت":17,"ختوسعه":217,"رانیز":304,"آب":837,"ذرت":399,"فکور":1240,"خگلپا":111,"شتبریز":133,"لبن":442,"شکیمیا":533,"فنقره":181,"داروند":284,"زشک":210,"فساپ":212,"کاوان":65};
 const DIGITAL_DEFAULT=["USDT","XAUT","PAXG","BTC","LINK","SOL","ETH","USOon","ANT"];
 let activeDigitalAssets=JSON.parse(localStorage.getItem("ageDigitalAssets")||"null")||[...DIGITAL_DEFAULT];
 let digitalHoldings=JSON.parse(localStorage.getItem("ageDigitalHoldings")||"null")||Object.fromEntries(DIGITAL_DEFAULT.map(s=>[s,0]));
-let stockHoldings=JSON.parse(localStorage.getItem("ageStockHoldings")||"{}");
+const savedStockHoldings=localStorage.getItem("ageStockHoldings");
+let stockHoldings=savedStockHoldings===null?{...OFFICIAL_STOCK_HOLDINGS}:JSON.parse(savedStockHoldings);
+if(savedStockHoldings===null)localStorage.setItem("ageStockHoldings",JSON.stringify(stockHoldings));
 let displayCurrency=localStorage.getItem("ageDisplayCurrency")||"IRT";
 let usdIrrOverride=Number(localStorage.getItem("ageUsdIrrOverride")||0);
+const hadStoredPortfolio=localStorage.getItem("agePortfolioData")!==null;
 let data=JSON.parse(localStorage.getItem("agePortfolioData")||"null")||BASE;
 if(!localStorage.getItem("agePortfolioData"))localStorage.setItem("agePortfolioData",JSON.stringify(data));
 let reports=JSON.parse(localStorage.getItem("agePortfolioReports")||"[]");
@@ -165,6 +197,79 @@ const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number(n).toLocaleString("
 const ageSettingsSource=$("settingsDialog"),ageSettingsPage=document.createElement("section");ageSettingsPage.id="settingsPage";ageSettingsPage.className="hidden settings-page";ageSettingsPage.innerHTML=ageSettingsSource.innerHTML;ageSettingsPage.querySelector(".modalhead .close")?.remove();const settingsHeading=ageSettingsPage.querySelector(".modalhead");settingsHeading.classList.remove("modalhead");settingsHeading.classList.add("settings-page-head","card");ageSettingsSource.replaceWith(ageSettingsPage);$("marketStatus").before(ageSettingsPage);
 const total=()=>data.reduce((s,x)=>s+Number(x.value||0),0), weight=x=>Number(x.value||0)/total()*100;
 function persist(){localStorage.setItem("agePortfolioData",JSON.stringify(data))}
+const AGE_PORTFOLIO_MIGRATION_V1="2026-12-19-v1";
+const AGE_PORTFOLIO_PRESERVE_FIELDS=["fundamental","technical","alert","event","analysis","profitTrend","debtTrend","salesTrend"];
+function buildOfficialPortfolioMigrationPlan(){
+ const officialSymbols=BASE.map(x=>x.symbol),storedSymbols=Array.isArray(data)?data.map(x=>x?.symbol):[];
+ const uniqueStored=new Set(storedSymbols);
+ const invalid=!Array.isArray(data)||storedSymbols.length!==35||uniqueStored.size!==35||officialSymbols.some(x=>!uniqueStored.has(x))||storedSymbols.some(x=>!officialSymbols.includes(x));
+ if(invalid)return{blocked:true,reason:"ساختار داده ذخیره‌شده با فهرست رسمی ۳۵ نماد تطبیق کامل ندارد؛ برای جلوگیری از حذف یا جابه‌جایی اطلاعات، مهاجرت خودکار متوقف شد."};
+ const bySymbol=new Map(data.map(x=>[x.symbol,x]));
+ const fields=["value","profit","profitPct","dailyPct"],differences=[];
+ for(const official of BASE){
+  const current=bySymbol.get(official.symbol),changed=fields.filter(key=>Number(current[key]??0)!==Number(official[key]??0));
+  if(changed.length)differences.push({symbol:official.symbol,fields:changed});
+ }
+ return{blocked:false,differences,changedSymbols:differences.length,changedFields:differences.reduce((n,x)=>n+x.fields.length,0)};
+}
+function showOfficialPortfolioMigration(){
+ if(!hadStoredPortfolio||localStorage.getItem("agePortfolioMigrationVersion")===AGE_PORTFOLIO_MIGRATION_V1)return;
+ const plan=buildOfficialPortfolioMigrationPlan();
+ const dialog=document.createElement("dialog");
+ dialog.id="agePortfolioMigrationDialog";
+ dialog.setAttribute("aria-labelledby","agePortfolioMigrationTitle");
+ dialog.style.cssText="width:min(720px,calc(100% - 28px));max-height:85vh;overflow:auto;border:1px solid #557064;border-radius:16px;padding:22px;background:#10231d;color:#edf5ef;box-shadow:0 24px 80px #0009";
+ const style=document.createElement("style");
+ style.textContent="#agePortfolioMigrationDialog::backdrop{background:#06110dcc;backdrop-filter:blur(3px)}#agePortfolioMigrationDialog .migration-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#agePortfolioMigrationDialog button{border:1px solid #668477;border-radius:9px;padding:10px 15px;background:#1b3a2e;color:#fff;cursor:pointer}#agePortfolioMigrationDialog button.primary{background:#b88b3d;border-color:#d0a95e;color:#17140d}#agePortfolioMigrationDialog button:disabled{opacity:.45;cursor:not-allowed}#agePortfolioMigrationDialog .migration-note{padding:12px;border-radius:10px;background:#1a332a;margin:12px 0}#agePortfolioMigrationDialog ul{padding-inline-start:22px;line-height:1.9}";
+ document.head.append(style);document.body.append(dialog);
+ const title=document.createElement("h2");title.id="agePortfolioMigrationTitle";title.textContent="بررسی انتقال به مبنای رسمی پرتفوی";
+ const intro=document.createElement("p");intro.textContent="نسخه ذخیره‌شده این مرورگر با مبنای رسمی Portfolio-export (1).xlsx مقایسه شده است. هنوز هیچ داده‌ای تغییر نکرده است.";
+ dialog.append(title,intro);
+ const summary=document.createElement("div");summary.className="migration-note";
+ summary.textContent=plan.blocked?plan.reason:("در "+plan.changedSymbols+" نماد، "+plan.changedFields+" فیلد عددی با مبنای رسمی اختلاف دارد.");
+ dialog.append(summary);
+ if(!plan.blocked){
+  const list=document.createElement("ul");
+  const samples=plan.differences.slice(0,8);
+  for(const item of samples){const li=document.createElement("li");li.textContent=item.symbol+" — "+item.fields.join("، ");list.append(li)}
+  if(plan.differences.length>samples.length){const li=document.createElement("li");li.textContent="و "+(plan.differences.length-samples.length)+" نماد دیگر";list.append(li)}
+  if(plan.differences.length)dialog.append(list);
+  const keep=document.createElement("p");keep.textContent="در صورت تأیید: ارزش، سود و زیان و درصدهای رسمی از فایل مبنا جایگزین می‌شوند؛ یادداشت‌ها و تحلیل‌های دستی، تعداد سهام، سهام جایزه، حق تقدم، گزارش‌ها و تنظیمات جداگانه حفظ می‌شوند. پیش از تغییر، نسخه پشتیبان خودکار از کلیدهای AGE در همین مرورگر ذخیره می‌شود.";
+  dialog.append(keep);
+  const caution=document.createElement("p");caution.textContent="این عملیات قیمت بازار زنده را به‌روزرسانی نمی‌کند و داده‌های بنیادی، NAV یا رویدادهای ثبت‌نشده را تولید نمی‌کند.";
+  dialog.append(caution);
+ }
+ const actions=document.createElement("div");actions.className="migration-actions";
+ const cancel=document.createElement("button");cancel.type="button";cancel.textContent="فعلاً بعداً";
+ cancel.addEventListener("click",()=>dialog.close());
+ const apply=document.createElement("button");apply.type="button";apply.className="primary";apply.textContent="تأیید و اجرای مهاجرت";apply.disabled=plan.blocked;
+ apply.addEventListener("click",()=>{
+  const latest=buildOfficialPortfolioMigrationPlan();
+  if(latest.blocked){alert(latest.reason);apply.disabled=true;return}
+  const previous=Array.isArray(data)?data:[];
+  const backupKey="agePortfolioPreMigrationBackup_20261219_v1";
+  if(localStorage.getItem(backupKey)===null){
+   const snapshot=Object.fromEntries(Object.keys(localStorage).filter(key=>key.startsWith("age")&&key!==backupKey).map(key=>[key,localStorage.getItem(key)]));
+   try{localStorage.setItem(backupKey,JSON.stringify({createdAt:new Date().toISOString(),reason:"before official portfolio migration",localStorage:snapshot}))}
+   catch(error){alert("به‌دلیل ناموفق بودن تهیه نسخه پشتیبان، مهاجرت انجام نشد: "+error.message);return}
+  }
+  const oldBySymbol=new Map(previous.map(x=>[x.symbol,x]));
+  data=BASE.map(official=>{
+   const old=oldBySymbol.get(official.symbol)||{};
+   const merged={...old,...official};
+   for(const key of AGE_PORTFOLIO_PRESERVE_FIELDS)if(old[key]!==undefined)merged[key]=old[key];
+   return merged;
+  });
+  persist();
+  localStorage.setItem("agePortfolioMigrationVersion",AGE_PORTFOLIO_MIGRATION_V1);
+  render();
+  dialog.close();
+  alert("مهاجرت انجام شد. مبنای رسمی اعمال و اطلاعات دستی و تعدادهای ثبت‌شده حفظ شدند.");
+ });
+ actions.append(cancel,apply);dialog.append(actions);
+ dialog.addEventListener("close",()=>{dialog.remove();style.remove()},{once:true});
+ dialog.showModal();
+}
 function renderOverview(){
  const t=total(),g=data.find(x=>x.symbol==="عیار"), sorted=[...data].sort((a,b)=>b.value-a.value);
  $("totalVal").textContent=money(t);$("goldWeight").textContent=pct(weight(g));$("count").textContent=fmt(data.length,0);
@@ -179,12 +284,23 @@ function renderTable(){let q=$("search").value.trim().toLowerCase(),f=$("filter"
  $("holdingsBody").innerHTML=arr.map(x=>{let a=rowAlert(x),m=x.marketData||{};return `<tr class="clickable" tabindex="0" role="link" aria-label="جزئیات ${x.symbol}" onclick="location.href='detail.html?symbol='+encodeURIComponent('${x.symbol}')" onkeydown="if(event.key==='Enter')location.href='detail.html?symbol='+encodeURIComponent('${x.symbol}')"><td><span class="sym">${x.symbol}</span><br><span class="muted">${x.company}</span></td><td class="mono">${stockHoldings[x.symbol]==null?"—":english(stockHoldings[x.symbol],4)}</td><td>${money(x.value)}</td><td class="mono">${m.tradingStatus==="temporarily_suspended"?"متوقف":(m.marketPrice!=null?fmt(m.marketPrice,0):"—")}</td><td class="${m.dailyPct>0?"green":m.dailyPct<0?"red":""}">${m.tradingStatus==="temporarily_suspended"?"بسته":(m.dailyPct!=null?pct(m.dailyPct):"—")}</td><td>${pct(weight(x))}</td><td class="${x.profit>=0?"green":"red"}">${money(x.profit)}</td><td><span class="tag ${a.length?"warn":"good"}">${a.join("، ")||"عادی"}</span></td><td><button class="btn" onclick="event.stopPropagation();editRow('${x.symbol}')">ویرایش</button></td></tr>`}).join("")}
 function renderAyar(){let g=data.find(x=>x.symbol==="عیار"),m=window.ageMarketSnapshot||{},q=m.symbols?.["عیار"]||{},n=m.ayarNAV||{};$("ayarValue").textContent=money(g.value);$("ayarWeight").textContent=pct(weight(g));$("ayarPrice").textContent=q.marketPrice!=null?fmt(q.marketPrice,0):"—";$("ayarProfit").textContent=money(g.profit);$("nav").value=(n.navRedemption??ayar.nav)!=null?english(n.navRedemption??ayar.nav,0):"";$("market").value=(q.marketPrice??ayar.market)!=null?english(q.marketPrice??ayar.market,0):"";$("ayarDate").value=n.date?String(n.date).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1/$2/$3")+(n.time?" "+String(n.time).padStart(6,"0").replace(/^(\d{2})(\d{2})(\d{2})$/,"$1:$2:$3"):""):n.updatedAt?new Date(n.updatedAt).toLocaleString("fa-IR"):m.updatedAt?new Date(m.updatedAt).toLocaleString("fa-IR"):"";$("ayarSourceStatus").textContent=n.navRedemption!=null?"NAV ابطال از TSETMC دریافت شد · زمان پاسخ NAV: "+(n.updatedAt?new Date(n.updatedAt).toLocaleString("fa-IR"):"ثبت نشده"):"داده NAV از API دریافت نشد؛ مقدار NAV به‌صورت ثبت‌نشده نمایش داده می‌شود.";calcBubble()}
 function readAmount(id){return Number(String($(id).value||"").replace(/,/g,""))||0}function formatAmountField(id){const v=readAmount(id);if(v>0)$(id).value=english(v,0)}function calcBubble(){let n=readAmount("nav"),m=readAmount("market");if(n>0&&m>0){let b=(m/n-1)*100;$("bubble").textContent=pct(b);$("bubble").style.color=b>0?"#f0c66d":"#6ed6a5";$("navDiff").textContent=fmt(m-n,0)+" ریال"}else{$("bubble").textContent="ثبت نشده";$("navDiff").textContent="—"}}
+function renderQuality(){
+ const snap=window.ageMarketSnapshot||{},q=snap.dataQuality||{};
+ const coverage=Object.keys(snap.symbols||{}).length;
+ $("qCoverage").textContent=coverage?coverage+" / 35":"—";
+ $("qMissingRows").textContent=String(q.historicalTradedRowsWithMissingPrices??9);
+ $("qLatestMissing").textContent=String(q.latestMissingOptionalFieldCount??0);
+ const warnings=(q.warningSymbols||["تکاردان","عیار","فجهان"]).join("، ");
+ const suspended=(snap.temporarilyClosedSymbols||["فپردیس","شتبریز"]).join("، ");
+ const published=snap.updatedAt?new Date(snap.updatedAt).toLocaleString("en-GB",{timeZone:"UTC",hour12:false})+" UTC":"snapshot هنوز از سایت دریافت نشده";
+ $("qPublished").innerHTML="آخرین به‌روزرسانی فایل سایت: <b class='mono'>"+published+"</b><br>تاریخ داده: <b class='mono'>"+(snap.asOfDate||"—")+"</b><br>نمادهای فعال: <b>"+(snap.activeSymbolsCount??33)+"</b> · متوقف موقت: <b>"+suspended+"</b><br>هشدارهای کیفیت: <b>"+warnings+"</b><br>تأیید مستقل TSETMC: <b>بررسی‌نشده</b>";
+}
 function renderAlerts(){let all=data.flatMap(x=>rowAlert(x).map(a=>({symbol:x.symbol,a})));let ay=readAmount("nav")>0&&readAmount("market")>0?((readAmount("market")/readAmount("nav"))-1)*100:null;if(ay!==null&&ay>5)all.push({symbol:"عیار",a:"حباب بالاتر از ۵٪؛ بررسی"});$("alertList").innerHTML=all.length?all.map(x=>`<div class="report"><div><b class="sym">${x.symbol}</b><div class="muted">${x.a}</div></div><span class="tag warn">نیازمند بررسی</span></div>`).join(""):`<div class="report"><span class="green">هشدار خودکار فعالی بر اساس آستانه‌های فعلی شناسایی نشد.</span><span class="tag good">آرام</span></div>`}
 function renderReports(){$("reportList").innerHTML=reports.length?reports.slice().reverse().map((r,i)=>`<div class="report"><div><b>${r.type} · ${r.date||"بدون تاریخ"}</b><div class="muted">${r.note||"بدون یادداشت"} · ارزش سبد: ${money(r.total)} تومان · وزن عیار: ${pct(r.goldWeight)}</div></div><button class="btn" onclick="deleteReport(${reports.length-1-i})">حذف</button></div>`).join(""):"<div class='muted'>هنوز snapshot ثبت نشده است.</div>"}
-function render(){renderOverview();renderTable();renderAyar();renderAlerts();renderReports()}
+function render(){renderOverview();renderTable();renderAyar();renderAlerts();renderReports();renderQuality()}
 window.editRow=s=>{editing=data.find(x=>x.symbol===s);$("editTitle").textContent="ویرایش "+s;$("fundamental").value=editing.fundamental;$("technical").value=editing.technical;$("manualAlert").value=editing.alert;$("eventNote").value=editing.event;$("analysisNote").value=editing.analysis;$("profitTrend").value=editing.profitTrend||"ثبت‌نشده";$("debtTrend").value=editing.debtTrend||"ثبت‌نشده";$("salesTrend").value=editing.salesTrend||"ثبت‌نشده";$("editDialog").showModal()};
 window.deleteReport=i=>{reports.splice(i,1);localStorage.setItem("agePortfolioReports",JSON.stringify(reports));renderReports()};
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","holdings","digital","ayar","alerts","reports","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="overview")setTimeout(()=>renderOverview(),30);if(b.dataset.tab==="digital"){loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});}});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","holdings","digital","ayar","quality","alerts","reports","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="overview")setTimeout(()=>renderOverview(),30);if(b.dataset.tab==="digital"){loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});}});
 $("search").oninput=renderTable;$("filter").onchange=renderTable;
 $("closeEdit").onclick=$("cancelEdit").onclick=()=> $("editDialog").close();
 $("saveEdit").onclick=()=>{Object.assign(editing,{fundamental:$("fundamental").value,technical:$("technical").value,alert:$("manualAlert").value,event:$("eventNote").value,analysis:$("analysisNote").value,profitTrend:$("profitTrend").value,debtTrend:$("debtTrend").value,salesTrend:$("salesTrend").value});persist();$("editDialog").close();render()};
@@ -211,14 +327,28 @@ async function loadMarketData(){
  for(const source of order){
   try{
    const file=source==="rosha"?"data/market_rosha.json":"data/market_brsapi.json";
-   let response=await fetch(file+"?t="+Date.now(),{cache:"no-store"});
-   if(!response.ok&&source==="brsapi")response=await fetch("data/market.json?t="+Date.now(),{cache:"no-store"});
-   if(!response.ok)throw new Error("HTTP "+response.status);
-   const snapshot=await response.json();
+   let response=null,snapshot=null;
+   if(source==="rosha"){
+    const compressed=await fetch("data/market_rosha.json.gz?t="+Date.now(),{cache:"no-store"});
+    if(compressed.ok&&"DecompressionStream" in window){
+     const stream=compressed.body.pipeThrough(new DecompressionStream("gzip"));
+     snapshot=await new Response(stream).json();
+    }else{
+     response=await fetch(file+"?t="+Date.now(),{cache:"no-store"});
+     if(!response.ok)throw new Error("HTTP "+response.status);
+     snapshot=await response.json();
+    }
+   }else{
+    response=await fetch(file+"?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok&&source==="brsapi")response=await fetch("data/market.json?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    snapshot=await response.json();
+   }
    if(!snapshot.symbols||!Object.keys(snapshot.symbols).length)throw new Error("ساختار یا داده نمادها نامعتبر است");
    const count=Object.keys(snapshot.symbols).length;
    const suspended=snapshot.temporarilyClosedSymbols||[];
    const expectedActive=35-suspended.length;
+   if(mode==="auto"&&source==="rosha"&&(snapshot.snapshotReadiness?.status!=="READY"||snapshot.snapshotReadiness?.productionActivationAuthorized!==true))throw new Error("snapshot روشا هنوز پذیرش مشروط دارد و مجوز فعال‌سازی خودکار دریافت نکرده است");
    if((source==="rosha"||mode==="auto")&&(count!==35||(snapshot.missingSymbols||[]).length||(snapshot.mappingReviewSymbols||[]).length||Number(snapshot.activeSymbolsCount??expectedActive)!==expectedActive))throw new Error("خروجی کامل نمادهای فعال یا وضعیت تعلیق نمادها معتبر نیست");
    selected=snapshot;selectedSource=source;break;
   }catch(error){lastError=error;if(mode!=="auto")break;}
@@ -277,16 +407,44 @@ if(localStorage.getItem("ageBasisNoticeDismissed")==="1")$("basisNotice").classL
 const renderTableOriginal=renderTable;
 renderTable=()=>{renderTableOriginal();const body=$("holdingsBody"),table=body?.closest("table");if(!body||!table)return;table.querySelector("thead tr").innerHTML="<th>نماد و نام شرکت</th><th>تعداد دارایی</th><th>قیمت پایانی (ریال)</th><th>ارزش روز (تومان)</th><th>بهای تمام‌شده (تومان)</th><th>سود و زیان (تومان)</th><th>بازدهی</th>";for(const row of body.rows){const cells=[...row.cells],symbol=cells[0]?.querySelector(".sym")?.textContent,item=data.find(x=>x.symbol===symbol);if(!item)continue;const edit=cells[8]?.querySelector("button");if(edit){edit.textContent="ویرایش";cells[0].append(document.createElement("br"),edit)}const cost=document.createElement("td"),ret=document.createElement("td");cost.textContent=money(Number(item.value||0)-Number(item.profit||0));cost.className="mono";ret.textContent=item.profitPct==null?"—":pct(item.profitPct);ret.className="mono "+(item.profitPct>0?"green":item.profitPct<0?"red":"");row.replaceChildren(cells[0],cells[1],cells[3],cells[2],cost,cells[6],ret)}};
 $("settingsTab").onclick=()=>openSettings();
-document.title="AGE | پایش بازارهای مالی · نسخه 2.2.0";
-document.querySelector(".version")?.replaceChildren(document.createTextNode("v2.2.0"));
-document.querySelector(".foot")?.replaceChildren(document.createTextNode("© Hamidreza Dalvand · حمیدرضا دالوند · AGE Portfolio Monitor · نسخه 2.2.0 · تمام حقوق محفوظ است · داده‌های شخصی در مرورگر ذخیره می‌شوند."));
+document.title="AGE | پایش بازارهای مالی · نسخه 2.3.0";
+document.querySelector(".version")?.replaceChildren(document.createTextNode("v2.3.0"));
+document.querySelector(".foot")?.replaceChildren(document.createTextNode("© Hamidreza Dalvand · حمیدرضا دالوند · AGE Portfolio Monitor · نسخه 2.3.0 · تمام حقوق محفوظ است · داده‌های شخصی در مرورگر ذخیره می‌شوند."));
 const loadDigitalAssetsOriginal=loadDigitalAssets;
 loadDigitalAssets=async()=>{await loadDigitalAssetsOriginal();const snapshot=window.ageDigitalData;if(!snapshot)return;const stale=Object.values(snapshot.assets||{}).filter(x=>x.stale);for(const card of document.querySelectorAll(".asset-card")){const symbol=card.querySelector(".sym")?.textContent,asset=snapshot.assets?.[symbol];if(asset?.stale){const badge=document.createElement("span");badge.className="tag warn";badge.textContent="آخرین داده معتبر";card.querySelector(".asset-head")?.append(badge)}}if(stale.length){$("digitalStatus").textContent+=" · داده کهنه برای: "+stale.map(x=>x.symbol+" ("+(x.updatedAt||"—")+")").join("، ")}};
 const importLegacyHandler=$("importFile").onchange;
 $("exportJson").onclick=()=>{const backup={format:"age-local-backup",version:"2.1.0",exportedAt:new Date().toISOString(),localStorage:Object.fromEntries(Object.keys(localStorage).filter(key=>key.startsWith("age")).map(key=>[key,localStorage.getItem(key)]))};download(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),"age-portfolio-backup.json")};
-$("importFile").onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{const backup=JSON.parse(await file.text());if(backup.format==="age-local-backup"&&backup.localStorage&&typeof backup.localStorage==="object"){const entries=Object.entries(backup.localStorage);if(entries.some(([key,value])=>!/^age[A-Za-z0-9]+$/.test(key)||typeof value!=="string"))throw new Error("ساختار پشتیبان معتبر نیست.");for(const [key,value] of entries)localStorage.setItem(key,value);alert("پشتیبان بازیابی شد؛ صفحه برای بارگذاری داده‌ها دوباره باز می‌شود.");location.reload()}else{await importLegacyHandler(event)}}catch(error){alert("بازیابی پشتیبان ناموفق بود: "+error.message)}finally{event.target.value=""}};
+$("importFile").onchange=async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  const backup=JSON.parse(await file.text());
+  if(backup.format==="age-local-backup"&&backup.localStorage&&typeof backup.localStorage==="object"){
+   const entries=Object.entries(backup.localStorage);
+   if(entries.some(([key,value])=>!/^age[A-Za-z0-9]+$/.test(key)||typeof value!=="string"))throw new Error("ساختار پشتیبان معتبر نیست.");
+   const currentKeys=Object.keys(localStorage).filter(key=>key.startsWith("age"));
+   const preview=entries.slice(0,12).map(([key])=>key).join("، ");
+   const more=entries.length>12?" و "+(entries.length-12)+" کلید دیگر":"";
+   const message="پیش‌نمایش بازیابی پشتیبان\n\nکلیدهای موجود در فایل: "+entries.length+"\nکلیدهای فعلی مرورگر: "+currentKeys.length+"\nکلیدهای فایل: "+preview+more+"\n\nبا تأیید، مقادیر کلیدهای موجود در فایل جایگزین می‌شوند؛ کلیدهای فعلی که در فایل نیستند حذف نمی‌شوند. صفحه دوباره بارگذاری خواهد شد.\n\nآیا بازیابی را اجرا می‌کنید؟";
+   if(!confirm(message))return;
+   for(const [key,value] of entries)localStorage.setItem(key,value);
+   alert("پشتیبان بازیابی شد؛ صفحه برای بارگذاری داده‌ها دوباره باز می‌شود.");
+   location.reload();
+  }else{
+   if(Array.isArray(backup.data)&&backup.data.length===35){
+    const symbols=backup.data.map(x=>x?.symbol),unique=new Set(symbols);
+    if(unique.size!==35||BASE.some(x=>!unique.has(x.symbol))||symbols.some(x=>!BASE.some(y=>y.symbol===x)))throw new Error("فهرست نمادهای فایل پشتیبان با ۳۵ نماد رسمی مطابقت ندارد.");
+    const currentBySymbol=new Map(data.map(x=>[x.symbol,x]));
+    const changes=backup.data.filter(x=>{const current=currentBySymbol.get(x.symbol);return !current||["value","profit","profitPct","dailyPct"].some(k=>Number(current[k]??0)!==Number(x[k]??0))}).length;
+    const message="پیش‌نمایش ورود فایل پشتیبان\n\nنمادهای فایل: ۳۵\nنمادهای دارای اختلاف عددی با مرورگر فعلی: "+changes+"\n\nبا تأیید، اطلاعات پرتفوی و فیلدهای موجود در پشتیبان جایگزین می‌شوند. گزارش‌ها، تنظیمات و تعدادها طبق محتوای فایل بازیابی می‌شوند؛ یادداشت‌ها و تحلیل‌های جدیدتر که در فایل نیستند ممکن است از دست بروند.\n\nپیش از تأیید، یک نسخه پشتیبان از وضعیت فعلی تهیه کنید.\n\nآیا ورود فایل را اجرا می‌کنید؟";
+    if(!confirm(message))return;
+   }
+   await importLegacyHandler(event);
+  }
+ }catch(error){alert("بازیابی پشتیبان ناموفق بود: "+error.message)}
+ finally{event.target.value=""}
+};
 const loadDigitalWithStaleNotice=loadDigitalAssets;
 loadDigitalAssets=async()=>{await loadDigitalWithStaleNotice();const snapshot=window.ageDigitalData;if(snapshot?.fx?.stale)$("digitalStatus").textContent+=" · نرخ تبدیل قدیمی است (آخرین به‌روزرسانی: "+(snapshot.fx.updatedAt||"—")+")";if(Object.values(snapshot?.localBenchmarks||{}).some(item=>item.stale))$("digitalStatus").textContent+=" · قیمت مرجع طلا/سکه قدیمی است"};
-window.AGE_AUTH_READY.then(authenticated=>{if(!authenticated)return;render();loadMarketData();loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});setInterval(loadMarketData,300000);setInterval(()=>loadDigitalAssets().then(refreshTradeSelect),300000);});
+window.AGE_AUTH_READY.then(authenticated=>{if(!authenticated)return;render();showOfficialPortfolioMigration();loadMarketData();loadDigitalAssets().then(()=>{refreshTradeSelect();renderTrades();});setInterval(loadMarketData,300000);setInterval(()=>loadDigitalAssets().then(refreshTradeSelect),300000);});
 </script>
 <script src="./theme.js"></script><script src="./transactions.js"></script></body></html>

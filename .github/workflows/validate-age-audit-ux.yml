@@ -1,0 +1,172 @@
+name: Validate AGE audit classifier and UX artifacts
+
+on:
+  push:
+    branches:
+      - "feature/age-audit-ux-foundation"
+  pull_request:
+    paths:
+      - "scripts/classify_rosha_comparison.py"
+      - "scripts/compare_rosha_tsetmc_local.py"
+      - "tests/test_classify_rosha_comparison.py"
+      - "tests/test_compare_rosha_tsetmc_local.py"
+      - "tests/test_age_portfolio_migration.js"
+      - "tests/test_age_browser_safety.js"
+      - "index.html"
+      - "docs/AGE_INFORMATION_ARCHITECTURE.md"
+      - "docs/AGE_UX_QA_CHECKLIST.md"
+      - "docs/age-ui-wireframe.html"
+      - "docs/AGE_FUNDAMENTAL_DATA_CONTRACT_v1.md"
+      - "schemas/ayar-nav.schema.json"
+      - "schemas/issuer-fundamentals.schema.json"
+      - "tests/test_fundamental_schemas.py"
+      - "scripts/fetch_ayar_nav.py"
+      - "tests/test_ayar_nav_adapter.py"
+      - "docs/AYAR_NAV_ADAPTER_README.md"
+      - ".github/workflows/validate-age-audit-ux.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install JSON Schema validator
+        run: python -m pip install jsonschema
+      - name: Validate fundamental data contracts
+        run: python -m unittest discover -s tests -p "test_fundamental_schemas.py" -v
+      - name: Compile read-only Ayar NAV adapter
+        run: python -m py_compile scripts/fetch_ayar_nav.py
+      - name: Test read-only Ayar NAV adapter with synthetic fixtures
+        run: python -m unittest discover -s tests -p "test_ayar_nav_adapter.py" -v
+      - name: Compile classifier
+        run: python -m py_compile scripts/classify_rosha_comparison.py
+      - name: Run classifier unit tests
+        run: python -m unittest discover -s tests -p "test_classify_rosha_comparison.py" -v
+      - name: Compile local ROSHA/TSETMC comparison
+        run: python -m py_compile scripts/compare_rosha_tsetmc_local.py
+      - name: Run local ROSHA/TSETMC comparison regression tests
+        run: python -m unittest discover -s tests -p "test_compare_rosha_tsetmc_local.py" -v
+      - name: Run portfolio migration and backup safety tests
+        run: node --test tests/test_age_portfolio_migration.js
+      - name: Run browser migration and restore simulations
+        run: node --test tests/test_age_browser_safety.js
+      - name: Validate AGE prototype structure, controls, and accessibility hooks
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          source = Path("docs/age-ui-wireframe.html").read_text(encoding="utf-8")
+
+          class AuditParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = []
+                  self.sections = []
+                  self.buttons = []
+                  self.inputs = []
+                  self.hrefs = []
+                  self.current_button = None
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      self.ids.append(attrs["id"])
+                  if tag == "section" and "page" in attrs.get("class", "").split():
+                      self.sections.append(attrs.get("id"))
+                  if tag == "button":
+                      self.current_button = {"attrs": attrs, "text": ""}
+                      self.buttons.append(self.current_button)
+                  if tag == "input":
+                      self.inputs.append(attrs)
+                  if tag == "a" and attrs.get("href", "").startswith("#"):
+                      self.hrefs.append(attrs["href"][1:])
+              def handle_data(self, data):
+                  if self.current_button is not None:
+                      self.current_button["text"] += data
+              def handle_endtag(self, tag):
+                  if tag == "button":
+                      self.current_button = None
+
+          parser = AuditParser()
+          parser.feed(source)
+          parser.close()
+
+          expected = {"overview", "iran", "symbol", "gold", "global", "audit", "reports", "alerts", "settings"}
+          counts = Counter(parser.ids)
+          duplicates = sorted(key for key, count in counts.items() if count > 1)
+          pages = set(parser.sections)
+          nav_block = re.search(r'const pages=(\[[\s\S]*?\]);', source)
+          if not nav_block:
+              raise SystemExit("Navigation page registry was not found.")
+          nav_ids = re.findall(r'\["([^"]+)"', nav_block.group(1))
+          onclick_targets = re.findall(r"onclick=[\"']select\(['\"]([^'\"]+)", source)
+          filter_values = set(re.findall(r'data-filter="([^"]+)"', source))
+          row_markets = set(re.findall(r'data-market="([^"]+)"', source))
+          row_qualities = set(re.findall(r'data-quality="([^"]+)"', source))
+
+          missing_pages = expected - pages
+          missing_nav = set(nav_ids) - pages
+          invalid_onclick = set(onclick_targets) - set(parser.ids)
+          invalid_anchors = set(parser.hrefs) - set(parser.ids)
+          unnamed_buttons = [
+              b["attrs"] for b in parser.buttons
+              if not (b["text"].strip() or b["attrs"].get("aria-label") or b["attrs"].get("title"))
+          ]
+          unnamed_inputs = [
+              i for i in parser.inputs
+              if not (i.get("aria-label") or i.get("title") or i.get("id") == "symbolSearch")
+          ]
+          required_features = {
+              "symbol search": 'id="symbolSearch"',
+              "skip navigation": 'class="skip-link"',
+              "empty search state": 'id="symbolEmptyState"',
+              "live search feedback": 'aria-live="polite"',
+              "full-row search logic": "row.textContent.toLocaleLowerCase",
+              "symbol fundamentals panel": "تحلیل بنیادی",
+              "symbol technical panel": "تحلیل تکنیکال",
+              "symbol event notes": "رویدادها و یادداشت مدیریتی",
+              "gold premium formula": "(قیمت بازار ÷ NAV − 1) × 100",
+              "global asset grouping": "دارایی توکنیزه‌شده",
+              "audit drilldown": "مقایسه روز و فیلد",
+              "report parameters": "پارامترهای هر گزارش",
+              "alert severity definitions": "تعریف سطح اهمیت",
+              "provider snapshot contract": "قرارداد انتخاب منبع",
+              "filter controls": 'class="pill filter-btn"',
+              "theme control": 'id="themeToggle"',
+              "mobile layout": "@media(max-width:650px)",
+              "tablet layout": "@media(max-width:1050px)",
+              "keyboard focus": ":focus-visible",
+              "reduced motion": "prefers-reduced-motion",
+              "RTL direction": 'dir="rtl"',
+              "no live integration disclaimer": "بدون اتصال زنده به API یا Supabase",
+          }
+          missing_features = [name for name, token in required_features.items() if token not in source]
+          if (missing_pages or missing_nav or duplicates or invalid_onclick or invalid_anchors
+              or unnamed_buttons or unnamed_inputs or missing_features
+              or filter_values != {"all", "active", "suspended", "review"}
+              or not {"active", "suspended"}.issubset(row_markets)
+              or "review" not in row_qualities):
+              raise SystemExit(
+                  f"pages={sorted(missing_pages)}, nav={sorted(missing_nav)}, duplicate_ids={duplicates}, "
+                  f"onclick_targets={sorted(invalid_onclick)}, anchors={sorted(invalid_anchors)}, "
+                  f"unnamed_buttons={unnamed_buttons}, unnamed_inputs={unnamed_inputs}, "
+                  f"filters={sorted(filter_values)}, markets={sorted(row_markets)}, "
+                  f"qualities={sorted(row_qualities)}, missing_features={missing_features}"
+              )
+          print(
+              f"AGE UX checks passed: {len(pages)} pages, {len(nav_ids)} nav targets, "
+              f"{len(parser.buttons)} named buttons, unique IDs, valid local targets, filters and responsive/accessibility hooks."
+          )
+          PY

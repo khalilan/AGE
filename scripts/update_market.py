@@ -42,9 +42,46 @@ market_rows = []
 for symbol_type in (1, 2):
     response = requests.get(
         URL, params={"key": API_KEY, "type": symbol_type},
-        headers=headers, timeout=40
+        headers=headers, timeout=40, allow_redirects=False
     )
-    response.raise_for_status()
+    # Do not follow provider redirects automatically: the observed redirect
+    # downgraded HTTPS to HTTP and landed on the provider's WAF warning page.
+    # Keep diagnostics metadata-only and never expose the API key/query string.
+    from urllib.parse import urlsplit
+    request_url = urlsplit(response.url)
+    location = urlsplit(response.headers.get("Location", ""))
+    if 300 <= response.status_code < 400:
+        print(
+            "BrsApi redirect blocked:",
+            {
+                "status": response.status_code,
+                "requestHost": request_url.hostname,
+                "requestPath": request_url.path,
+                "locationScheme": location.scheme or None,
+                "locationHost": location.hostname,
+                "locationPath": location.path,
+                "contentType": response.headers.get("Content-Type"),
+                "server": response.headers.get("Server"),
+            },
+        )
+        raise RuntimeError(
+            f"BrsApi returned HTTP {response.status_code} redirect; "
+            "redirect was not followed"
+        )
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        print(
+            "BrsApi HTTP diagnostic:",
+            {
+                "status": response.status_code,
+                "requestHost": request_url.hostname,
+                "requestPath": request_url.path,
+                "contentType": response.headers.get("Content-Type"),
+                "server": response.headers.get("Server"),
+            },
+        )
+        raise
     payload = response.json()
     rows = (payload.get("data") or payload.get("symbols") or payload.get("result") or []
             if isinstance(payload, dict) else payload)
