@@ -42,36 +42,43 @@ market_rows = []
 for symbol_type in (1, 2):
     response = requests.get(
         URL, params={"key": API_KEY, "type": symbol_type},
-        headers=headers, timeout=40
+        headers=headers, timeout=40, allow_redirects=False
     )
+    # Do not follow provider redirects automatically: the observed redirect
+    # downgraded HTTPS to HTTP and landed on the provider's WAF warning page.
+    # Keep diagnostics metadata-only and never expose the API key/query string.
+    from urllib.parse import urlsplit
+    request_url = urlsplit(response.url)
+    location = urlsplit(response.headers.get("Location", ""))
+    if 300 <= response.status_code < 400:
+        print(
+            "BrsApi redirect blocked:",
+            {
+                "status": response.status_code,
+                "requestHost": request_url.hostname,
+                "requestPath": request_url.path,
+                "locationScheme": location.scheme or None,
+                "locationHost": location.hostname,
+                "locationPath": location.path,
+                "contentType": response.headers.get("Content-Type"),
+                "server": response.headers.get("Server"),
+            },
+        )
+        raise RuntimeError(
+            f"BrsApi returned HTTP {response.status_code} redirect; "
+            "redirect was not followed"
+        )
     try:
         response.raise_for_status()
     except requests.HTTPError:
-        # Log response routing metadata only. Never print request URLs with query
-        # parameters, response bodies, or credentials.
-        from urllib.parse import urlsplit
-        final_url = urlsplit(response.url)
-        location = urlsplit(response.headers.get("Location", ""))
-        redirect_chain = [
-            {
-                "status": hop.status_code,
-                "host": urlsplit(hop.url).hostname,
-                "path": urlsplit(hop.url).path,
-            }
-            for hop in response.history
-        ]
         print(
             "BrsApi HTTP diagnostic:",
             {
                 "status": response.status_code,
-                "finalHost": final_url.hostname,
-                "finalPath": final_url.path,
+                "requestHost": request_url.hostname,
+                "requestPath": request_url.path,
                 "contentType": response.headers.get("Content-Type"),
                 "server": response.headers.get("Server"),
-                "redirectCount": len(response.history),
-                "redirectChain": redirect_chain,
-                "locationHost": location.hostname,
-                "locationPath": location.path,
             },
         )
         raise
