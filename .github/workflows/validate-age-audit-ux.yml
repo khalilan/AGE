@@ -13,6 +13,10 @@ on:
       - "docs/AGE_INFORMATION_ARCHITECTURE.md"
       - "docs/AGE_UX_QA_CHECKLIST.md"
       - "docs/age-ui-wireframe.html"
+      - "docs/AGE_FUNDAMENTAL_DATA_CONTRACT_v1.md"
+      - "schemas/ayar-nav.schema.json"
+      - "schemas/issuer-fundamentals.schema.json"
+      - "tests/test_fundamental_schemas.py"
       - ".github/workflows/validate-age-audit-ux.yml"
   workflow_dispatch:
 
@@ -30,7 +34,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile classifier
+      - name: Install JSON Schema validator\n        run: python -m pip install jsonschema\n      - name: Validate fundamental data contracts\n        run: python -m unittest discover -s tests -p "test_fundamental_schemas.py" -v\n      - name: Compile classifier
         run: python -m py_compile scripts/classify_rosha_comparison.py
       - name: Run classifier unit tests
         run: python -m unittest discover -s tests -p "test_classify_rosha_comparison.py" -v
