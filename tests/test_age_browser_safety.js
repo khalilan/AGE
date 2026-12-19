@@ -279,3 +279,35 @@ test("legacy JSON with duplicate or missing official symbols is rejected", async
   assert.equal(h.confirms.length, 0);
   assert.match(h.alerts[0], /مطابقت ندارد/);
 });
+
+const detailSource = fs.readFileSync("detail.html", "utf8");
+
+test("automatic ROSHA selection requires READY and explicit production authorization on dashboard and detail pages", () => {
+  const guard = 'snapshot.snapshotReadiness?.status!=="READY"||snapshot.snapshotReadiness?.productionActivationAuthorized!==true';
+  const dashboardStart = source.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
+  const dashboardGuard = source.indexOf(guard, dashboardStart);
+  const dashboardAssignment = source.indexOf("market=snapshot;", dashboardStart);
+  assert.ok(dashboardStart >= 0, "dashboard source selector must exist");
+  assert.ok(dashboardGuard > dashboardStart, "dashboard must enforce the readiness guard");
+  assert.ok(dashboardAssignment > dashboardGuard, "dashboard must validate before accepting a snapshot");
+
+  const detailGuard = 'candidate.snapshotReadiness?.status!=="READY"||candidate.snapshotReadiness?.productionActivationAuthorized!==true';
+  const detailStart = detailSource.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
+  const detailGuardIndex = detailSource.indexOf(detailGuard, detailStart);
+  const detailAssignment = detailSource.indexOf("market=candidate;", detailStart);
+  assert.ok(detailStart >= 0, "detail source selector must exist");
+  assert.ok(detailGuardIndex > detailStart, "detail page must enforce the readiness guard");
+  assert.ok(detailAssignment > detailGuardIndex, "detail page must validate before accepting a snapshot");
+});
+
+test("manual ROSHA selection remains independent of automatic readiness authorization", () => {
+  const dashboardStart = source.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
+  const selector = source.slice(dashboardStart, source.indexOf("iranPage(market||{});", dashboardStart));
+  assert.match(selector, /mode==="auto"&&source==="rosha"/);
+  assert.match(selector, /order=mode==="auto"\?\[preferred,preferred==="brsapi"\?"rosha":"brsapi"\]:\[preferred\]/);
+
+  const detailStart = detailSource.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
+  const detailSelector = detailSource.slice(detailStart, detailSource.indexOf("iranPage(market||{});", detailStart));
+  assert.match(detailSelector, /mode==="auto"&&source==="rosha"/);
+  assert.match(detailSelector, /order=mode==="auto"\?\[preferred,preferred==="brsapi"\?"rosha":"brsapi"\]:\[preferred\]/);
+});
