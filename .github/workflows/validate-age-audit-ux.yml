@@ -22,6 +22,9 @@ on:
       - "tests/test_fundamental_schemas.py"
       - "scripts/fetch_ayar_nav.py"
       - "tests/test_ayar_nav_adapter.py"
+      - "scripts/fetch_ayar_nika_nav.py"
+      - "tests/test_ayar_nika_nav.py"
+      - "docs/AYAR_NAV_NIKA_SOURCE_RESEARCH.md"
       - "docs/AYAR_NAV_ADAPTER_README.md"
       - ".github/workflows/validate-age-audit-ux.yml"
   workflow_dispatch:
@@ -48,6 +51,10 @@ jobs:
         run: python -m py_compile scripts/fetch_ayar_nav.py
       - name: Test read-only Ayar NAV adapter with synthetic fixtures
         run: python -m unittest discover -s tests -p "test_ayar_nav_adapter.py" -v
+      - name: Compile Mofid Ayar portal NAV adapter
+        run: python -m py_compile scripts/fetch_ayar_nika_nav.py
+      - name: Test Mofid Ayar portal NAV adapter with synthetic fixtures
+        run: python -m unittest discover -s tests -p "test_ayar_nika_nav.py" -v
       - name: Compile classifier
         run: python -m py_compile scripts/classify_rosha_comparison.py
       - name: Run classifier unit tests
