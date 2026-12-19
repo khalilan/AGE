@@ -161,22 +161,28 @@ def compare_symbol(symbol, ins_code, rosha_rows, timeout):
         }
         for rf, tf in FIELD_MAP.items():
             rv, tv = as_number(rr.get(rf)), as_number(tr.get(tf))
+            if rf in ("open", "high", "low") and tv == 0:
+                has_activity = any(value not in (None, 0) for value in tsetmc_activity.values())
+                if has_activity:
+                    classification = "tsetmc_zero_price_with_activity"
+                elif no_trade_candidate:
+                    if rv == 0:
+                        matched.append(rf)
+                        continue
+                    classification = "no_trade_candidate"
+                else:
+                    classification = "tsetmc_zero_price_anomaly"
+                missing.append({
+                    "field": rf, "rosha": rv, "tsetmc": tv,
+                    "tsetmc_field": tf, "classification": classification,
+                })
+                continue
             if rv is None and tv is None:
                 continue
             if rv is not None and tv is not None and math.isclose(rv, tv, rel_tol=0.0, abs_tol=0.0):
                 matched.append(rf)
             elif rv is None or tv is None:
-                if rv is None and tv == 0 and rf in ("open", "high", "low"):
-                    has_activity = any(value not in (None, 0) for value in tsetmc_activity.values())
-                    if has_activity:
-                        classification = "tsetmc_zero_price_with_activity"
-                    elif no_trade_candidate:
-                        classification = "no_trade_candidate"
-                    else:
-                        classification = "tsetmc_zero_price_anomaly"
-                elif rv is None and tv is None:
-                    classification = "both_missing"
-                elif rv is None:
+                if rv is None:
                     classification = "rosha_missing"
                 else:
                     classification = "tsetmc_missing"
