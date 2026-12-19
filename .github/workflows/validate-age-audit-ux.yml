@@ -1,6 +1,9 @@
 name: Validate AGE audit classifier and UX artifacts
 
 on:
+  push:
+    branches:
+      - "feature/age-audit-ux-foundation"
   pull_request:
     paths:
       - "scripts/classify_rosha_comparison.py"
