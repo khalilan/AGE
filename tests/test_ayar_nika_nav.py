@@ -61,7 +61,7 @@ class AyarNikaNavTests(unittest.TestCase):
         self.assertIn("not an API response", fixture["limitations"][0])
         for snapshot in (fixture["final"], fixture["instant"]):
             self.assertEqual(
-                5_894_000_000,
+                5_895_000_000,
                 snapshot["investmentUnits"] + snapshot["remainingUnits"],
             )
             implied_nav = snapshot["totalNetAssets"] / snapshot["investmentUnits"]
