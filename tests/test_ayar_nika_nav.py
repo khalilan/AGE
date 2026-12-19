@@ -54,6 +54,23 @@ class AyarNikaNavTests(unittest.TestCase):
         self.assertIsNone(result["premiumDiscountPct"])
         self.assertEqual("rejected_missing_input", result["calculation"]["status"])
 
+    def test_visual_audit_fixture_is_consistent_but_not_treated_as_api_data(self):
+        fixture_path = ROOT / "tests" / "fixtures" / "ayar_portal_visual_snapshot.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        self.assertEqual("manual_visual_observation", fixture["evidenceType"])
+        self.assertIn("not an API response", fixture["limitations"][0])
+        for snapshot in (fixture["final"], fixture["instant"]):
+            self.assertEqual(
+                5_894_000_000,
+                snapshot["investmentUnits"] + snapshot["remainingUnits"],
+            )
+            implied_nav = snapshot["totalNetAssets"] / snapshot["investmentUnits"]
+            self.assertLessEqual(abs(implied_nav - snapshot["redemption"]), 0.5)
+        self.assertEqual(682881, fixture["final"]["redemption"])
+        self.assertEqual(667423, fixture["instant"]["redemption"])
+        self.assertEqual("1405/09/28", fixture["instant"]["date"])
+        self.assertEqual("17:58:03", fixture["instant"]["time"])
+
     def test_missing_portal_metadata_fails_closed(self):
         result = MODULE.build_nav_observation(
             home_html="<html>no portal config</html>", nav_payload=nav_payload(), now=NOW
