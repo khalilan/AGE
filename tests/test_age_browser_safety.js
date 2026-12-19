@@ -286,7 +286,7 @@ test("automatic ROSHA selection requires READY and explicit production authoriza
   const guard = 'snapshot.snapshotReadiness?.status!=="READY"||snapshot.snapshotReadiness?.productionActivationAuthorized!==true';
   const dashboardStart = source.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
   const dashboardGuard = source.indexOf(guard, dashboardStart);
-  const dashboardAssignment = source.indexOf("market=snapshot;", dashboardStart);
+  const dashboardAssignment = source.indexOf("selected=snapshot;", dashboardStart);
   assert.ok(dashboardStart >= 0, "dashboard source selector must exist");
   assert.ok(dashboardGuard > dashboardStart, "dashboard must enforce the readiness guard");
   assert.ok(dashboardAssignment > dashboardGuard, "dashboard must validate before accepting a snapshot");
