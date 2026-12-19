@@ -44,7 +44,37 @@ for symbol_type in (1, 2):
         URL, params={"key": API_KEY, "type": symbol_type},
         headers=headers, timeout=40
     )
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        # Log response routing metadata only. Never print request URLs with query
+        # parameters, response bodies, or credentials.
+        from urllib.parse import urlsplit
+        final_url = urlsplit(response.url)
+        location = urlsplit(response.headers.get("Location", ""))
+        redirect_chain = [
+            {
+                "status": hop.status_code,
+                "host": urlsplit(hop.url).hostname,
+                "path": urlsplit(hop.url).path,
+            }
+            for hop in response.history
+        ]
+        print(
+            "BrsApi HTTP diagnostic:",
+            {
+                "status": response.status_code,
+                "finalHost": final_url.hostname,
+                "finalPath": final_url.path,
+                "contentType": response.headers.get("Content-Type"),
+                "server": response.headers.get("Server"),
+                "redirectCount": len(response.history),
+                "redirectChain": redirect_chain,
+                "locationHost": location.hostname,
+                "locationPath": location.path,
+            },
+        )
+        raise
     payload = response.json()
     rows = (payload.get("data") or payload.get("symbols") or payload.get("result") or []
             if isinstance(payload, dict) else payload)
