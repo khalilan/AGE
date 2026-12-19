@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schemas" / "ayar-nav.schema.json"
 PORTAL_URL = "https://ayar.mofidfund.com/"
 TEHRAN = ZoneInfo("Asia/Tehran")
-FLIGHT_PUSH = re.compile(r"<script>self\\.__next_f\\.push\\((.*?)\\)</script>", re.DOTALL)
+FLIGHT_PUSH = re.compile(r"<script>self\.__next_f\.push\((.*?)\)</script>", re.DOTALL)
 FLIGHT_ROW = re.compile(r"^([0-9a-z]+):(.*)$", re.MULTILINE)
 
 
