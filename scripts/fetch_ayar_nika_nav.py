@@ -179,6 +179,21 @@ def build_nav_observation(home_html=None, nav_payload=None, now=None, fetcher=ht
         "fundSymbol": "عیار",
         "asOf": observed_at.isoformat() if observed_at else retrieved,
         "navRedemptionPerUnit": nav_observation,
+        # The discovered endpoint currently confirms only the instant redemption
+        # NAV. Final NAV and other portal columns remain null until their exact
+        # provider fields are independently identified.
+        "navFinal": None,
+        "navInstant": ({
+            "date": nav_payload.get("etfDate"),
+            "time": nav_payload.get("time"),
+            "issue": None,
+            "redemption": nav_observation["value"],
+            "statistical": None,
+            "investmentUnits": None,
+            "remainingUnits": None,
+            "totalNetAssets": None,
+            "source": source,
+        } if nav_observation is not None else None),
         "marketPrice": None,
         "premiumDiscountPct": None,
         "calculation": {
