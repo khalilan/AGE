@@ -348,6 +348,7 @@ async function loadMarketData(){
    const count=Object.keys(snapshot.symbols).length;
    const suspended=snapshot.temporarilyClosedSymbols||[];
    const expectedActive=35-suspended.length;
+   if(mode==="auto"&&source==="rosha"&&(snapshot.snapshotReadiness?.status!=="READY"||snapshot.snapshotReadiness?.productionActivationAuthorized!==true))throw new Error("snapshot روشا هنوز پذیرش مشروط دارد و مجوز فعال‌سازی خودکار دریافت نکرده است");
    if((source==="rosha"||mode==="auto")&&(count!==35||(snapshot.missingSymbols||[]).length||(snapshot.mappingReviewSymbols||[]).length||Number(snapshot.activeSymbolsCount??expectedActive)!==expectedActive))throw new Error("خروجی کامل نمادهای فعال یا وضعیت تعلیق نمادها معتبر نیست");
    selected=snapshot;selectedSource=source;break;
   }catch(error){lastError=error;if(mode!=="auto")break;}
