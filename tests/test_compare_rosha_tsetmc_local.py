@@ -83,7 +83,7 @@ class TsetmcZeroPriceClassificationTests(unittest.TestCase):
 
     def test_zero_price_without_activity_but_not_no_trade_is_separate_anomaly(self):
         result = self.compare(
-            rosha_row(open=55, high=50, low=40),
+            rosha_row(open=55, high=50, low=40, volume=0, value=0, trades=0),
             tsetmc_row(
                 priceFirst=0, priceMax=50, priceMin=40,
                 qTotTran5J=0, qTotCap=0, zTotTran=0,
