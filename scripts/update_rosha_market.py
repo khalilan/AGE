@@ -81,6 +81,15 @@ def get_with_retry(session, url, timeout=20, max_attempts=2, deadline=None, max_
                 requested_delay = min(max_retry_delay, 30 * (2 ** attempt))
             remaining = (deadline - time.monotonic()) if deadline is not None else requested_delay
             if remaining <= 0 or requested_delay > remaining:
+                status = response.status_code
+                rate_remaining = response.headers.get("X-RateLimit-Remaining")
+                rate_reset = response.headers.get("X-RateLimit-Reset")
+                print(
+                    f"ROSHA HTTP {status}; provider Retry-After/backoff requires "
+                    f"{requested_delay:.1f}s but only {max(0, remaining):.1f}s remain; "
+                    f"rate_remaining={rate_remaining or 'unknown'}; "
+                    f"rate_reset={rate_reset or 'unknown'}; retry skipped"
+                )
                 response.raise_for_status()
             delay = requested_delay
             status = response.status_code
