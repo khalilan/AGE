@@ -284,11 +284,13 @@ const detailSource = fs.readFileSync("detail.html", "utf8");
 
 test("automatic ROSHA selection requires READY and explicit production authorization on dashboard and detail pages", () => {
   const guard = 'snapshot.snapshotReadiness?.status!=="READY"||snapshot.snapshotReadiness?.productionActivationAuthorized!==true';
-  const dashboardStart = source.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
-  const dashboardGuard = source.indexOf(guard, dashboardStart);
-  const dashboardAssignment = source.indexOf("selected=snapshot;", dashboardStart);
-  assert.ok(dashboardStart >= 0, "dashboard source selector must exist");
-  assert.ok(dashboardGuard > dashboardStart, "dashboard must enforce the readiness guard");
+  const dashboardStart = source.indexOf("async function loadMarketData(){");
+  const dashboardEnd = source.indexOf("const DIGITAL_META=", dashboardStart);
+  const dashboardSelector = source.slice(dashboardStart, dashboardEnd);
+  const dashboardGuard = dashboardSelector.indexOf(guard);
+  const dashboardAssignment = dashboardSelector.indexOf("selected=snapshot;");
+  assert.ok(dashboardStart >= 0 && dashboardEnd > dashboardStart, "dashboard source selector must exist");
+  assert.ok(dashboardGuard >= 0, "dashboard must enforce the readiness guard");
   assert.ok(dashboardAssignment > dashboardGuard, "dashboard must validate before accepting a snapshot");
 
   const detailGuard = 'candidate.snapshotReadiness?.status!=="READY"||candidate.snapshotReadiness?.productionActivationAuthorized!==true';
@@ -301,13 +303,15 @@ test("automatic ROSHA selection requires READY and explicit production authoriza
 });
 
 test("manual ROSHA selection remains independent of automatic readiness authorization", () => {
-  const dashboardStart = source.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
-  const selector = source.slice(dashboardStart, source.indexOf("iranPage(market||{});", dashboardStart));
+  const dashboardStart = source.indexOf("async function loadMarketData(){");
+  const dashboardEnd = source.indexOf("const DIGITAL_META=", dashboardStart);
+  const selector = source.slice(dashboardStart, dashboardEnd);
   assert.match(selector, /mode==="auto"&&source==="rosha"/);
   assert.match(selector, /order=mode==="auto"\?\[preferred,preferred==="brsapi"\?"rosha":"brsapi"\]:\[preferred\]/);
 
   const detailStart = detailSource.indexOf('const mode=localStorage.getItem("ageMarketApiMode")');
-  const detailSelector = detailSource.slice(detailStart, detailSource.indexOf("iranPage(market||{});", detailStart));
+  const detailAssignment = detailSource.indexOf("market=candidate;", detailStart);
+  const detailSelector = detailSource.slice(detailStart, detailAssignment + "market=candidate;".length);
   assert.match(detailSelector, /mode==="auto"&&source==="rosha"/);
   assert.match(detailSelector, /order=mode==="auto"\?\[preferred,preferred==="brsapi"\?"rosha":"brsapi"\]:\[preferred\]/);
 });
