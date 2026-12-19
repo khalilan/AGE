@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - "scripts/classify_rosha_comparison.py"
+      - "scripts/compare_rosha_tsetmc_local.py"
       - "tests/test_classify_rosha_comparison.py"
+      - "tests/test_compare_rosha_tsetmc_local.py"
       - "tests/test_age_portfolio_migration.js"
       - "tests/test_age_browser_safety.js"
       - "index.html"
@@ -32,6 +34,10 @@ jobs:
         run: python -m py_compile scripts/classify_rosha_comparison.py
       - name: Run classifier unit tests
         run: python -m unittest discover -s tests -p "test_classify_rosha_comparison.py" -v
+      - name: Compile local ROSHA/TSETMC comparison
+        run: python -m py_compile scripts/compare_rosha_tsetmc_local.py
+      - name: Run local ROSHA/TSETMC comparison regression tests
+        run: python -m unittest discover -s tests -p "test_compare_rosha_tsetmc_local.py" -v
       - name: Run portfolio migration and backup safety tests
         run: node --test tests/test_age_portfolio_migration.js
       - name: Run browser migration and restore simulations
