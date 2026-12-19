@@ -68,6 +68,53 @@ jobs:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           ARZDIGITAL_API_KEY: ${{ secrets.ARZDIGITAL_API_KEY }}
         run: python scripts/update_digital_assets.py
+      - name: Publish source freshness summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          sources = [
+              ("قیمت سهام (BrsApi)", "data/market.json"),
+              ("بازار ROSHA", "data/market_rosha.json"),
+              ("اطلاعیه‌های کدال", "data/codal.json"),
+              ("سهامداران عمده", "data/shareholders.json"),
+              ("NAV صندوق‌ها", "data/nav.json"),
+              ("دارایی‌های دیجیتال", "data/digital_assets.json"),
+          ]
+          now = datetime.now(timezone.utc)
+          lines = [
+              "## وضعیت تازگی منابع داده AGE",
+              "",
+              "| منبع | آخرین به‌روزرسانی ثبت‌شده | سن داده | وضعیت |",
+              "|---|---:|---:|---|",
+          ]
+          for label, filename in sources:
+              path = Path(filename)
+              if not path.exists():
+                  lines.append(f"| {label} | — | — | در دسترس نیست |")
+                  continue
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  stamp = data.get("updatedAt")
+                  if not stamp:
+                      lines.append(f"| {label} | — | — | تاریخ ثبت نشده |")
+                      continue
+                  dt = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                  age = max(0, (now - dt).total_seconds() / 3600)
+                  status = "تازه" if age <= 36 else ("نیازمند بررسی" if age <= 72 else "قدیمی")
+                  lines.append(f"| {label} | {stamp} | {age:.1f} ساعت | {status} |")
+              except Exception as exc:
+                  lines.append(f"| {label} | — | — | خطای خواندن: {type(exc).__name__} |")
+          lines += [
+              "",
+              "> موفقیت اجرای Workflow به معنی تازه بودن همه منابع نیست؛ وضعیت هر منبع جداگانه ارزیابی شود.",
+          ]
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
       - name: Commit market data
         run: |
           git config user.name "github-actions[bot]"
