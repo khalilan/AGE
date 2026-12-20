@@ -1,18 +1,18 @@
 {
   "source": "Binance (primary) / CoinGecko (fallback) / CoinMarketCap (tokenized assets)",
-  "updatedAt": "2026-12-19T22:42:18+00:00",
+  "updatedAt": "2026-12-20T07:45:59+00:00",
   "assets": {
     "XAUT": {
       "symbol": "XAUT",
       "name": "تترگلد",
       "kind": "crypto",
-      "price": 3643.55,
+      "price": 3639.87,
       "currency": "USDT",
       "quoteCurrency": "USDT",
-      "change24h": 0.068,
+      "change24h": -0.128,
       "marketCap": null,
-      "volume24h": 3083685.931797,
-      "updatedAt": "2026-12-19T22:42:18+00:00",
+      "volume24h": 2497779.271085,
+      "updatedAt": "2026-12-20T07:45:59+00:00",
       "source": "Binance Spot API",
       "sourceUrl": "https://www.binance.com/en/markets/overview"
     },
@@ -20,13 +20,13 @@
       "symbol": "PAXG",
       "name": "پکس گلد",
       "kind": "crypto",
-      "price": 3636.47,
+      "price": 3630.8,
       "currency": "USDT",
       "quoteCurrency": "USDT",
-      "change24h": 0.049,
+      "change24h": -0.139,
       "marketCap": null,
-      "volume24h": 2164384.410994,
-      "updatedAt": "2026-12-19T22:42:18+00:00",
+      "volume24h": 1788023.065821,
+      "updatedAt": "2026-12-20T07:45:59+00:00",
       "source": "Binance Spot API",
       "sourceUrl": "https://www.binance.com/en/markets/overview"
     },
@@ -34,13 +34,13 @@
       "symbol": "BTC",
       "name": "بیت‌کوین",
       "kind": "crypto",
-      "price": 47106.23,
+      "price": 46566.73,
       "currency": "USDT",
       "quoteCurrency": "USDT",
-      "change24h": 2.75,
+      "change24h": -1.112,
       "marketCap": null,
-      "volume24h": 861383643.2324103,
-      "updatedAt": "2026-12-19T22:42:18+00:00",
+      "volume24h": 583259732.2634323,
+      "updatedAt": "2026-12-20T07:45:59+00:00",
       "source": "Binance Spot API",
       "sourceUrl": "https://www.binance.com/en/markets/overview"
     },
@@ -48,13 +48,13 @@
       "symbol": "LINK",
       "name": "چین‌لینک",
       "kind": "crypto",
-      "price": 7.901,
+      "price": 7.892,
       "currency": "USDT",
       "quoteCurrency": "USDT",
-      "change24h": 1.269,
+      "change24h": -0.879,
       "marketCap": null,
-      "volume24h": 9811707.73599,
-      "updatedAt": "2026-12-19T22:42:18+00:00",
+      "volume24h": 6881588.44301,
+      "updatedAt": "2026-12-20T07:45:59+00:00",
       "source": "Binance Spot API",
       "sourceUrl": "https://www.binance.com/en/markets/overview"
     },
@@ -62,13 +62,13 @@
       "symbol": "SOL",
       "name": "سولانا",
       "kind": "crypto",
-      "price": 60.24,
+      "price": 59.75,
       "currency": "USDT",
       "quoteCurrency": "USDT",
-      "change24h": 3.988,
+      "change24h": -0.912,
       "marketCap": null,
-      "volume24h": 174531636.30494,
-      "updatedAt": "2026-12-19T22:42:18+00:00",
+      "volume24h": 118487422.00384,
+      "updatedAt": "2026-12-20T07:45:59+00:00",
       "source": "Binance Spot API",
       "sourceUrl": "https://www.binance.com/en/markets/overview"
     },
@@ -76,13 +76,13 @@
       "symbol": "ETH",
       "name": "اتریوم",
       "kind": "crypto",
-      "price": 1560.01,
+      "price": 1550.51,
       "currency": "USDT",
       "quoteCurrency": "USDT",
-      "change24h": 2.623,
+      "change24h": -1.263,
       "marketCap": null,
-      "volume24h": 471255103.858643,
-      "updatedAt": "2026-12-19T22:42:18+00:00",
+      "volume24h": 306625760.311021,
+      "updatedAt": "2026-12-20T07:45:59+00:00",
       "source": "Binance Spot API",
       "sourceUrl": "https://www.binance.com/en/markets/overview"
     },
@@ -90,13 +90,13 @@
       "symbol": "USDT",
       "name": "تتر",
       "kind": "crypto",
-      "price": 0.999410347894742,
+      "price": 0.9993803841618196,
       "currency": "USD",
       "quoteCurrency": "USDC (inverse USDCUSDT)",
       "change24h": null,
       "marketCap": null,
       "volume24h": null,
-      "updatedAt": "2026-12-19T22:42:18+00:00",
+      "updatedAt": "2026-12-20T07:45:59+00:00",
       "source": "Binance Spot API",
       "sourceUrl": "https://www.binance.com/en/markets/overview"
     },
@@ -131,39 +131,40 @@
     }
   },
   "fx": {
-    "usdToIrr": 2882400.0,
+    "usdToIrr": 2905000.0,
     "source": "ArzDigital API",
-    "updatedAt": "2026-12-18T10:59:26.000Z",
+    "updatedAt": "2026-12-20T07:38:06.000Z",
     "unitDetected": "IRT",
     "creditsCharged": "1",
-    "creditsRemaining": "299",
-    "stale": true,
-    "status": "نرخ تازه دریافت نشد؛ آخرین نرخ معتبر نمایش داده می‌شود."
-  },
-  "arzdigital": {
-    "status": "error",
-    "message": "HTTPSConnectionPool(host='api.arzdigital.com', port=443): Read timed out. (read timeout=20)"
+    "creditsRemaining": "299"
   },
   "localBenchmarks": {
     "gold18k": {
       "name": "طلای ۱۸ عیار (هر گرم)",
-      "price": 24864949.0,
+      "price": 24911986.0,
       "unit": "IRT",
       "slug": "gold-gerami-18",
       "source": "ArzDigital API",
-      "updatedAt": "2026-12-18T11:14:09.000Z",
-      "stale": true,
-      "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود."
+      "updatedAt": "2026-12-20T07:45:14.000Z"
     },
     "goldEmami": {
       "name": "سکه امامی",
-      "price": 253500000.0,
+      "price": 252500000.0,
       "unit": "IRT",
       "slug": "emami-gold",
       "source": "ArzDigital API",
-      "updatedAt": "2026-12-18T11:00:17.000Z",
-      "stale": true,
-      "status": "قیمت تازه دریافت نشد؛ آخرین داده معتبر نمایش داده می‌شود."
+      "updatedAt": "2026-12-20T07:40:17.000Z"
     }
+  },
+  "arzdigital": {
+    "status": "updated",
+    "updatedAt": "2026-12-20T07:46:00+00:00",
+    "creditsCharged": "1",
+    "creditsRemaining": "299",
+    "requestedSlugs": [
+      "united-states-dollar",
+      "gold-gerami-18",
+      "emami-gold"
+    ]
   }
 }
