@@ -1,7 +1,7 @@
 {
   "source": "BrsApi TSETMC Nav API",
   "sourceUrl": "https://Api.BrsApi.ir/Tsetmc/Nav.php",
-  "updatedAt": "2026-12-14T22:48:22+00:00",
+  "updatedAt": "2026-12-22T13:49:37+00:00",
   "requestedCount": 35,
   "checkedCount": 3,
   "failedSymbols": [
@@ -40,61 +40,69 @@
   ],
   "symbols": {
     "خساپا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%B3%D8%A7%D9%BE%D8%A7"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%B3%D8%A7%D9%BE%D8%A7",
+      "stale": true
     },
     "وبملت": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%88%D8%A8%D9%85%D9%84%D8%AA"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%88%D8%A8%D9%85%D9%84%D8%AA",
+      "stale": true
     },
     "سمگا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%D9%85%DA%AF%D8%A7"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%D9%85%DA%AF%D8%A7",
+      "stale": true
     },
     "شپنا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D9%BE%D9%86%D8%A7"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D9%BE%D9%86%D8%A7",
+      "stale": true
     },
     "فملی": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%85%D9%84%DB%8C"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%85%D9%84%DB%8C",
+      "stale": true
     },
     "کماسه": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D9%85%D8%A7%D8%B3%D9%87"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D9%85%D8%A7%D8%B3%D9%87",
+      "stale": true
     },
     "تاصیکو": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AA%D8%A7%D8%B5%DB%8C%DA%A9%D9%88"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AA%D8%A7%D8%B5%DB%8C%DA%A9%D9%88",
+      "stale": true
     },
     "غویتا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%BA%D9%88%DB%8C%D8%AA%D8%A7"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%BA%D9%88%DB%8C%D8%AA%D8%A7",
+      "stale": true
     },
     "عیار": {
       "status": "updated",
-      "date": "1405-09-23",
-      "time": "17:58:02",
-      "navIssue": 668324.0,
-      "navRedemption": 665289.0,
+      "date": "1405-09-30",
+      "time": "17:58:03",
+      "navIssue": 652169.0,
+      "navRedemption": 649209.0,
       "source": "BrsApi TSETMC Nav API",
-      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "checkedAt": "2026-12-22T13:49:37+00:00",
       "history": [
         {
           "date": "1405-09-23",
@@ -102,53 +110,66 @@
           "navIssue": 668324.0,
           "navRedemption": 665289.0,
           "source": "BrsApi TSETMC Nav API"
+        },
+        {
+          "date": "1405-09-30",
+          "time": "17:58:03",
+          "navIssue": 652169.0,
+          "navRedemption": 649209.0,
+          "source": "BrsApi TSETMC Nav API"
         }
       ]
     },
     "آلومینا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%D8%A7"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%D8%A7",
+      "stale": true
     },
     "فجهان": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%AC%D9%87%D8%A7%D9%86"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%AC%D9%87%D8%A7%D9%86",
+      "stale": true
     },
     "سیسکو": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%DB%8C%D8%B3%DA%A9%D9%88"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%DB%8C%D8%B3%DA%A9%D9%88",
+      "stale": true
     },
     "تکاردان": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AA%DA%A9%D8%A7%D8%B1%D8%AF%D8%A7%D9%86"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AA%DA%A9%D8%A7%D8%B1%D8%AF%D8%A7%D9%86",
+      "stale": true
     },
     "داتام": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%AA%D8%A7%D9%85"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%AA%D8%A7%D9%85",
+      "stale": true
     },
     "زهلال": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D9%87%D9%84%D8%A7%D9%84"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D9%87%D9%84%D8%A7%D9%84",
+      "stale": true
     },
     "خودران": {
       "status": "updated",
-      "date": "1405-09-23",
-      "time": "15:58:03",
-      "navIssue": 23263.0,
-      "navRedemption": 23030.0,
+      "date": "1405-09-30",
+      "time": "15:58:02",
+      "navIssue": 25276.0,
+      "navRedemption": 25041.0,
       "source": "BrsApi TSETMC Nav API",
-      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "checkedAt": "2026-12-22T13:49:37+00:00",
       "history": [
         {
           "date": "1405-09-23",
@@ -156,23 +177,31 @@
           "navIssue": 23263.0,
           "navRedemption": 23030.0,
           "source": "BrsApi TSETMC Nav API"
+        },
+        {
+          "date": "1405-09-30",
+          "time": "15:58:02",
+          "navIssue": 25276.0,
+          "navRedemption": 25041.0,
+          "source": "BrsApi TSETMC Nav API"
         }
       ]
     },
     "وسرمایه": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%88%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%88%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87",
+      "stale": true
     },
     "جوانه کوچک": {
       "status": "updated",
-      "date": "1405-09-23",
-      "time": "18:04:08",
-      "navIssue": 50723.0,
-      "navRedemption": 50277.0,
+      "date": "1405-09-30",
+      "time": "18:04:12",
+      "navIssue": 53153.0,
+      "navRedemption": 52690.0,
       "source": "BrsApi TSETMC Nav API",
-      "checkedAt": "2026-12-14T22:48:22+00:00",
+      "checkedAt": "2026-12-22T13:49:37+00:00",
       "history": [
         {
           "date": "1405-09-23",
@@ -180,110 +209,134 @@
           "navIssue": 50723.0,
           "navRedemption": 50277.0,
           "source": "BrsApi TSETMC Nav API"
+        },
+        {
+          "date": "1405-09-30",
+          "time": "18:04:12",
+          "navIssue": 53153.0,
+          "navRedemption": 52690.0,
+          "source": "BrsApi TSETMC Nav API"
         }
       ]
     },
     "سیمکات": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%DB%8C%D9%85%DA%A9%D8%A7%D8%AA"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B3%DB%8C%D9%85%DA%A9%D8%A7%D8%AA",
+      "stale": true
     },
     "فپردیس": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%BE%D8%B1%D8%AF%DB%8C%D8%B3"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%BE%D8%B1%D8%AF%DB%8C%D8%B3",
+      "stale": true
     },
     "مایکت": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%85%D8%A7%DB%8C%DA%A9%D8%AA"
+      "lastFetchError": "424 Client Error:  for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%85%D8%A7%DB%8C%DA%A9%D8%AA",
+      "stale": true
     },
     "ختوسعه": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%AA%D9%88%D8%B3%D8%B9%D9%87"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%AA%D9%88%D8%B3%D8%B9%D9%87",
+      "stale": true
     },
     "رانیز": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B1%D8%A7%D9%86%DB%8C%D8%B2"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B1%D8%A7%D9%86%DB%8C%D8%B2",
+      "stale": true
     },
     "آب": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D8%A8"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D8%A8",
+      "stale": true
     },
     "ذرت": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B0%D8%B1%D8%AA"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B0%D8%B1%D8%AA",
+      "stale": true
     },
     "فکور": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%DA%A9%D9%88%D8%B1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%DA%A9%D9%88%D8%B1",
+      "stale": true
     },
     "خگلپا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%DA%AF%D9%84%D9%BE%D8%A7"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%DA%AF%D9%84%D9%BE%D8%A7",
+      "stale": true
     },
     "شتبریز": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2",
+      "stale": true
     },
     "لبن": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%84%D8%A8%D9%86"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%84%D8%A8%D9%86",
+      "stale": true
     },
     "شکیمیا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%DA%A9%DB%8C%D9%85%DB%8C%D8%A7"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%DA%A9%DB%8C%D9%85%DB%8C%D8%A7",
+      "stale": true
     },
     "فنقره": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%86%D9%82%D8%B1%D9%87"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%86%D9%82%D8%B1%D9%87",
+      "stale": true
     },
     "داروند": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%B1%D9%88%D9%86%D8%AF"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%B1%D9%88%D9%86%D8%AF",
+      "stale": true
     },
     "زشک": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D8%B4%DA%A9"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D8%B4%DA%A9",
+      "stale": true
     },
     "فساپ": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%B3%D8%A7%D9%BE"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%B3%D8%A7%D9%BE",
+      "stale": true
     },
     "کاوان": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین NAV معتبر حفظ شد.",
       "checkedAt": "2026-12-14T22:48:22+00:00",
       "history": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D8%A7%D9%88%D8%A7%D9%86"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Tsetmc/Nav.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D8%A7%D9%88%D8%A7%D9%86",
+      "stale": true
     }
   }
 }

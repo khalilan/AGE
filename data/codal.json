@@ -1,7 +1,7 @@
 {
   "source": "BrsApi Codal Announcement API",
   "sourceUrl": "https://api.brsapi.ir/Codal/v2/Announcement.php",
-  "updatedAt": "2026-12-14T22:47:27+00:00",
+  "updatedAt": "2026-12-22T13:48:46+00:00",
   "requestedCount": 35,
   "successfulCount": 21,
   "failedSymbols": [
@@ -25,10 +25,115 @@
   "symbols": {
     "خساپا": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1658480",
+          "l18": "خساپا",
+          "l30": "ایرانی تولید اتومبیل سایپا",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت شرکت مهندسی ومشاور سازه گسترسایپا (سهامی خاص))",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-09-30",
+          "time_send": "12:55:26",
+          "date_publish": "1405-09-30",
+          "time_publish": "12:55:26",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=PjitZBHa5yiSDy7ONUf5Fw%3d%3d&rt=5&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=PjitZBHa5yiSDy7ONUf5Fw%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/PjitZBHa5yiSDy7ONUf5Fw%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=PjitZBHa5yiSDy7ONUf5Fw%3d%3d",
+          "symbol": "خساپا",
+          "dateSend": "1405-09-30",
+          "datePublish": "1405-09-30",
+          "dateTitle": "1405-06-31",
+          "companyName": "ایرانی تولید اتومبیل سایپا"
+        },
+        {
+          "tracing_no": "1658337",
+          "l18": "خساپا",
+          "l30": "ایرانی تولید اتومبیل سایپا",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت خودروسازی بنیان توسعه صنعت پارس)",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-09-29",
+          "time_send": "18:33:29",
+          "date_publish": "1405-09-29",
+          "time_publish": "18:33:29",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=GehjyAKxMuZDwq3QdhpRXw%3d%3d&rt=0&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=GehjyAKxMuZDwq3QdhpRXw%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/GehjyAKxMuZDwq3QdhpRXw%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=GehjyAKxMuZDwq3QdhpRXw%3d%3d",
+          "symbol": "خساپا",
+          "dateSend": "1405-09-29",
+          "datePublish": "1405-09-29",
+          "dateTitle": "1405-06-31",
+          "companyName": "ایرانی تولید اتومبیل سایپا"
+        },
+        {
+          "tracing_no": "1657299",
+          "l18": "خساپا",
+          "l30": "ایرانی تولید اتومبیل سایپا",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت توسعه صنایع خودرو)",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-09-29",
+          "time_send": "11:30:22",
+          "date_publish": "1405-09-29",
+          "time_publish": "11:30:22",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=gBql22uSIIIQQQaQQQgwH12Or3Nw%3d%3d&rt=0&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=gBql22uSIIIQQQaQQQgwH12Or3Nw%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/gBql22uSIIIQQQaQQQgwH12Or3Nw%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=gBql22uSIIIQQQaQQQgwH12Or3Nw%3d%3d",
+          "symbol": "خساپا",
+          "dateSend": "1405-09-29",
+          "datePublish": "1405-09-29",
+          "dateTitle": "1405-06-31",
+          "companyName": "ایرانی تولید اتومبیل سایپا"
+        },
+        {
+          "tracing_no": "1656735",
+          "l18": "خساپا",
+          "l30": "ایرانی تولید اتومبیل سایپا",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت فولاد کار سیستم اسفراین (سهامی خاص) - در مرحله قبل از بهره برداری)",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-09-28",
+          "time_send": "13:27:47",
+          "date_publish": "1405-09-28",
+          "time_publish": "13:27:47",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=rKsOFsQHrrtntF7LHRSxhQ%3d%3d&rt=0&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=rKsOFsQHrrtntF7LHRSxhQ%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/rKsOFsQHrrtntF7LHRSxhQ%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=rKsOFsQHrrtntF7LHRSxhQ%3d%3d",
+          "symbol": "خساپا",
+          "dateSend": "1405-09-28",
+          "datePublish": "1405-09-28",
+          "dateTitle": "1405-06-31",
+          "companyName": "ایرانی تولید اتومبیل سایپا"
+        },
+        {
+          "tracing_no": "1656161",
+          "l18": "خساپا",
+          "l30": "ایرانی تولید اتومبیل سایپا",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت قالبهای بزرگ صنعتی سایپا)",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-09-24",
+          "time_send": "17:56:28",
+          "date_publish": "1405-09-24",
+          "time_publish": "17:56:28",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=665QQQaQQQISOPFbtJ35C0CTcLpQ%3d%3d&rt=0&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=665QQQaQQQISOPFbtJ35C0CTcLpQ%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/665QQQaQQQISOPFbtJ35C0CTcLpQ%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=665QQQaQQQISOPFbtJ35C0CTcLpQ%3d%3d",
+          "symbol": "خساپا",
+          "dateSend": "1405-09-24",
+          "datePublish": "1405-09-24",
+          "dateTitle": "1405-06-31",
+          "companyName": "ایرانی تولید اتومبیل سایپا"
+        },
         {
           "tracing_no": "1654984",
           "l18": "خساپا",
@@ -343,120 +448,57 @@
           "datePublish": "1405-09-10",
           "dateTitle": null,
           "companyName": "ایرانی تولید اتومبیل سایپا"
-        },
-        {
-          "tracing_no": "1643701",
-          "l18": "خساپا",
-          "l30": "ایرانی تولید اتومبیل سایپا",
-          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت سایپا خزر)",
-          "code": "ن-10",
-          "date_title": "1405-06-31",
-          "date_send": "1405-09-09",
-          "time_send": "09:01:29",
-          "date_publish": "1405-09-09",
-          "time_publish": "09:01:29",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=mIU52kWjI5gzxKnOXmHCsA%3d%3d&rt=0&let=6&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=mIU52kWjI5gzxKnOXmHCsA%3d%3d&ft=1005&let=6",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/mIU52kWjI5gzxKnOXmHCsA%3d%3d/0",
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=mIU52kWjI5gzxKnOXmHCsA%3d%3d",
-          "symbol": "خساپا",
-          "dateSend": "1405-09-09",
-          "datePublish": "1405-09-09",
-          "dateTitle": "1405-06-31",
-          "companyName": "ایرانی تولید اتومبیل سایپا"
-        },
-        {
-          "tracing_no": "1646875",
-          "l18": "خساپا",
-          "l30": "ایرانی تولید اتومبیل سایپا",
-          "title": "گزارش فعالیت ماهانه دوره 1 ماهه منتهی به  1405/08/30",
-          "code": "ن-30",
-          "date_title": "1405-08-30",
-          "date_send": "1405-09-07",
-          "time_send": "18:06:26",
-          "date_publish": "1405-09-07",
-          "time_publish": "18:06:26",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=8QMXQQQaQQQrLrs95STMUDMamo9A%3d%3d&rt=0&let=58&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=8QMXQQQaQQQrLrs95STMUDMamo9A%3d%3d&ft=1005&let=58",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/8QMXQQQaQQQrLrs95STMUDMamo9A%3d%3d/0",
-          "link_attachment": null,
-          "symbol": "خساپا",
-          "dateSend": "1405-09-07",
-          "datePublish": "1405-09-07",
-          "dateTitle": "1405-08-30",
-          "companyName": "ایرانی تولید اتومبیل سایپا"
-        },
-        {
-          "tracing_no": "1646509",
-          "l18": "خساپا",
-          "l30": "ایرانی تولید اتومبیل سایپا",
-          "title": "گزارش فعالیت ماهانه دوره 1 ماهه منتهی به  1405/07/30(اصلاحیه)",
-          "code": "ن-30",
-          "date_title": "1405-07-30",
-          "date_send": "1405-09-07",
-          "time_send": "17:02:12",
-          "date_publish": "1405-09-07",
-          "time_publish": "17:02:12",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=OogO0KREOBjTlzgAb5Rd8w%3d%3d&rt=0&let=58&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=OogO0KREOBjTlzgAb5Rd8w%3d%3d&ft=1005&let=58",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/OogO0KREOBjTlzgAb5Rd8w%3d%3d/0",
-          "link_attachment": null,
-          "symbol": "خساپا",
-          "dateSend": "1405-09-07",
-          "datePublish": "1405-09-07",
-          "dateTitle": "1405-07-30",
-          "companyName": "ایرانی تولید اتومبیل سایپا"
-        },
-        {
-          "tracing_no": "1646038",
-          "l18": "خساپا",
-          "l30": "ایرانی تولید اتومبیل سایپا",
-          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت سایپا آذربایجان)",
-          "code": "ن-10",
-          "date_title": "1405-06-31",
-          "date_send": "1405-09-07",
-          "time_send": "11:38:50",
-          "date_publish": "1405-09-07",
-          "time_publish": "11:38:50",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=dSPQpP1scoRqw8YpexRlQQQaQQQw%3d%3d&rt=0&let=6&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=dSPQpP1scoRqw8YpexRlQQQaQQQw%3d%3d&ft=1005&let=6",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/dSPQpP1scoRqw8YpexRlQQQaQQQw%3d%3d/0",
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=dSPQpP1scoRqw8YpexRlQQQaQQQw%3d%3d",
-          "symbol": "خساپا",
-          "dateSend": "1405-09-07",
-          "datePublish": "1405-09-07",
-          "dateTitle": "1405-06-31",
-          "companyName": "ایرانی تولید اتومبیل سایپا"
-        },
-        {
-          "tracing_no": "1646135",
-          "l18": "خساپا",
-          "l30": "ایرانی تولید اتومبیل سایپا",
-          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت سایپا گام)",
-          "code": "ن-10",
-          "date_title": "1405-06-31",
-          "date_send": "1405-09-07",
-          "time_send": "10:35:52",
-          "date_publish": "1405-09-07",
-          "time_publish": "10:35:52",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=w26ZZtDymI5j7zXvY13QQQaQQQ6g%3d%3d&rt=0&let=6&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=w26ZZtDymI5j7zXvY13QQQaQQQ6g%3d%3d&ft=1005&let=6",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/w26ZZtDymI5j7zXvY13QQQaQQQ6g%3d%3d/0",
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=w26ZZtDymI5j7zXvY13QQQaQQQ6g%3d%3d",
-          "symbol": "خساپا",
-          "dateSend": "1405-09-07",
-          "datePublish": "1405-09-07",
-          "dateTitle": "1405-06-31",
-          "companyName": "ایرانی تولید اتومبیل سایپا"
         }
       ]
     },
     "وبملت": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1657623",
+          "l18": "وبملت",
+          "l30": "بانک ملت",
+          "title": "افشای اطلاعات بااهمیت - (برگزاری مزایده - گروه ب) منتهی به سال مالی 1405/12/29",
+          "code": "ن-20",
+          "date_title": "1405-12-29",
+          "date_send": "1405-09-28",
+          "time_send": "16:01:02",
+          "date_publish": "1405-09-28",
+          "time_publish": "16:01:02",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=zUdJfOTMkLldRsXOOObOOO5EYhDQ%3d%3d&rt=3&let=11&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=zUdJfOTMkLldRsXOOObOOO5EYhDQ%3d%3d&ft=1005&let=11",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=zUdJfOTMkLldRsXOOObOOO5EYhDQ%3d%3d",
+          "symbol": "وبملت",
+          "dateSend": "1405-09-28",
+          "datePublish": "1405-09-28",
+          "dateTitle": "1405-12-29",
+          "companyName": "بانک ملت"
+        },
+        {
+          "tracing_no": "1656803",
+          "l18": "وبملت",
+          "l30": "بانک ملت",
+          "title": "اطلاعات حاصل از برگزاری کنفرانس اطلاع رسانی(اصلاحیه)",
+          "code": "ن-23",
+          "date_title": null,
+          "date_send": "1405-09-25",
+          "time_send": "11:14:14",
+          "date_publish": "1405-09-25",
+          "time_publish": "11:14:14",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=W82MP0gFGFlOOObOOO1PpZyyFpOA%3d%3d&rt=3&let=148&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=W82MP0gFGFlOOObOOO1PpZyyFpOA%3d%3d&ft=1005&let=148",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=W82MP0gFGFlOOObOOO1PpZyyFpOA%3d%3d",
+          "symbol": "وبملت",
+          "dateSend": "1405-09-25",
+          "datePublish": "1405-09-25",
+          "dateTitle": null,
+          "companyName": "بانک ملت"
+        },
         {
           "tracing_no": "1655522",
           "l18": "وبملت",
@@ -834,54 +876,12 @@
           "datePublish": "1405-07-19",
           "dateTitle": null,
           "companyName": "بانک ملت"
-        },
-        {
-          "tracing_no": "1604676",
-          "l18": "وبملت",
-          "l30": "بانک ملت",
-          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای تلفیقی دوره 6 ماهه منتهی به  1405/04/31 (حسابرسی شده) (شرکت بهساز مشارکت های ملت)",
-          "code": "ن-10",
-          "date_title": "1405-04-31",
-          "date_send": "1405-07-11",
-          "time_send": "10:13:04",
-          "date_publish": "1405-07-11",
-          "time_publish": "10:13:04",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=QBzHjEUJOmkzd1eqgaNdgg%3d%3d&rt=2&let=6&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=QBzHjEUJOmkzd1eqgaNdgg%3d%3d&ft=1005&let=6",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/QBzHjEUJOmkzd1eqgaNdgg%3d%3d/0",
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=QBzHjEUJOmkzd1eqgaNdgg%3d%3d",
-          "symbol": "وبملت",
-          "dateSend": "1405-07-11",
-          "datePublish": "1405-07-11",
-          "dateTitle": "1405-04-31",
-          "companyName": "بانک ملت"
-        },
-        {
-          "tracing_no": "1606154",
-          "l18": "وبملت",
-          "l30": "بانک ملت",
-          "title": "شفاف سازی در خصوص شایعه، خبر یا گزارش منتشر شده",
-          "code": "ن-21",
-          "date_title": null,
-          "date_send": "1405-07-07",
-          "time_send": "19:32:33",
-          "date_publish": "1405-07-07",
-          "time_publish": "19:32:33",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=ehIk4YHQhpu1VezGlXfQQQaQQQyA%3d%3d&rt=3&let=128&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=ehIk4YHQhpu1VezGlXfQQQaQQQyA%3d%3d&ft=1005&let=128",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=ehIk4YHQhpu1VezGlXfQQQaQQQyA%3d%3d",
-          "symbol": "وبملت",
-          "dateSend": "1405-07-07",
-          "datePublish": "1405-07-07",
-          "dateTitle": null,
-          "companyName": "بانک ملت"
         }
       ]
     },
     "سمگا": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -1309,7 +1309,7 @@
     },
     "شپنا": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -1737,10 +1737,52 @@
     },
     "فملی": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1659130",
+          "l18": "فملی",
+          "l30": "ملی صنایع مس ایران",
+          "title": "دعوت از سهامداران به منظور برگزاری کنفرانس آنلاین پرسش و پاسخ سهامداران و مدیران(اصلاحیه)",
+          "code": "ن-87",
+          "date_title": null,
+          "date_send": "1405-09-30",
+          "time_send": "17:41:40",
+          "date_publish": "1405-09-30",
+          "time_publish": "17:41:40",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=lb3RB1QQQaQQQeQnhsgEa96e2M6A%3d%3d&rt=0&let=261&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=lb3RB1QQQaQQQeQnhsgEa96e2M6A%3d%3d&ft=1005&let=261",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=lb3RB1QQQaQQQeQnhsgEa96e2M6A%3d%3d",
+          "symbol": "فملی",
+          "dateSend": "1405-09-30",
+          "datePublish": "1405-09-30",
+          "dateTitle": null,
+          "companyName": "ملی صنایع مس ایران"
+        },
+        {
+          "tracing_no": "1658077",
+          "l18": "فملی",
+          "l30": "ملی صنایع مس ایران",
+          "title": "دعوت از سهامداران به منظور برگزاری کنفرانس آنلاین پرسش و پاسخ سهامداران و مدیران",
+          "code": "ن-87",
+          "date_title": null,
+          "date_send": "1405-09-29",
+          "time_send": "09:12:20",
+          "date_publish": "1405-09-29",
+          "time_publish": "09:12:20",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=KsZhopX6OOObOOOYpQQQaQQQAQivddzjRA%3d%3d&rt=0&let=261&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=KsZhopX6OOObOOOYpQQQaQQQAQivddzjRA%3d%3d&ft=1005&let=261",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=KsZhopX6OOObOOOYpQQQaQQQAQivddzjRA%3d%3d",
+          "symbol": "فملی",
+          "dateSend": "1405-09-29",
+          "datePublish": "1405-09-29",
+          "dateTitle": null,
+          "companyName": "ملی صنایع مس ایران"
+        },
         {
           "tracing_no": "1655368",
           "l18": "فملی",
@@ -2118,54 +2160,12 @@
           "datePublish": "1405-08-30",
           "dateTitle": "1405-06-31",
           "companyName": "ملی صنایع مس ایران"
-        },
-        {
-          "tracing_no": "1630610",
-          "l18": "فملی",
-          "l30": "ملی صنایع مس ایران",
-          "title": "پیشنهاد هیئت مدیره به مجمع عمومی فوق العاده در خصوص افزایش سرمایه",
-          "code": "ن-60",
-          "date_title": null,
-          "date_send": "1405-08-17",
-          "time_send": "18:20:20",
-          "date_publish": "1405-08-17",
-          "time_publish": "18:20:20",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=9X3PWm1zXcOOObOOOjtJXVbRrc1g%3d%3d&rt=0&let=55&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=9X3PWm1zXcOOObOOOjtJXVbRrc1g%3d%3d&ft=1005&let=55",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=9X3PWm1zXcOOObOOOjtJXVbRrc1g%3d%3d",
-          "symbol": "فملی",
-          "dateSend": "1405-08-17",
-          "datePublish": "1405-08-17",
-          "dateTitle": null,
-          "companyName": "ملی صنایع مس ایران"
-        },
-        {
-          "tracing_no": "1626547",
-          "l18": "فملی",
-          "l30": "ملی صنایع مس ایران",
-          "title": "آگهی ثبت تصمیمات مجمع عادی سالیانه دوره 12 ماهه منتهی به  1405/12/29",
-          "code": "ن-42",
-          "date_title": "1405-12-29",
-          "date_send": "1405-08-10",
-          "time_send": "11:30:24",
-          "date_publish": "1405-08-10",
-          "time_publish": "11:30:24",
-          "link": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=UglcRmavD1SPXXg3Do3nEQ%3d%3d",
-          "link_pdf": null,
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=UglcRmavD1SPXXg3Do3nEQ%3d%3d",
-          "symbol": "فملی",
-          "dateSend": "1405-08-10",
-          "datePublish": "1405-08-10",
-          "dateTitle": "1405-12-29",
-          "companyName": "ملی صنایع مس ایران"
         }
       ]
     },
     "کماسه": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -2593,10 +2593,31 @@
     },
     "تاصیکو": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1655045",
+          "l18": "تاصیکو",
+          "l30": "سرمایه گذاری صدر تامین",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/08/30 (حسابرسی نشده)",
+          "code": "ن-10",
+          "date_title": "1405-08-30",
+          "date_send": "1405-09-30",
+          "time_send": "22:49:10",
+          "date_publish": "1405-09-30",
+          "time_publish": "22:49:10",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=oylxRZOOObOOOJQItykeQ1lo3vxQ%3d%3d&rt=2&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=oylxRZOOObOOOJQItykeQ1lo3vxQ%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/oylxRZOOObOOOJQItykeQ1lo3vxQ%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=oylxRZOOObOOOJQItykeQ1lo3vxQ%3d%3d",
+          "symbol": "تاصیکو",
+          "dateSend": "1405-09-30",
+          "datePublish": "1405-09-30",
+          "dateTitle": "1405-08-30",
+          "companyName": "سرمایه گذاری صدر تامین"
+        },
         {
           "tracing_no": "1651281",
           "l18": "تاصیکو",
@@ -2995,33 +3016,12 @@
           "datePublish": "1405-06-10",
           "dateTitle": "1405-02-31",
           "companyName": "سرمایه گذاری صدر تامین"
-        },
-        {
-          "tracing_no": "1588077",
-          "l18": "تاصیکو",
-          "l30": "سرمایه گذاری صدر تامین",
-          "title": "گزارش فعالیت هیئت مدیره دوره 12 ماهه منتهی به  1405/02/31",
-          "code": "ن-11",
-          "date_title": "1405-02-31",
-          "date_send": "1405-06-10",
-          "time_send": "17:10:36",
-          "date_publish": "1405-06-10",
-          "time_publish": "17:10:36",
-          "link": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=dwGMD9mDLk7E3JBjOGzrHA%3d%3d",
-          "link_pdf": null,
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=dwGMD9mDLk7E3JBjOGzrHA%3d%3d",
-          "symbol": "تاصیکو",
-          "dateSend": "1405-06-10",
-          "datePublish": "1405-06-10",
-          "dateTitle": "1405-02-31",
-          "companyName": "سرمایه گذاری صدر تامین"
         }
       ]
     },
     "غویتا": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -3449,7 +3449,7 @@
     },
     "عیار": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -3877,10 +3877,31 @@
     },
     "آلومینا": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1658134",
+          "l18": "آلومینا",
+          "l30": "آلومینای ایران",
+          "title": "افشای اطلاعات بااهمیت - (سایر اطلاعات بااهمیت - محدودیت مصرف/احتمال قطع گاز- گروه ب) منتهی به سال مالی 1405/12/29",
+          "code": "ن-20",
+          "date_title": "1405-12-29",
+          "date_send": "1405-09-29",
+          "time_send": "10:23:55",
+          "date_publish": "1405-09-29",
+          "time_publish": "10:23:55",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=DRdqQQQaQQQrYeI8UbGJijUjbC9A%3d%3d&rt=0&let=11&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=DRdqQQQaQQQrYeI8UbGJijUjbC9A%3d%3d&ft=1005&let=11",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=DRdqQQQaQQQrYeI8UbGJijUjbC9A%3d%3d",
+          "symbol": "آلومینا",
+          "dateSend": "1405-09-29",
+          "datePublish": "1405-09-29",
+          "dateTitle": "1405-12-29",
+          "companyName": "آلومینای ایران"
+        },
         {
           "tracing_no": "1653285",
           "l18": "آلومینا",
@@ -4279,33 +4300,12 @@
           "datePublish": "1405-05-07",
           "dateTitle": "1405-04-31",
           "companyName": "آلومینای ایران"
-        },
-        {
-          "tracing_no": "1578950",
-          "l18": "آلومینا",
-          "l30": "آلومینای ایران",
-          "title": "مشخصات کمیته حسابرسی و واحد حسابرسی داخلی",
-          "code": "ن-41",
-          "date_title": null,
-          "date_send": "1405-05-07",
-          "time_send": "16:07:09",
-          "date_publish": "1405-05-07",
-          "time_publish": "16:07:09",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=WQIX6zIRv8wZvQQQaQQQjEh8HepA%3d%3d&rt=0&let=60&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=WQIX6zIRv8wZvQQQaQQQjEh8HepA%3d%3d&ft=1005&let=60",
-          "link_excel": null,
-          "link_attachment": null,
-          "symbol": "آلومینا",
-          "dateSend": "1405-05-07",
-          "datePublish": "1405-05-07",
-          "dateTitle": null,
-          "companyName": "آلومینای ایران"
         }
       ]
     },
     "فجهان": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -4733,7 +4733,7 @@
     },
     "سیسکو": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -5161,7 +5161,7 @@
     },
     "تکاردان": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -5589,10 +5589,31 @@
     },
     "داتام": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1658828",
+          "l18": "داتام",
+          "l30": "گروه مالی داتام",
+          "title": "تصمیمات مجمع عمومی فوق العاده دوره 12 ماهه منتهی به  1405/12/29",
+          "code": "ن-57",
+          "date_title": "1405-12-29",
+          "date_send": "1405-09-30",
+          "time_send": "13:27:23",
+          "date_publish": "1405-09-30",
+          "time_publish": "13:27:23",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=HH2q49KEkXUtABQsaHcmbA%3d%3d&rt=2&let=22&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=HH2q49KEkXUtABQsaHcmbA%3d%3d&ft=1005&let=22",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=HH2q49KEkXUtABQsaHcmbA%3d%3d",
+          "symbol": "داتام",
+          "dateSend": "1405-09-30",
+          "datePublish": "1405-09-30",
+          "dateTitle": "1405-12-29",
+          "companyName": "گروه مالی داتام"
+        },
         {
           "tracing_no": "1653961",
           "l18": "داتام",
@@ -5991,33 +6012,12 @@
           "datePublish": "1405-04-29",
           "dateTitle": "1405-03-31",
           "companyName": "گروه مالی داتام"
-        },
-        {
-          "tracing_no": "1568521",
-          "l18": "داتام",
-          "l30": "گروه مالی داتام",
-          "title": "افشای اطلاعات بااهمیت - (تغییر در مفاد هر نوع اطلاعیه بااهمیتی که قبلاً منتشر شده است - گروه ب) منتهی به سال مالی 1405/12/29",
-          "code": "ن-20",
-          "date_title": "1405-12-29",
-          "date_send": "1405-04-24",
-          "time_send": "12:12:57",
-          "date_publish": "1405-04-24",
-          "time_publish": "12:12:57",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=El7QQQaQQQ7jgyoYNilInoNp5CJA%3d%3d&rt=2&let=11&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=El7QQQaQQQ7jgyoYNilInoNp5CJA%3d%3d&ft=1005&let=11",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=El7QQQaQQQ7jgyoYNilInoNp5CJA%3d%3d",
-          "symbol": "داتام",
-          "dateSend": "1405-04-24",
-          "datePublish": "1405-04-24",
-          "dateTitle": "1405-12-29",
-          "companyName": "گروه مالی داتام"
         }
       ]
     },
     "زهلال": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -6445,17 +6445,38 @@
     },
     "خودران": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 0,
       "items": []
     },
     "وسرمایه": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1656501",
+          "l18": "وسرمایه",
+          "l30": "سرمایه گذاری دنیای سرمایه ایرانیان",
+          "title": "اظهارنظر حسابرس و بازرس قانونی نسبت به گزارش توجیهی هیئت مدیره در خصوص افزایش سرمایه",
+          "code": "ن-61",
+          "date_title": null,
+          "date_send": "1405-09-24",
+          "time_send": "15:46:38",
+          "date_publish": "1405-09-24",
+          "time_publish": "15:46:38",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=ryZOOObOOOWJrnVGkm4bvrhQQQaQQQaOTw%3d%3d&rt=2&let=56&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=ryZOOObOOOWJrnVGkm4bvrhQQQaQQQaOTw%3d%3d&ft=1005&let=56",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=ryZOOObOOOWJrnVGkm4bvrhQQQaQQQaOTw%3d%3d",
+          "symbol": "وسرمایه",
+          "dateSend": "1405-09-24",
+          "datePublish": "1405-09-24",
+          "dateTitle": null,
+          "companyName": "سرمایه گذاری دنیای سرمایه ایرانیان"
+        },
         {
           "tracing_no": "1653227",
           "l18": "وسرمایه",
@@ -6854,33 +6875,12 @@
           "datePublish": "1405-08-12",
           "dateTitle": "1405-06-31",
           "companyName": "سرمایه گذاری دنیای سرمایه ایرانیان"
-        },
-        {
-          "tracing_no": "1625750",
-          "l18": "وسرمایه",
-          "l30": "سرمایه گذاری دنیای سرمایه ایرانیان",
-          "title": "گزارش فعالیت ماهانه دوره 1 ماهه منتهی به  1405/07/30(اصلاحیه)",
-          "code": "ن-31",
-          "date_title": "1405-07-30",
-          "date_send": "1405-08-09",
-          "time_send": "11:18:18",
-          "date_publish": "1405-08-09",
-          "time_publish": "11:18:18",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=SRAy6qrXiGY9IasQTcKo1w%3d%3d&rt=2&let=8&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=SRAy6qrXiGY9IasQTcKo1w%3d%3d&ft=1005&let=8",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/SRAy6qrXiGY9IasQTcKo1w%3d%3d/0",
-          "link_attachment": null,
-          "symbol": "وسرمایه",
-          "dateSend": "1405-08-09",
-          "datePublish": "1405-08-09",
-          "dateTitle": "1405-07-30",
-          "companyName": "سرمایه گذاری دنیای سرمایه ایرانیان"
         }
       ]
     },
     "جوانه کوچک": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -7308,7 +7308,7 @@
     },
     "سیمکات": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -7736,10 +7736,31 @@
     },
     "فپردیس": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1656631",
+          "l18": "فپردیس",
+          "l30": "صنعت تجارت پردیس آذربایجان",
+          "title": "افشای اطلاعات بااهمیت - (نتایج شرکت در مزایده - گروه الف) منتهی به سال مالی 1406/06/31(اصلاحیه)",
+          "code": "ن-20",
+          "date_title": "1406-06-31",
+          "date_send": "1405-09-25",
+          "time_send": "14:43:25",
+          "date_publish": "1405-09-25",
+          "time_publish": "14:43:25",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=GujAGudOkJqCrZb7MSfXjA%3d%3d&rt=0&let=11&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=GujAGudOkJqCrZb7MSfXjA%3d%3d&ft=1005&let=11",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=GujAGudOkJqCrZb7MSfXjA%3d%3d",
+          "symbol": "فپردیس",
+          "dateSend": "1405-09-25",
+          "datePublish": "1405-09-25",
+          "dateTitle": "1406-06-31",
+          "companyName": "صنعت تجارت پردیس آذربایجان"
+        },
         {
           "tracing_no": "1653196",
           "l18": "فپردیس",
@@ -8138,33 +8159,12 @@
           "datePublish": "1405-07-04",
           "dateTitle": null,
           "companyName": "صنعت تجارت پردیس آذربایجان"
-        },
-        {
-          "tracing_no": "1603336",
-          "l18": "فپردیس",
-          "l30": "صنعت تجارت پردیس آذربایجان",
-          "title": "افشای اطلاعات بااهمیت - (سایر اطلاعات بااهمیت - صورتهای مالی حسابرسی شده پایان سال منتهی به 30 اذر- گروه ب) منتهی به سال مالی 1405/06/31",
-          "code": "ن-20",
-          "date_title": "1405-06-31",
-          "date_send": "1405-07-04",
-          "time_send": "09:58:54",
-          "date_publish": "1405-07-04",
-          "time_publish": "09:58:54",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=pjGLGXwXwCducekISjaQQQaQQQQA%3d%3d&rt=0&let=11&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=pjGLGXwXwCducekISjaQQQaQQQQA%3d%3d&ft=1005&let=11",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=pjGLGXwXwCducekISjaQQQaQQQQA%3d%3d",
-          "symbol": "فپردیس",
-          "dateSend": "1405-07-04",
-          "datePublish": "1405-07-04",
-          "dateTitle": "1405-06-31",
-          "companyName": "صنعت تجارت پردیس آذربایجان"
         }
       ]
     },
     "مایکت": {
       "status": "updated",
-      "fetchedAt": "2026-12-14T22:47:27+00:00",
+      "fetchedAt": "2026-12-22T13:48:46+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -8591,102 +8591,116 @@
       ]
     },
     "ختوسعه": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%AA%D9%88%D8%B3%D8%B9%D9%87&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%D8%AA%D9%88%D8%B3%D8%B9%D9%87&page=1",
+      "stale": true
     },
     "رانیز": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B1%D8%A7%D9%86%DB%8C%D8%B2&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B1%D8%A7%D9%86%DB%8C%D8%B2&page=1",
+      "stale": true
     },
     "آب": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D8%A8&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%A2%D8%A8&page=1",
+      "stale": true
     },
     "ذرت": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B0%D8%B1%D8%AA&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B0%D8%B1%D8%AA&page=1",
+      "stale": true
     },
     "فکور": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%DA%A9%D9%88%D8%B1&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%DA%A9%D9%88%D8%B1&page=1",
+      "stale": true
     },
     "خگلپا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%DA%AF%D9%84%D9%BE%D8%A7&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AE%DA%AF%D9%84%D9%BE%D8%A7&page=1",
+      "stale": true
     },
     "شتبریز": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2&page=1",
+      "stale": true
     },
     "لبن": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%84%D8%A8%D9%86&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%84%D8%A8%D9%86&page=1",
+      "stale": true
     },
     "شکیمیا": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%DA%A9%DB%8C%D9%85%DB%8C%D8%A7&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B4%DA%A9%DB%8C%D9%85%DB%8C%D8%A7&page=1",
+      "stale": true
     },
     "فنقره": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%86%D9%82%D8%B1%D9%87&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D9%86%D9%82%D8%B1%D9%87&page=1",
+      "stale": true
     },
     "داروند": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%B1%D9%88%D9%86%D8%AF&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%AF%D8%A7%D8%B1%D9%88%D9%86%D8%AF&page=1",
+      "stale": true
     },
     "زشک": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D8%B4%DA%A9&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D8%B2%D8%B4%DA%A9&page=1",
+      "stale": true
     },
     "فساپ": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%B3%D8%A7%D9%BE&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%D9%81%D8%B3%D8%A7%D9%BE&page=1",
+      "stale": true
     },
     "کاوان": {
-      "status": "error",
+      "status": "دریافت جدید ناموفق؛ آخرین داده معتبر حفظ شده است.",
       "fetchedAt": "2026-12-14T22:47:27+00:00",
       "count": 0,
       "items": [],
-      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D8%A7%D9%88%D8%A7%D9%86&page=1"
+      "lastFetchError": "402 Client Error: Payment Required for url: https://api.brsapi.ir/Codal/v2/Announcement.php?key=BXz7MTUcXx38TzhWY4aLQ8LeNWYKG2mV&l18=%DA%A9%D8%A7%D9%88%D8%A7%D9%86&page=1",
+      "stale": true
     }
   }
 }
