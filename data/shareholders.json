@@ -1,7 +1,7 @@
 {
   "source": "BrsApi TSETMC Shareholder API",
   "sourceUrl": "https://Api.BrsApi.ir/Tsetmc/Shareholder.php",
-  "updatedAt": "2026-12-22T13:49:11+00:00",
+  "updatedAt": "2026-12-23T13:26:00+00:00",
   "requestedCount": 35,
   "successfulCount": 21,
   "failedSymbols": [
@@ -23,7 +23,7 @@
   "symbols": {
     "خساپا": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 8,
       "items": [
         {
@@ -76,8 +76,8 @@
           "volume": 85719996971.0,
           "percent": 5.287,
           "change": -16209566209,
-          "previousVolume": 101929563180.0,
-          "volumeDelta": -16209566209.0,
+          "previousVolume": 85719996971.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -103,7 +103,7 @@
     },
     "وبملت": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 15,
       "items": [
         {
@@ -120,8 +120,8 @@
           "volume": 330810626369.0,
           "percent": 9.781,
           "change": 65790000,
-          "previousVolume": 330744836369.0,
-          "volumeDelta": 65790000.0,
+          "previousVolume": 330810626369.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -219,8 +219,8 @@
           "volume": 39596329128.0,
           "percent": 1.17,
           "change": 0,
-          "previousVolume": 42096329128.0,
-          "volumeDelta": -2500000000.0,
+          "previousVolume": 39596329128.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -246,7 +246,7 @@
     },
     "سمگا": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 7,
       "items": [
         {
@@ -263,8 +263,8 @@
           "volume": 3229212044.0,
           "percent": 12.916,
           "change": -10000000,
-          "previousVolume": 3280212044.0,
-          "volumeDelta": -51000000.0,
+          "previousVolume": 3229212044.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -281,8 +281,8 @@
           "volume": 521550271.0,
           "percent": 2.086,
           "change": 0,
-          "previousVolume": 569550271.0,
-          "volumeDelta": -48000000.0,
+          "previousVolume": 521550271.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -308,8 +308,8 @@
           "volume": 261533714.0,
           "percent": 1.046,
           "change": 0,
-          "previousVolume": 260900000.0,
-          "volumeDelta": 633714.0,
+          "previousVolume": 261533714.0,
+          "volumeDelta": 0.0,
           "isNew": false
         }
       ],
@@ -317,7 +317,7 @@
     },
     "شپنا": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 15,
       "items": [
         {
@@ -352,8 +352,8 @@
           "volume": 28238137459.0,
           "percent": 4.502,
           "change": 64900000,
-          "previousVolume": 28110237459.0,
-          "volumeDelta": 127900000.0,
+          "previousVolume": 28238137459.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -415,8 +415,8 @@
           "volume": 12970072608.0,
           "percent": 2.067,
           "change": 0,
-          "previousVolume": 13142072608.0,
-          "volumeDelta": -172000000.0,
+          "previousVolume": 12970072608.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -460,7 +460,7 @@
     },
     "فملی": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 19,
       "items": [
         {
@@ -486,8 +486,8 @@
           "volume": 113658153929.0,
           "percent": 7.892,
           "change": 0,
-          "previousVolume": 113411153929.0,
-          "volumeDelta": 247000000.0,
+          "previousVolume": 113658153929.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -630,8 +630,8 @@
           "volume": 14799751435.0,
           "percent": 1.027,
           "change": -6600000,
-          "previousVolume": 14806351435.0,
-          "volumeDelta": -6600000.0,
+          "previousVolume": 14799751435.0,
+          "volumeDelta": 0.0,
           "isNew": false
         }
       ],
@@ -639,7 +639,7 @@
     },
     "کماسه": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 16,
       "items": [
         {
@@ -656,8 +656,8 @@
           "volume": 337392359.0,
           "percent": 5.623,
           "change": -7879000,
-          "previousVolume": 365522479.0,
-          "volumeDelta": -28130120.0,
+          "previousVolume": 337392359.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -791,7 +791,7 @@
     },
     "تاصیکو": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 7,
       "items": [
         {
@@ -835,8 +835,8 @@
           "volume": 1597624674.0,
           "percent": 1.672,
           "change": 10855170,
-          "previousVolume": 1586769504.0,
-          "volumeDelta": 10855170.0,
+          "previousVolume": 1597624674.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -844,8 +844,8 @@
           "volume": 1557648032.0,
           "percent": 1.631,
           "change": 7143000,
-          "previousVolume": 1551194743.0,
-          "volumeDelta": 6453289.0,
+          "previousVolume": 1557648032.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -862,7 +862,7 @@
     },
     "غویتا": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 4,
       "items": [
         {
@@ -906,7 +906,7 @@
     },
     "عیار": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 4,
       "items": [
         {
@@ -914,8 +914,8 @@
           "volume": 507995818.0,
           "percent": 8.617,
           "change": 0,
-          "previousVolume": 506761818.0,
-          "volumeDelta": 1234000.0,
+          "previousVolume": 507995818.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -923,8 +923,8 @@
           "volume": 125528308.0,
           "percent": 2.129,
           "change": -40416,
-          "previousVolume": 125836451.0,
-          "volumeDelta": -308143.0,
+          "previousVolume": 125528308.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -932,8 +932,8 @@
           "volume": 66703798.0,
           "percent": 1.131,
           "change": 0,
-          "previousVolume": 66352683.0,
-          "volumeDelta": 351115.0,
+          "previousVolume": 66703798.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -950,7 +950,7 @@
     },
     "آلومینا": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 5,
       "items": [
         {
@@ -1003,7 +1003,7 @@
     },
     "فجهان": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 5,
       "items": [
         {
@@ -1047,8 +1047,8 @@
           "volume": 8153485254.0,
           "percent": 4.796,
           "change": -19205307,
-          "previousVolume": 8236339448.0,
-          "volumeDelta": -82854194.0,
+          "previousVolume": 8153485254.0,
+          "volumeDelta": 0.0,
           "isNew": false
         }
       ],
@@ -1056,7 +1056,7 @@
     },
     "سیسکو": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 3,
       "items": [
         {
@@ -1082,8 +1082,8 @@
           "volume": 3840398685.0,
           "percent": 3.072,
           "change": -19600000,
-          "previousVolume": 3895898685.0,
-          "volumeDelta": -55500000.0,
+          "previousVolume": 3840398685.0,
+          "volumeDelta": 0.0,
           "isNew": false
         }
       ],
@@ -1091,7 +1091,7 @@
     },
     "تکاردان": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 6,
       "items": [
         {
@@ -1135,8 +1135,8 @@
           "volume": 2555967371.0,
           "percent": 5.111,
           "change": 2002000,
-          "previousVolume": 1514392879.0,
-          "volumeDelta": 1041574492.0,
+          "previousVolume": 2555967371.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1149,16 +1149,11 @@
           "isNew": false
         }
       ],
-      "removedShareholders": [
-        {
-          "name": "شرکت سرمایه گذاری مالی اقتصادی سامان -س .خ -",
-          "previousVolume": 1037400000.0
-        }
-      ]
+      "removedShareholders": []
     },
     "داتام": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 3,
       "items": [
         {
@@ -1175,8 +1170,8 @@
           "volume": 2025720424.0,
           "percent": 16.881,
           "change": 0,
-          "previousVolume": 2034506424.0,
-          "volumeDelta": -8786000.0,
+          "previousVolume": 2025720424.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1184,8 +1179,8 @@
           "volume": 371500000.0,
           "percent": 3.095,
           "change": 0,
-          "previousVolume": 440412277.0,
-          "volumeDelta": -68912277.0,
+          "previousVolume": 371500000.0,
+          "volumeDelta": 0.0,
           "isNew": false
         }
       ],
@@ -1193,7 +1188,7 @@
     },
     "زهلال": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 3,
       "items": [
         {
@@ -1210,8 +1205,8 @@
           "volume": 47089329.0,
           "percent": 9.417,
           "change": -269537,
-          "previousVolume": 46361622.0,
-          "volumeDelta": 727707.0,
+          "previousVolume": 47089329.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1228,7 +1223,7 @@
     },
     "خودران": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 6,
       "items": [
         {
@@ -1236,8 +1231,8 @@
           "volume": 1113567453.0,
           "percent": 55.678,
           "change": -51000000,
-          "previousVolume": 1277467453.0,
-          "volumeDelta": -163900000.0,
+          "previousVolume": 1113567453.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1245,8 +1240,8 @@
           "volume": 89240699.0,
           "percent": 4.462,
           "change": -37163,
-          "previousVolume": 89292703.0,
-          "volumeDelta": -52004.0,
+          "previousVolume": 89240699.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1290,7 +1285,7 @@
     },
     "وسرمایه": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 12,
       "items": [
         {
@@ -1325,8 +1320,8 @@
           "volume": 3166464807.0,
           "percent": 9.047,
           "change": 488287,
-          "previousVolume": 3114008899.0,
-          "volumeDelta": 52455908.0,
+          "previousVolume": 3166464807.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1334,8 +1329,8 @@
           "volume": 2249901672.0,
           "percent": 6.428,
           "change": 13549088,
-          "previousVolume": 2193202592.0,
-          "volumeDelta": 56699080.0,
+          "previousVolume": 2249901672.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1406,7 +1401,7 @@
     },
     "جوانه کوچک": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 14,
       "items": [
         {
@@ -1414,8 +1409,8 @@
           "volume": 271209000.0,
           "percent": 22.6,
           "change": -20000000,
-          "previousVolume": 333209000.0,
-          "volumeDelta": -62000000.0,
+          "previousVolume": 271209000.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1432,18 +1427,18 @@
           "volume": 33016895.0,
           "percent": 2.751,
           "change": 0,
-          "previousVolume": null,
-          "volumeDelta": null,
-          "isNew": true
+          "previousVolume": 33016895.0,
+          "volumeDelta": 0.0,
+          "isNew": false
         },
         {
           "name": "شرکت صندوق پژوهش وفناوری غیردولتی صنعت نفت -س خ -",
           "volume": 22934968.0,
           "percent": 1.911,
           "change": 0,
-          "previousVolume": null,
-          "volumeDelta": null,
-          "isNew": true
+          "previousVolume": 22934968.0,
+          "volumeDelta": 0.0,
+          "isNew": false
         },
         {
           "name": "صندوق سرمایه گذاری بازنشستگی .ت .اندیشه تامین",
@@ -1468,8 +1463,8 @@
           "volume": 21368600.0,
           "percent": 1.78,
           "change": 0,
-          "previousVolume": 22289757.0,
-          "volumeDelta": -921157.0,
+          "previousVolume": 21368600.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1536,16 +1531,11 @@
           "isNew": false
         }
       ],
-      "removedShareholders": [
-        {
-          "name": "BFMصندوق سرمایه گذاری .ا.ب .کشتزارگندم",
-          "previousVolume": 13012609.0
-        }
-      ]
+      "removedShareholders": []
     },
     "سیمکات": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 2,
       "items": [
         {
@@ -1553,8 +1543,8 @@
           "volume": 567779680.0,
           "percent": 69.999,
           "change": 0,
-          "previousVolume": 608335709.0,
-          "volumeDelta": -40556029.0,
+          "previousVolume": 567779680.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1562,16 +1552,16 @@
           "volume": 44088701.0,
           "percent": 5.435,
           "change": 390746,
-          "previousVolume": null,
-          "volumeDelta": null,
-          "isNew": true
+          "previousVolume": 44088701.0,
+          "volumeDelta": 0.0,
+          "isNew": false
         }
       ],
       "removedShareholders": []
     },
     "فپردیس": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 3,
       "items": [
         {
@@ -1597,8 +1587,8 @@
           "volume": 279246111.0,
           "percent": 13.962,
           "change": -800004,
-          "previousVolume": 281686124.0,
-          "volumeDelta": -2440013.0,
+          "previousVolume": 279246111.0,
+          "volumeDelta": 0.0,
           "isNew": false
         }
       ],
@@ -1606,7 +1596,7 @@
     },
     "مایکت": {
       "status": "updated",
-      "snapshotAt": "2026-12-22T13:49:11+00:00",
+      "snapshotAt": "2026-12-23T13:26:00+00:00",
       "count": 11,
       "items": [
         {
@@ -1623,8 +1613,8 @@
           "volume": 81213026.0,
           "percent": 16.242,
           "change": 200000,
-          "previousVolume": 81013026.0,
-          "volumeDelta": 200000.0,
+          "previousVolume": 81213026.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -1632,8 +1622,8 @@
           "volume": 16575215.0,
           "percent": 3.315,
           "change": 198531,
-          "previousVolume": 6457076.0,
-          "volumeDelta": 10118139.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 10475215.0,
           "isNew": false
         },
         {
@@ -1641,8 +1631,8 @@
           "volume": 16286996.0,
           "percent": 3.257,
           "change": 0,
-          "previousVolume": 6457076.0,
-          "volumeDelta": 9829920.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 10186996.0,
           "isNew": false
         },
         {
@@ -1650,8 +1640,8 @@
           "volume": 12727653.0,
           "percent": 2.545,
           "change": 0,
-          "previousVolume": 6457076.0,
-          "volumeDelta": 6270577.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 6627653.0,
           "isNew": false
         },
         {
@@ -1659,8 +1649,8 @@
           "volume": 11882644.0,
           "percent": 2.376,
           "change": 0,
-          "previousVolume": 6457076.0,
-          "volumeDelta": 5425568.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 5782644.0,
           "isNew": false
         },
         {
@@ -1668,8 +1658,8 @@
           "volume": 11035938.0,
           "percent": 2.207,
           "change": 23750,
-          "previousVolume": 6457076.0,
-          "volumeDelta": 4578862.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 4935938.0,
           "isNew": false
         },
         {
@@ -1677,8 +1667,8 @@
           "volume": 10443145.0,
           "percent": 2.088,
           "change": 0,
-          "previousVolume": 6457076.0,
-          "volumeDelta": 3986069.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 4343145.0,
           "isNew": false
         },
         {
@@ -1695,8 +1685,8 @@
           "volume": 6457076.0,
           "percent": 1.291,
           "change": 0,
-          "previousVolume": 6457076.0,
-          "volumeDelta": 0.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 357076.0,
           "isNew": false
         },
         {
@@ -1704,8 +1694,8 @@
           "volume": 6100000.0,
           "percent": 1.22,
           "change": -150000,
-          "previousVolume": 6457076.0,
-          "volumeDelta": -357076.0,
+          "previousVolume": 6100000.0,
+          "volumeDelta": 0.0,
           "isNew": false
         }
       ],
