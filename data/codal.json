@@ -1,7 +1,7 @@
 {
   "source": "BrsApi Codal Announcement API",
   "sourceUrl": "https://api.brsapi.ir/Codal/v2/Announcement.php",
-  "updatedAt": "2026-12-23T13:25:32+00:00",
+  "updatedAt": "2026-12-26T12:19:10+00:00",
   "requestedCount": 35,
   "successfulCount": 21,
   "failedSymbols": [
@@ -25,10 +25,31 @@
   "symbols": {
     "خساپا": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1659229",
+          "l18": "خساپا",
+          "l30": "ایرانی تولید اتومبیل سایپا",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت امدادخودرو سایپا)",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-10-05",
+          "time_send": "10:29:56",
+          "date_publish": "1405-10-05",
+          "time_publish": "10:29:56",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=KL2B3d0mryjdDxYtnDwtlA%3d%3d&rt=5&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=KL2B3d0mryjdDxYtnDwtlA%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/KL2B3d0mryjdDxYtnDwtlA%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=KL2B3d0mryjdDxYtnDwtlA%3d%3d",
+          "symbol": "خساپا",
+          "dateSend": "1405-10-05",
+          "datePublish": "1405-10-05",
+          "dateTitle": "1405-06-31",
+          "companyName": "ایرانی تولید اتومبیل سایپا"
+        },
         {
           "tracing_no": "1658480",
           "l18": "خساپا",
@@ -427,33 +448,12 @@
           "datePublish": "1405-09-10",
           "dateTitle": "1405-12-29",
           "companyName": "ایرانی تولید اتومبیل سایپا"
-        },
-        {
-          "tracing_no": "1649188",
-          "l18": "خساپا",
-          "l30": "ایرانی تولید اتومبیل سایپا",
-          "title": "شفاف سازی در خصوص شایعه، خبر یا گزارش منتشر شده",
-          "code": "ن-21",
-          "date_title": null,
-          "date_send": "1405-09-10",
-          "time_send": "08:57:54",
-          "date_publish": "1405-09-10",
-          "time_publish": "08:57:54",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=SHT04E9P0YrWP1OOObOOOZiNWQCQ%3d%3d&rt=0&let=128&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=SHT04E9P0YrWP1OOObOOOZiNWQCQ%3d%3d&ft=1005&let=128",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=SHT04E9P0YrWP1OOObOOOZiNWQCQ%3d%3d",
-          "symbol": "خساپا",
-          "dateSend": "1405-09-10",
-          "datePublish": "1405-09-10",
-          "dateTitle": null,
-          "companyName": "ایرانی تولید اتومبیل سایپا"
         }
       ]
     },
     "وبملت": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -881,10 +881,31 @@
     },
     "سمگا": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1659607",
+          "l18": "سمگا",
+          "l30": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران",
+          "title": "ضرورت برگزاری کنفرانس اطلاع رسانی",
+          "code": "ف ب-9",
+          "date_title": null,
+          "date_send": "1405-10-05",
+          "time_send": "09:51:24",
+          "date_publish": "1405-10-05",
+          "time_publish": "09:51:24",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=RXOMTmZIsW01tGQQQaQQQqYu8Kww%3d%3d&rt=2&let=150&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=RXOMTmZIsW01tGQQQaQQQqYu8Kww%3d%3d&ft=1005&let=150",
+          "link_excel": null,
+          "link_attachment": null,
+          "symbol": "سمگا",
+          "dateSend": "1405-10-05",
+          "datePublish": "1405-10-05",
+          "dateTitle": null,
+          "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
+        },
         {
           "tracing_no": "1653728",
           "l18": "سمگا",
@@ -1283,33 +1304,12 @@
           "datePublish": "1405-06-15",
           "dateTitle": "1405-12-29",
           "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
-        },
-        {
-          "tracing_no": "1591307",
-          "l18": "سمگا",
-          "l30": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران",
-          "title": "افشای اطلاعات بااهمیت - (عدم حصول نتیجه از برگزاری مزایده - گروه ب) منتهی به سال مالی 1405/12/29",
-          "code": "ن-20",
-          "date_title": "1405-12-29",
-          "date_send": "1405-06-04",
-          "time_send": "17:20:12",
-          "date_publish": "1405-06-04",
-          "time_publish": "17:20:12",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=ZYeNPNxbOOObOOO5XawkwOOObOOOZf0P6A%3d%3d&rt=2&let=11&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=ZYeNPNxbOOObOOO5XawkwOOObOOOZf0P6A%3d%3d&ft=1005&let=11",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=ZYeNPNxbOOObOOO5XawkwOOObOOOZf0P6A%3d%3d",
-          "symbol": "سمگا",
-          "dateSend": "1405-06-04",
-          "datePublish": "1405-06-04",
-          "dateTitle": "1405-12-29",
-          "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
         }
       ]
     },
     "شپنا": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -1737,7 +1737,7 @@
     },
     "فملی": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -2165,7 +2165,7 @@
     },
     "کماسه": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -2593,7 +2593,7 @@
     },
     "تاصیکو": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -3021,7 +3021,7 @@
     },
     "غویتا": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -3449,7 +3449,7 @@
     },
     "عیار": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -3877,7 +3877,7 @@
     },
     "آلومینا": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -4305,7 +4305,7 @@
     },
     "فجهان": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -4733,7 +4733,7 @@
     },
     "سیسکو": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -5161,7 +5161,7 @@
     },
     "تکاردان": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -5589,7 +5589,7 @@
     },
     "داتام": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -6017,7 +6017,7 @@
     },
     "زهلال": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -6445,14 +6445,14 @@
     },
     "خودران": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 0,
       "items": []
     },
     "وسرمایه": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -6880,7 +6880,7 @@
     },
     "جوانه کوچک": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -7308,7 +7308,7 @@
     },
     "سیمکات": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -7736,7 +7736,7 @@
     },
     "فپردیس": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -8164,7 +8164,7 @@
     },
     "مایکت": {
       "status": "updated",
-      "fetchedAt": "2026-12-23T13:25:32+00:00",
+      "fetchedAt": "2026-12-26T12:19:10+00:00",
       "page": 1,
       "count": 20,
       "items": [

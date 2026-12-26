@@ -1,7 +1,7 @@
 {
   "source": "BrsApi TSETMC Shareholder API",
   "sourceUrl": "https://Api.BrsApi.ir/Tsetmc/Shareholder.php",
-  "updatedAt": "2026-12-23T13:26:00+00:00",
+  "updatedAt": "2026-12-26T12:19:39+00:00",
   "requestedCount": 35,
   "successfulCount": 21,
   "failedSymbols": [
@@ -23,7 +23,7 @@
   "symbols": {
     "خساپا": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 8,
       "items": [
         {
@@ -103,7 +103,7 @@
     },
     "وبملت": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 15,
       "items": [
         {
@@ -246,7 +246,7 @@
     },
     "سمگا": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 7,
       "items": [
         {
@@ -317,7 +317,7 @@
     },
     "شپنا": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 15,
       "items": [
         {
@@ -460,7 +460,7 @@
     },
     "فملی": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 19,
       "items": [
         {
@@ -639,7 +639,7 @@
     },
     "کماسه": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 16,
       "items": [
         {
@@ -791,7 +791,7 @@
     },
     "تاصیکو": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 7,
       "items": [
         {
@@ -862,7 +862,7 @@
     },
     "غویتا": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 4,
       "items": [
         {
@@ -906,7 +906,7 @@
     },
     "عیار": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 4,
       "items": [
         {
@@ -950,7 +950,7 @@
     },
     "آلومینا": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 5,
       "items": [
         {
@@ -1003,7 +1003,7 @@
     },
     "فجهان": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 5,
       "items": [
         {
@@ -1056,7 +1056,7 @@
     },
     "سیسکو": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 3,
       "items": [
         {
@@ -1091,7 +1091,7 @@
     },
     "تکاردان": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 6,
       "items": [
         {
@@ -1153,7 +1153,7 @@
     },
     "داتام": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 3,
       "items": [
         {
@@ -1188,7 +1188,7 @@
     },
     "زهلال": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 3,
       "items": [
         {
@@ -1223,7 +1223,7 @@
     },
     "خودران": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 6,
       "items": [
         {
@@ -1285,7 +1285,7 @@
     },
     "وسرمایه": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 12,
       "items": [
         {
@@ -1401,7 +1401,7 @@
     },
     "جوانه کوچک": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 14,
       "items": [
         {
@@ -1535,7 +1535,7 @@
     },
     "سیمکات": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 2,
       "items": [
         {
@@ -1561,7 +1561,7 @@
     },
     "فپردیس": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 3,
       "items": [
         {
@@ -1596,7 +1596,7 @@
     },
     "مایکت": {
       "status": "updated",
-      "snapshotAt": "2026-12-23T13:26:00+00:00",
+      "snapshotAt": "2026-12-26T12:19:39+00:00",
       "count": 11,
       "items": [
         {
