@@ -1,0 +1,13 @@
+{
+  "task_id": "AGE-YYYYMMDD-001",
+  "title": "",
+  "symbol": "",
+  "status": "queued",
+  "owner": "orchestrator",
+  "created_at": null,
+  "inputs": [],
+  "assignees": [],
+  "done_when": [],
+  "outputs": [],
+  "notes": ""
+}
