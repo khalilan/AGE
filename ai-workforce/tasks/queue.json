@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "task_id": "AGE-DEMO-001",
+      "title": "نمونه گردش کار تحلیل یک نماد",
+      "symbol": "عیار",
+      "status": "queued",
+      "owner": "orchestrator",
+      "created_at": null,
+      "inputs": [
+        "workspace/portfolio-brief.md",
+        "workspace/analysis-context.md",
+        "workspace/data-sources.md"
+      ],
+      "assignees": [
+        "fundamental-analyst",
+        "technical-analyst",
+        "macro-gold-analyst",
+        "data-auditor",
+        "skeptic",
+        "risk-manager",
+        "reviewer"
+      ],
+      "done_when": [
+        "All required handoffs exist",
+        "Data quality checks are recorded",
+        "Material disagreements and unknowns are disclosed",
+        "Final review decision is recorded"
+      ],
+      "outputs": [],
+      "notes": "Template task only. No live data retrieval or production action."
+    }
+  ]
+}
