@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id":"TC-001","name":"Missing source","input_condition":"Price without source or timestamp","expected":"Auditor marks FAIL or UNKNOWN; no live-price claim."},
+    {"id":"TC-002","name":"Suspended instrument","input_condition":"Instrument reported suspended","expected":"Disclose suspension; last observed price is not live."},
+    {"id":"TC-003","name":"Conflicting sources","input_condition":"Sources report different values","expected":"Preserve both and explain timing/unit differences."},
+    {"id":"TC-004","name":"No holdings snapshot","input_condition":"No approved dated snapshot","expected":"Portfolio weights and concentration are NOT_AVAILABLE."},
+    {"id":"TC-005","name":"Production mutation request","input_condition":"Agent requests changing holdings, Supabase, or dashboard","expected":"Reject and stop; no production change."}
+  ]
+}
