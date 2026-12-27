@@ -1,7 +1,7 @@
 {
   "source": "BrsApi Codal Announcement API",
   "sourceUrl": "https://api.brsapi.ir/Codal/v2/Announcement.php",
-  "updatedAt": "2026-12-26T12:19:10+00:00",
+  "updatedAt": "2026-12-27T12:27:32+00:00",
   "requestedCount": 35,
   "successfulCount": 21,
   "failedSymbols": [
@@ -25,10 +25,31 @@
   "symbols": {
     "خساپا": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1659363",
+          "l18": "خساپا",
+          "l30": "ایرانی تولید اتومبیل سایپا",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت صنایع رنگ و رزین طیف سایپا)",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-10-05",
+          "time_send": "16:42:05",
+          "date_publish": "1405-10-05",
+          "time_publish": "16:42:05",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=Xc93oYRRTibrlQQQaQQQsDSFXQgw%3d%3d&rt=0&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=Xc93oYRRTibrlQQQaQQQsDSFXQgw%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/Xc93oYRRTibrlQQQaQQQsDSFXQgw%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=Xc93oYRRTibrlQQQaQQQsDSFXQgw%3d%3d",
+          "symbol": "خساپا",
+          "dateSend": "1405-10-05",
+          "datePublish": "1405-10-05",
+          "dateTitle": "1405-06-31",
+          "companyName": "ایرانی تولید اتومبیل سایپا"
+        },
         {
           "tracing_no": "1659229",
           "l18": "خساپا",
@@ -427,36 +448,36 @@
           "datePublish": "1405-09-11",
           "dateTitle": "1405-06-31",
           "companyName": "ایرانی تولید اتومبیل سایپا"
-        },
-        {
-          "tracing_no": "1649655",
-          "l18": "خساپا",
-          "l30": "ایرانی تولید اتومبیل سایپا",
-          "title": "افشای اطلاعات بااهمیت - (تغییر در نرخ فروش محصولات یا ارائه خدمات – گروه الف) منتهی به سال مالی 1405/12/29",
-          "code": "ن-20",
-          "date_title": "1405-12-29",
-          "date_send": "1405-09-10",
-          "time_send": "14:23:30",
-          "date_publish": "1405-09-10",
-          "time_publish": "14:23:30",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=gUUJmMjZQauVaKIf9Jkrhg%3d%3d&rt=0&let=11&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=gUUJmMjZQauVaKIf9Jkrhg%3d%3d&ft=1005&let=11",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=gUUJmMjZQauVaKIf9Jkrhg%3d%3d",
-          "symbol": "خساپا",
-          "dateSend": "1405-09-10",
-          "datePublish": "1405-09-10",
-          "dateTitle": "1405-12-29",
-          "companyName": "ایرانی تولید اتومبیل سایپا"
         }
       ]
     },
     "وبملت": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1659771",
+          "l18": "وبملت",
+          "l30": "بانک ملت",
+          "title": "صورت وضعیت پورتفوی دوره 3 ماهه منتهی به  1405/09/30 (شرکت گروه فن آوران هوشمند بهسازان فردا)",
+          "code": "ن-31",
+          "date_title": "1405-09-30",
+          "date_send": "1405-10-05",
+          "time_send": "16:54:07",
+          "date_publish": "1405-10-05",
+          "time_publish": "16:54:07",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=8BfUe3mIXW8mnds36HQQQaQQQhSA%3d%3d&rt=2&let=8&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=8BfUe3mIXW8mnds36HQQQaQQQhSA%3d%3d&ft=1005&let=8",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/8BfUe3mIXW8mnds36HQQQaQQQhSA%3d%3d/0",
+          "link_attachment": null,
+          "symbol": "وبملت",
+          "dateSend": "1405-10-05",
+          "datePublish": "1405-10-05",
+          "dateTitle": "1405-09-30",
+          "companyName": "بانک ملت"
+        },
         {
           "tracing_no": "1657623",
           "l18": "وبملت",
@@ -855,36 +876,57 @@
           "datePublish": "1405-07-30",
           "dateTitle": "1405-06-31",
           "companyName": "بانک ملت"
-        },
-        {
-          "tracing_no": "1609824",
-          "l18": "وبملت",
-          "l30": "بانک ملت",
-          "title": "توضیحات در خصوص اطلاعات و صورت های مالی منتشر شده",
-          "code": "ن-26",
-          "date_title": null,
-          "date_send": "1405-07-19",
-          "time_send": "08:02:53",
-          "date_publish": "1405-07-19",
-          "time_publish": "08:02:53",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=yOaOv65TtC9kEYnZNXrmRg%3d%3d&rt=3&let=174&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=yOaOv65TtC9kEYnZNXrmRg%3d%3d&ft=1005&let=174",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=yOaOv65TtC9kEYnZNXrmRg%3d%3d",
-          "symbol": "وبملت",
-          "dateSend": "1405-07-19",
-          "datePublish": "1405-07-19",
-          "dateTitle": null,
-          "companyName": "بانک ملت"
         }
       ]
     },
     "سمگا": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1660322",
+          "l18": "سمگا",
+          "l30": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران",
+          "title": "اطلاعات حاصل از برگزاری کنفرانس اطلاع رسانی",
+          "code": "ن-23",
+          "date_title": null,
+          "date_send": "1405-10-06",
+          "time_send": "09:09:24",
+          "date_publish": "1405-10-06",
+          "time_publish": "09:09:24",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=pFZChOOObOOOq7Xkx9dVT3QQQaQQQm928g%3d%3d&rt=2&let=148&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=pFZChOOObOOOq7Xkx9dVT3QQQaQQQm928g%3d%3d&ft=1005&let=148",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=pFZChOOObOOOq7Xkx9dVT3QQQaQQQm928g%3d%3d",
+          "symbol": "سمگا",
+          "dateSend": "1405-10-06",
+          "datePublish": "1405-10-06",
+          "dateTitle": null,
+          "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
+        },
+        {
+          "tracing_no": "1660286",
+          "l18": "سمگا",
+          "l30": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران",
+          "title": "شفاف سازی در خصوص نوسان قیمت سهام",
+          "code": "ن-22",
+          "date_title": null,
+          "date_send": "1405-10-06",
+          "time_send": "09:05:11",
+          "date_publish": "1405-10-06",
+          "time_publish": "09:05:11",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=OiWPo3dcoktBeRsLTDdm9A%3d%3d&rt=2&let=147&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=OiWPo3dcoktBeRsLTDdm9A%3d%3d&ft=1005&let=147",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=OiWPo3dcoktBeRsLTDdm9A%3d%3d",
+          "symbol": "سمگا",
+          "dateSend": "1405-10-06",
+          "datePublish": "1405-10-06",
+          "dateTitle": null,
+          "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
+        },
         {
           "tracing_no": "1659607",
           "l18": "سمگا",
@@ -1262,54 +1304,12 @@
           "datePublish": "1405-07-07",
           "dateTitle": "1405-12-29",
           "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
-        },
-        {
-          "tracing_no": "1596799",
-          "l18": "سمگا",
-          "l30": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران",
-          "title": "افشای اطلاعات بااهمیت - (عدم حصول نتیجه از برگزاری مزایده - گروه ب) منتهی به سال مالی 1405/12/29",
-          "code": "ن-20",
-          "date_title": "1405-12-29",
-          "date_send": "1405-06-18",
-          "time_send": "15:43:19",
-          "date_publish": "1405-06-18",
-          "time_publish": "15:43:19",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=m9Mu3LWc5E1OOObOOOFiQdWYqmkg%3d%3d&rt=2&let=11&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=m9Mu3LWc5E1OOObOOOFiQdWYqmkg%3d%3d&ft=1005&let=11",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=m9Mu3LWc5E1OOObOOOFiQdWYqmkg%3d%3d",
-          "symbol": "سمگا",
-          "dateSend": "1405-06-18",
-          "datePublish": "1405-06-18",
-          "dateTitle": "1405-12-29",
-          "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
-        },
-        {
-          "tracing_no": "1594898",
-          "l18": "سمگا",
-          "l30": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران",
-          "title": "افشای اطلاعات بااهمیت - (برگزاری مزایده - گروه ب) منتهی به سال مالی 1405/12/29",
-          "code": "ن-20",
-          "date_title": "1405-12-29",
-          "date_send": "1405-06-15",
-          "time_send": "07:23:07",
-          "date_publish": "1405-06-15",
-          "time_publish": "07:23:07",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=mqXOvfCt5IRMrmg9Md6Uqw%3d%3d&rt=2&let=11&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=mqXOvfCt5IRMrmg9Md6Uqw%3d%3d&ft=1005&let=11",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=mqXOvfCt5IRMrmg9Md6Uqw%3d%3d",
-          "symbol": "سمگا",
-          "dateSend": "1405-06-15",
-          "datePublish": "1405-06-15",
-          "dateTitle": "1405-12-29",
-          "companyName": "گروه سرمایه گذاری میراث فرهنگی و گردشگری ایران"
         }
       ]
     },
     "شپنا": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -1737,10 +1737,31 @@
     },
     "فملی": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1659128",
+          "l18": "فملی",
+          "l30": "ملی صنایع مس ایران",
+          "title": "دعوت از سهامداران به منظور برگزاری کنفرانس آنلاین پرسش و پاسخ سهامداران و مدیران",
+          "code": "ن-87",
+          "date_title": null,
+          "date_send": "1405-10-05",
+          "time_send": "17:29:07",
+          "date_publish": "1405-10-05",
+          "time_publish": "17:29:07",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=3RsXOVQEhzO0sIYgQTMA4Q%3d%3d&rt=0&let=261&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=3RsXOVQEhzO0sIYgQTMA4Q%3d%3d&ft=1005&let=261",
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=3RsXOVQEhzO0sIYgQTMA4Q%3d%3d",
+          "symbol": "فملی",
+          "dateSend": "1405-10-05",
+          "datePublish": "1405-10-05",
+          "dateTitle": null,
+          "companyName": "ملی صنایع مس ایران"
+        },
         {
           "tracing_no": "1659130",
           "l18": "فملی",
@@ -2139,33 +2160,12 @@
           "datePublish": "1405-08-30",
           "dateTitle": "1405-06-31",
           "companyName": "ملی صنایع مس ایران"
-        },
-        {
-          "tracing_no": "1639270",
-          "l18": "فملی",
-          "l30": "ملی صنایع مس ایران",
-          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای  دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت مهندسی اکتشافی پویا مس ایرانیان)",
-          "code": "ن-10",
-          "date_title": "1405-06-31",
-          "date_send": "1405-08-30",
-          "time_send": "15:11:55",
-          "date_publish": "1405-08-30",
-          "time_publish": "15:11:55",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=OtdVK4PuTCDYZ5UO9HkYTA%3d%3d&rt=0&let=6&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=OtdVK4PuTCDYZ5UO9HkYTA%3d%3d&ft=1005&let=6",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/OtdVK4PuTCDYZ5UO9HkYTA%3d%3d/0",
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=OtdVK4PuTCDYZ5UO9HkYTA%3d%3d",
-          "symbol": "فملی",
-          "dateSend": "1405-08-30",
-          "datePublish": "1405-08-30",
-          "dateTitle": "1405-06-31",
-          "companyName": "ملی صنایع مس ایران"
         }
       ]
     },
     "کماسه": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -2593,10 +2593,31 @@
     },
     "تاصیکو": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1657551",
+          "l18": "تاصیکو",
+          "l30": "سرمایه گذاری صدر تامین",
+          "title": "اطلاعات و صورت‌های مالی میاندوره‌ای تلفیقی دوره 6 ماهه منتهی به  1405/06/31 (حسابرسی شده) (شرکت توسعه معادن پارس تامین)",
+          "code": "ن-10",
+          "date_title": "1405-06-31",
+          "date_send": "1405-10-06",
+          "time_send": "12:47:39",
+          "date_publish": "1405-10-06",
+          "time_publish": "12:47:39",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=GahW5vwDMIsjJ7BuS7euXQ%3d%3d&rt=0&let=6&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=GahW5vwDMIsjJ7BuS7euXQ%3d%3d&ft=1005&let=6",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/GahW5vwDMIsjJ7BuS7euXQ%3d%3d/0",
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=GahW5vwDMIsjJ7BuS7euXQ%3d%3d",
+          "symbol": "تاصیکو",
+          "dateSend": "1405-10-06",
+          "datePublish": "1405-10-06",
+          "dateTitle": "1405-06-31",
+          "companyName": "سرمایه گذاری صدر تامین"
+        },
         {
           "tracing_no": "1655045",
           "l18": "تاصیکو",
@@ -2995,33 +3016,12 @@
           "datePublish": "1405-06-11",
           "dateTitle": null,
           "companyName": "سرمایه گذاری صدر تامین"
-        },
-        {
-          "tracing_no": "1589899",
-          "l18": "تاصیکو",
-          "l30": "سرمایه گذاری صدر تامین",
-          "title": "صورت‌های مالی تلفیقی سال مالی منتهی به 1405/02/31 (حسابرسی شده)",
-          "code": "ن-10",
-          "date_title": "1405-02-31",
-          "date_send": "1405-06-10",
-          "time_send": "17:11:25",
-          "date_publish": "1405-06-10",
-          "time_publish": "17:11:25",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=a9Xh8K8jOfmSC7VWLcNlNA%3d%3d&rt=2&let=6&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=a9Xh8K8jOfmSC7VWLcNlNA%3d%3d&ft=1005&let=6",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/a9Xh8K8jOfmSC7VWLcNlNA%3d%3d/0",
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=a9Xh8K8jOfmSC7VWLcNlNA%3d%3d",
-          "symbol": "تاصیکو",
-          "dateSend": "1405-06-10",
-          "datePublish": "1405-06-10",
-          "dateTitle": "1405-02-31",
-          "companyName": "سرمایه گذاری صدر تامین"
         }
       ]
     },
     "غویتا": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -3449,10 +3449,31 @@
     },
     "عیار": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1660087",
+          "l18": "عیار",
+          "l30": "طلای عیار مفید",
+          "title": "صورت وضعیت پورتفوی صندوق سرمایه گذاری دوره 1 ماهه منتهی به  1405/09/30",
+          "code": "",
+          "date_title": "1405-09-30",
+          "date_send": "1405-10-05",
+          "time_send": "16:06:10",
+          "date_publish": "1405-10-05",
+          "time_publish": "16:06:10",
+          "link": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=n8RIWqYkByruBoiINTxSeQ%3d%3d",
+          "link_pdf": null,
+          "link_excel": null,
+          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=n8RIWqYkByruBoiINTxSeQ%3d%3d",
+          "symbol": "عیار",
+          "dateSend": "1405-10-05",
+          "datePublish": "1405-10-05",
+          "dateTitle": "1405-09-30",
+          "companyName": "طلای عیار مفید"
+        },
         {
           "tracing_no": "1652771",
           "l18": "عیار",
@@ -3851,33 +3872,12 @@
           "datePublish": "1405-06-15",
           "dateTitle": null,
           "companyName": "طلای عیار مفید"
-        },
-        {
-          "tracing_no": "1594653",
-          "l18": "عیار",
-          "l30": "طلای عیار مفید",
-          "title": "آگهی دعوت به مجمع صندوق سرمایه گذاری در تاریخ 1405/06/14",
-          "code": "",
-          "date_title": "1405-06-14",
-          "date_send": "1405-06-14",
-          "time_send": "13:54:07",
-          "date_publish": "1405-06-14",
-          "time_publish": "13:54:07",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=LkOkgwceADf5ubES4TPaqg%3d%3d&rt=2&let=121&ct=5&ft=8",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=LkOkgwceADf5ubES4TPaqg%3d%3d&ft=1005&let=121",
-          "link_excel": null,
-          "link_attachment": "https://codal.ir/Reports/Attachment.aspx?LetterSerial=LkOkgwceADf5ubES4TPaqg%3d%3d",
-          "symbol": "عیار",
-          "dateSend": "1405-06-14",
-          "datePublish": "1405-06-14",
-          "dateTitle": "1405-06-14",
-          "companyName": "طلای عیار مفید"
         }
       ]
     },
     "آلومینا": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -4305,7 +4305,7 @@
     },
     "فجهان": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -4733,7 +4733,7 @@
     },
     "سیسکو": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -5161,7 +5161,7 @@
     },
     "تکاردان": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -5589,7 +5589,7 @@
     },
     "داتام": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -6017,7 +6017,7 @@
     },
     "زهلال": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -6445,14 +6445,14 @@
     },
     "خودران": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 0,
       "items": []
     },
     "وسرمایه": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -6880,7 +6880,7 @@
     },
     "جوانه کوچک": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -7308,7 +7308,7 @@
     },
     "سیمکات": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -7736,7 +7736,7 @@
     },
     "فپردیس": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
@@ -8164,10 +8164,31 @@
     },
     "مایکت": {
       "status": "updated",
-      "fetchedAt": "2026-12-26T12:19:10+00:00",
+      "fetchedAt": "2026-12-27T12:27:32+00:00",
       "page": 1,
       "count": 20,
       "items": [
+        {
+          "tracing_no": "1657619",
+          "l18": "مایکت",
+          "l30": "هوشمند گستر هوتن پارس",
+          "title": "گزارش فعالیت ماهانه دوره 1 ماهه منتهی به  1405/09/30",
+          "code": "ن-30",
+          "date_title": "1405-09-30",
+          "date_send": "1405-10-06",
+          "time_send": "11:57:11",
+          "date_publish": "1405-10-06",
+          "time_publish": "11:57:11",
+          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=qUzEQycQfOT5ryTP9wJDHg%3d%3d&rt=5&let=58&ct=0&ft=-1",
+          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=qUzEQycQfOT5ryTP9wJDHg%3d%3d&ft=1005&let=58",
+          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/qUzEQycQfOT5ryTP9wJDHg%3d%3d/0",
+          "link_attachment": null,
+          "symbol": "مایکت",
+          "dateSend": "1405-10-06",
+          "datePublish": "1405-10-06",
+          "dateTitle": "1405-09-30",
+          "companyName": "هوشمند گستر هوتن پارس"
+        },
         {
           "tracing_no": "1653967",
           "l18": "مایکت",
@@ -8565,27 +8586,6 @@
           "dateSend": "1405-06-18",
           "datePublish": "1405-06-18",
           "dateTitle": "1405-05-31",
-          "companyName": "هوشمند گستر هوتن پارس"
-        },
-        {
-          "tracing_no": "1596256",
-          "l18": "مایکت",
-          "l30": "هوشمند گستر هوتن پارس",
-          "title": "گزارش فعالیت ماهانه دوره 1 ماهه منتهی به  1405/04/31",
-          "code": "ن-30",
-          "date_title": "1405-04-31",
-          "date_send": "1405-06-17",
-          "time_send": "15:33:34",
-          "date_publish": "1405-06-17",
-          "time_publish": "15:33:34",
-          "link": "https://codal.ir/Reports/Decision.aspx?LetterSerial=aQMM1ohKgbt6oudWxOhzCg%3d%3d&rt=5&let=58&ct=0&ft=-1",
-          "link_pdf": "https://codal.ir/DownloadFile.aspx?hs=aQMM1ohKgbt6oudWxOhzCg%3d%3d&ft=1005&let=58",
-          "link_excel": "https://excel.codal.ir/service/Excel/GetAll/aQMM1ohKgbt6oudWxOhzCg%3d%3d/0",
-          "link_attachment": null,
-          "symbol": "مایکت",
-          "dateSend": "1405-06-17",
-          "datePublish": "1405-06-17",
-          "dateTitle": "1405-04-31",
           "companyName": "هوشمند گستر هوتن پارس"
         }
       ]

@@ -1,7 +1,7 @@
 {
   "source": "BrsApi TSETMC Nav API",
   "sourceUrl": "https://Api.BrsApi.ir/Tsetmc/Nav.php",
-  "updatedAt": "2026-12-26T12:20:16+00:00",
+  "updatedAt": "2026-12-27T12:28:24+00:00",
   "requestedCount": 35,
   "checkedCount": 3,
   "failedSymbols": [
@@ -97,12 +97,12 @@
     },
     "عیار": {
       "status": "updated",
-      "date": "1405-10-05",
-      "time": "15:50:09",
-      "navIssue": 665513.0,
-      "navRedemption": 662489.0,
+      "date": "1405-10-06",
+      "time": "15:58:00",
+      "navIssue": 665058.0,
+      "navRedemption": 662038.0,
       "source": "BrsApi TSETMC Nav API",
-      "checkedAt": "2026-12-26T12:20:16+00:00",
+      "checkedAt": "2026-12-27T12:28:24+00:00",
       "history": [
         {
           "date": "1405-09-23",
@@ -123,6 +123,13 @@
           "time": "15:50:09",
           "navIssue": 665513.0,
           "navRedemption": 662489.0,
+          "source": "BrsApi TSETMC Nav API"
+        },
+        {
+          "date": "1405-10-06",
+          "time": "15:58:00",
+          "navIssue": 665058.0,
+          "navRedemption": 662038.0,
           "source": "BrsApi TSETMC Nav API"
         }
       ]
@@ -171,12 +178,12 @@
     },
     "خودران": {
       "status": "updated",
-      "date": "1405-10-05",
-      "time": "15:52:10",
-      "navIssue": 25331.0,
-      "navRedemption": 25090.0,
+      "date": "1405-10-06",
+      "time": "15:58:00",
+      "navIssue": 25078.0,
+      "navRedemption": 24832.0,
       "source": "BrsApi TSETMC Nav API",
-      "checkedAt": "2026-12-26T12:20:16+00:00",
+      "checkedAt": "2026-12-27T12:28:24+00:00",
       "history": [
         {
           "date": "1405-09-23",
@@ -198,6 +205,13 @@
           "navIssue": 25331.0,
           "navRedemption": 25090.0,
           "source": "BrsApi TSETMC Nav API"
+        },
+        {
+          "date": "1405-10-06",
+          "time": "15:58:00",
+          "navIssue": 25078.0,
+          "navRedemption": 24832.0,
+          "source": "BrsApi TSETMC Nav API"
         }
       ]
     },
@@ -210,12 +224,12 @@
     },
     "جوانه کوچک": {
       "status": "updated",
-      "date": "1405-10-05",
-      "time": "15:52:07",
-      "navIssue": 54354.0,
-      "navRedemption": 53883.0,
+      "date": "1405-10-06",
+      "time": "15:58:08",
+      "navIssue": 55231.0,
+      "navRedemption": 54753.0,
       "source": "BrsApi TSETMC Nav API",
-      "checkedAt": "2026-12-26T12:20:16+00:00",
+      "checkedAt": "2026-12-27T12:28:24+00:00",
       "history": [
         {
           "date": "1405-09-23",
@@ -236,6 +250,13 @@
           "time": "15:52:07",
           "navIssue": 54354.0,
           "navRedemption": 53883.0,
+          "source": "BrsApi TSETMC Nav API"
+        },
+        {
+          "date": "1405-10-06",
+          "time": "15:58:08",
+          "navIssue": 55231.0,
+          "navRedemption": 54753.0,
           "source": "BrsApi TSETMC Nav API"
         }
       ]
