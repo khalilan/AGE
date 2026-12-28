@@ -1,7 +1,7 @@
 {
   "source": "BrsApi TSETMC Shareholder API",
   "sourceUrl": "https://Api.BrsApi.ir/Tsetmc/Shareholder.php",
-  "updatedAt": "2026-12-27T12:27:58+00:00",
+  "updatedAt": "2026-12-28T14:45:10+00:00",
   "requestedCount": 35,
   "successfulCount": 21,
   "failedSymbols": [
@@ -23,7 +23,7 @@
   "symbols": {
     "خساپا": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 8,
       "items": [
         {
@@ -75,9 +75,9 @@
           "name": "شرکت کرمان موتور-سهامی خاص -",
           "volume": 83276425025.0,
           "percent": 5.136,
-          "change": -2443571946,
-          "previousVolume": 85719996971.0,
-          "volumeDelta": -2443571946.0,
+          "change": 0,
+          "previousVolume": 83276425025.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -103,7 +103,7 @@
     },
     "وبملت": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 15,
       "items": [
         {
@@ -246,7 +246,7 @@
     },
     "سمگا": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 7,
       "items": [
         {
@@ -260,10 +260,10 @@
         },
         {
           "name": "IFMصندوق .س .ا.بازارگردانی گروه گردشگری ایران",
-          "volume": 3219212044.0,
-          "percent": 12.876,
+          "volume": 3209212044.0,
+          "percent": 12.836,
           "change": -10000000,
-          "previousVolume": 3229212044.0,
+          "previousVolume": 3219212044.0,
           "volumeDelta": -10000000.0,
           "isNew": false
         },
@@ -317,7 +317,7 @@
     },
     "شپنا": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 15,
       "items": [
         {
@@ -412,11 +412,11 @@
         },
         {
           "name": "صندوق سرمایه گذاری پالایشی یکم",
-          "volume": 12970072608.0,
-          "percent": 2.067,
-          "change": 0,
+          "volume": 12979949608.0,
+          "percent": 2.069,
+          "change": 9877000,
           "previousVolume": 12970072608.0,
-          "volumeDelta": 0.0,
+          "volumeDelta": 9877000.0,
           "isNew": false
         },
         {
@@ -460,7 +460,7 @@
     },
     "فملی": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 19,
       "items": [
         {
@@ -627,11 +627,11 @@
         },
         {
           "name": "شرکت سرمایه گذاری آتیه صبا-سهامی خاص -",
-          "volume": 14793251435.0,
-          "percent": 1.027,
-          "change": -6500000,
-          "previousVolume": 14799751435.0,
-          "volumeDelta": -6500000.0,
+          "volume": 14787251435.0,
+          "percent": 1.026,
+          "change": -6000000,
+          "previousVolume": 14793251435.0,
+          "volumeDelta": -6000000.0,
           "isNew": false
         }
       ],
@@ -639,25 +639,25 @@
     },
     "کماسه": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 16,
       "items": [
         {
           "name": "شرکت تجارت الکترونیک هوشمندرهام -س .خ -",
-          "volume": 462352590.0,
-          "percent": 7.705,
-          "change": 0,
+          "volume": 466566502.0,
+          "percent": 7.776,
+          "change": 4213912,
           "previousVolume": 462352590.0,
-          "volumeDelta": 0.0,
+          "volumeDelta": 4213912.0,
           "isNew": false
         },
         {
           "name": "BFMصندوق .س .ا.ب .الگوریتمی امیدفارابی",
-          "volume": 337054621.0,
-          "percent": 5.617,
-          "change": -337738,
-          "previousVolume": 337392359.0,
-          "volumeDelta": -337738.0,
+          "volume": 332973879.0,
+          "percent": 5.549,
+          "change": -4080742,
+          "previousVolume": 337054621.0,
+          "volumeDelta": -4080742.0,
           "isNew": false
         },
         {
@@ -671,11 +671,11 @@
         },
         {
           "name": "شخص حقیقی",
-          "volume": 150650000.0,
-          "percent": 2.51,
-          "change": 650000,
+          "volume": 153500000.0,
+          "percent": 2.558,
+          "change": 2850000,
           "previousVolume": 62812552.0,
-          "volumeDelta": 87837448.0,
+          "volumeDelta": 90687448.0,
           "isNew": false
         },
         {
@@ -791,7 +791,7 @@
     },
     "تاصیکو": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 7,
       "items": [
         {
@@ -832,11 +832,11 @@
         },
         {
           "name": "صندوق سرمایه گذاری سهامی اهرمی موج فیروز",
-          "volume": 1619284674.0,
-          "percent": 1.695,
-          "change": 21660000,
-          "previousVolume": 1597624674.0,
-          "volumeDelta": 21660000.0,
+          "volume": 1620284674.0,
+          "percent": 1.696,
+          "change": 1000000,
+          "previousVolume": 1619284674.0,
+          "volumeDelta": 1000000.0,
           "isNew": false
         },
         {
@@ -862,7 +862,7 @@
     },
     "غویتا": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 4,
       "items": [
         {
@@ -906,34 +906,34 @@
     },
     "عیار": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 4,
       "items": [
         {
           "name": "ETFکدرزروصندوقهای سرمایه گذاری قابل معامله",
           "volume": 510559818.0,
           "percent": 8.66,
-          "change": 2564000,
-          "previousVolume": 507995818.0,
-          "volumeDelta": 2564000.0,
+          "change": 0,
+          "previousVolume": 510559818.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
           "name": "شرکت بیمه ما-سهامی عام -",
-          "volume": 125418390.0,
-          "percent": 2.127,
-          "change": -109918,
-          "previousVolume": 125528308.0,
-          "volumeDelta": -109918.0,
+          "volume": 125317659.0,
+          "percent": 2.125,
+          "change": -100731,
+          "previousVolume": 125418390.0,
+          "volumeDelta": -100731.0,
           "isNew": false
         },
         {
           "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی مفید",
           "volume": 66721102.0,
           "percent": 1.131,
-          "change": 17304,
-          "previousVolume": 66703798.0,
-          "volumeDelta": 17304.0,
+          "change": 0,
+          "previousVolume": 66721102.0,
+          "volumeDelta": 0.0,
           "isNew": false
         },
         {
@@ -950,7 +950,7 @@
     },
     "آلومینا": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 5,
       "items": [
         {
@@ -1003,7 +1003,7 @@
     },
     "فجهان": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 5,
       "items": [
         {
@@ -1044,11 +1044,11 @@
         },
         {
           "name": "BFMصندوق سرمایه گذاری .ا.ب .امیدایرانیان",
-          "volume": 8134279947.0,
-          "percent": 4.784,
-          "change": -19205307,
-          "previousVolume": 8153485254.0,
-          "volumeDelta": -19205307.0,
+          "volume": 8115304102.0,
+          "percent": 4.773,
+          "change": -18975845,
+          "previousVolume": 8134279947.0,
+          "volumeDelta": -18975845.0,
           "isNew": false
         }
       ],
@@ -1056,7 +1056,7 @@
     },
     "سیسکو": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 3,
       "items": [
         {
@@ -1079,11 +1079,11 @@
         },
         {
           "name": "BFMصندوق .س .ا.ب .اندیشه زرین پاسارگاد",
-          "volume": 3820398685.0,
-          "percent": 3.056,
-          "change": -20000000,
-          "previousVolume": 3840398685.0,
-          "volumeDelta": -20000000.0,
+          "volume": 3821392159.0,
+          "percent": 3.057,
+          "change": 993474,
+          "previousVolume": 3820398685.0,
+          "volumeDelta": 993474.0,
           "isNew": false
         }
       ],
@@ -1091,8 +1091,8 @@
     },
     "تکاردان": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
-      "count": 6,
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
+      "count": 7,
       "items": [
         {
           "name": "بانک تجارت",
@@ -1132,11 +1132,11 @@
         },
         {
           "name": "BFMصندوق س .اختصاصی بازارگردانی پاداش .پ .پ",
-          "volume": 2555702569.0,
-          "percent": 5.111,
-          "change": -264802,
-          "previousVolume": 2555967371.0,
-          "volumeDelta": -264802.0,
+          "volume": 2554867036.0,
+          "percent": 5.109,
+          "change": -835533,
+          "previousVolume": 2555702569.0,
+          "volumeDelta": -835533.0,
           "isNew": false
         },
         {
@@ -1147,13 +1147,22 @@
           "previousVolume": 956785936.0,
           "volumeDelta": 0.0,
           "isNew": false
+        },
+        {
+          "name": "شرکت اعتبارسنجی حافظ سامان ایرانیان -سهامی خاص",
+          "volume": 783455108.0,
+          "percent": 1.566,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
         }
       ],
       "removedShareholders": []
     },
     "داتام": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 3,
       "items": [
         {
@@ -1188,7 +1197,7 @@
     },
     "زهلال": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 3,
       "items": [
         {
@@ -1202,11 +1211,11 @@
         },
         {
           "name": "BFMصندوق سرمایه گذاری .ا.ب .آتیه باران",
-          "volume": 46648803.0,
-          "percent": 9.329,
-          "change": -440526,
-          "previousVolume": 47089329.0,
-          "volumeDelta": -440526.0,
+          "volume": 46494712.0,
+          "percent": 9.298,
+          "change": -154091,
+          "previousVolume": 46648803.0,
+          "volumeDelta": -154091.0,
           "isNew": false
         },
         {
@@ -1223,25 +1232,25 @@
     },
     "خودران": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 6,
       "items": [
         {
           "name": "ETFکدرزروصندوقهای سرمایه گذاری قابل معامله",
-          "volume": 1103967453.0,
-          "percent": 55.198,
-          "change": -9600000,
-          "previousVolume": 1113567453.0,
-          "volumeDelta": -9600000.0,
+          "volume": 1105967453.0,
+          "percent": 55.298,
+          "change": 2000000,
+          "previousVolume": 1103967453.0,
+          "volumeDelta": 2000000.0,
           "isNew": false
         },
         {
           "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی مفید",
-          "volume": 104670059.0,
-          "percent": 5.233,
-          "change": 15429360,
-          "previousVolume": 89240699.0,
-          "volumeDelta": 15429360.0,
+          "volume": 116403168.0,
+          "percent": 5.82,
+          "change": 11733109,
+          "previousVolume": 104670059.0,
+          "volumeDelta": 11733109.0,
           "isNew": false
         },
         {
@@ -1285,7 +1294,7 @@
     },
     "وسرمایه": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 12,
       "items": [
         {
@@ -1317,20 +1326,20 @@
         },
         {
           "name": "شرکت بیمه کوثر-سهامی عام -",
-          "volume": 3166464807.0,
-          "percent": 9.047,
-          "change": 0,
+          "volume": 3176648876.0,
+          "percent": 9.076,
+          "change": 10184069,
           "previousVolume": 3166464807.0,
-          "volumeDelta": 0.0,
+          "volumeDelta": 10184069.0,
           "isNew": false
         },
         {
           "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی بهمن گست",
-          "volume": 2249901672.0,
-          "percent": 6.428,
-          "change": 0,
+          "volume": 2264973490.0,
+          "percent": 6.471,
+          "change": 15071818,
           "previousVolume": 2249901672.0,
-          "volumeDelta": 0.0,
+          "volumeDelta": 15071818.0,
           "isNew": false
         },
         {
@@ -1401,16 +1410,16 @@
     },
     "جوانه کوچک": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
-      "count": 15,
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
+      "count": 16,
       "items": [
         {
           "name": "ETFکدرزروصندوقهای سرمایه گذاری قابل معامله",
-          "volume": 261209000.0,
-          "percent": 21.767,
-          "change": -10000000,
-          "previousVolume": 271209000.0,
-          "volumeDelta": -10000000.0,
+          "volume": 246209000.0,
+          "percent": 20.517,
+          "change": -15000000,
+          "previousVolume": 261209000.0,
+          "volumeDelta": -15000000.0,
           "isNew": false
         },
         {
@@ -1462,19 +1471,10 @@
           "name": "صندوق سرمایه گذاری صندوق درصندوق صنم",
           "volume": 21016895.0,
           "percent": 1.751,
-          "change": -12000000,
-          "previousVolume": 33016895.0,
-          "volumeDelta": -12000000.0,
-          "isNew": false
-        },
-        {
-          "name": "BFMصندوق سرمایه گذاری .ا.ب .کشتزارگندم",
-          "volume": 16960482.0,
-          "percent": 1.413,
           "change": 0,
-          "previousVolume": null,
-          "volumeDelta": null,
-          "isNew": true
+          "previousVolume": 21016895.0,
+          "volumeDelta": 0.0,
+          "isNew": false
         },
         {
           "name": "شرکت سرمایه گذاری جامی -سهامی عام -",
@@ -1514,11 +1514,11 @@
         },
         {
           "name": "شرکت بیمه زندگی کاریزما-سهامی عام -",
-          "volume": 14190560.0,
-          "percent": 1.182,
-          "change": 600000,
-          "previousVolume": 13590560.0,
-          "volumeDelta": 600000.0,
+          "volume": 14514020.0,
+          "percent": 1.209,
+          "change": 323460,
+          "previousVolume": 14190560.0,
+          "volumeDelta": 323460.0,
           "isNew": false
         },
         {
@@ -1531,6 +1531,15 @@
           "isNew": false
         },
         {
+          "name": "BFMصندوق سرمایه گذاری .ا.ب .کشتزارگندم",
+          "volume": 12492741.0,
+          "percent": 1.041,
+          "change": -4467741,
+          "previousVolume": 16960482.0,
+          "volumeDelta": -4467741.0,
+          "isNew": false
+        },
+        {
           "name": "شرکت بیمه زندگی خاورمیانه -سهامی عام -",
           "volume": 12000000.0,
           "percent": 1.0,
@@ -1538,13 +1547,22 @@
           "previousVolume": 12000000.0,
           "volumeDelta": 0.0,
           "isNew": false
+        },
+        {
+          "name": "شخص حقیقی",
+          "volume": 12000000.0,
+          "percent": 1.0,
+          "change": 0,
+          "previousVolume": null,
+          "volumeDelta": null,
+          "isNew": true
         }
       ],
       "removedShareholders": []
     },
     "سیمکات": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 2,
       "items": [
         {
@@ -1558,11 +1576,11 @@
         },
         {
           "name": "BFMصندوق سرمایه گذاری .ا.بازارگردانی سینا",
-          "volume": 43496681.0,
-          "percent": 5.362,
-          "change": -592020,
-          "previousVolume": 44088701.0,
-          "volumeDelta": -592020.0,
+          "volume": 41963863.0,
+          "percent": 5.173,
+          "change": -1532818,
+          "previousVolume": 43496681.0,
+          "volumeDelta": -1532818.0,
           "isNew": false
         }
       ],
@@ -1570,7 +1588,7 @@
     },
     "فپردیس": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 3,
       "items": [
         {
@@ -1593,10 +1611,10 @@
         },
         {
           "name": "BFMصندوق س .ا.ب الگوریتم سرآمدبازار",
-          "volume": 278446107.0,
-          "percent": 13.922,
+          "volume": 277646103.0,
+          "percent": 13.882,
           "change": -800004,
-          "previousVolume": 279246111.0,
+          "previousVolume": 278446107.0,
           "volumeDelta": -800004.0,
           "isNew": false
         }
@@ -1605,32 +1623,32 @@
     },
     "مایکت": {
       "status": "updated",
-      "snapshotAt": "2026-12-27T12:27:58+00:00",
+      "snapshotAt": "2026-12-28T14:45:10+00:00",
       "count": 11,
       "items": [
         {
           "name": "شرکت مهندسی فن آفرین حصین قشم -سهامی خاص -",
-          "volume": 239152449.0,
-          "percent": 47.83,
-          "change": 0,
+          "volume": 239611065.0,
+          "percent": 47.922,
+          "change": 458616,
           "previousVolume": 239152449.0,
-          "volumeDelta": 0.0,
+          "volumeDelta": 458616.0,
           "isNew": false
         },
         {
           "name": "BFMصندوق سرمایه گذاری .ا.ب .کوشاالگوریتم",
-          "volume": 81364289.0,
-          "percent": 16.272,
-          "change": 151263,
-          "previousVolume": 81213026.0,
-          "volumeDelta": 151263.0,
+          "volume": 81204289.0,
+          "percent": 16.24,
+          "change": -160000,
+          "previousVolume": 81364289.0,
+          "volumeDelta": -160000.0,
           "isNew": false
         },
         {
           "name": "شخص حقیقی",
           "volume": 16619960.0,
           "percent": 3.323,
-          "change": 44745,
+          "change": 0,
           "previousVolume": 6100000.0,
           "volumeDelta": 10519960.0,
           "isNew": false
@@ -1664,20 +1682,20 @@
         },
         {
           "name": "شخص حقیقی",
-          "volume": 11035938.0,
-          "percent": 2.207,
-          "change": 0,
+          "volume": 11542188.0,
+          "percent": 2.308,
+          "change": 506250,
           "previousVolume": 6100000.0,
-          "volumeDelta": 4935938.0,
+          "volumeDelta": 5442188.0,
           "isNew": false
         },
         {
           "name": "شخص حقیقی",
-          "volume": 10443145.0,
-          "percent": 2.088,
-          "change": 0,
+          "volume": 10581145.0,
+          "percent": 2.116,
+          "change": 138000,
           "previousVolume": 6100000.0,
-          "volumeDelta": 4343145.0,
+          "volumeDelta": 4481145.0,
           "isNew": false
         },
         {
